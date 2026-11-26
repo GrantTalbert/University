@@ -1,0 +1,127 @@
+\lecture{12}{Tue 27 Oct 2026 11:02}{Homogeneous coordinates}
+
+Recall that projective space $\mathbb{P} ^n_k$ is covered by $U_0, \ldots , U_n$ with
+\[
+  U_i = \left\{ [x_0, \ldots , x_n]\in\mathbb{P} ^n_k \mid x_i \neq 0 \right\} 
+.\]
+There are isomorphisms $U_i \cong \mathbb{A} _k^n$ by the usual maps
+\[
+  [x_0, \ldots , x_n] \mapsto \left( \frac{x_0}{x_i} , \ldots , \frac{x_{i-1} }{x_i} , \frac{x^{i+1} }{x_i} , \ldots , \frac{x_n}{x_i}  \right) ,
+\]
+\[
+  \left( z_1, \ldots , z_n \right) \mapsto [z_1, \ldots , z_{i-1} , 1, z_{i+1} , \ldots , z_n]
+.\]
+Note that these are exactly the coordinates of $\mathbb{P} _{\mathbb{R} } ^n$ viewed as a smooth manifold.
+
+Note that we have that $\mathbb{P} _k^n \setminus U_i$ consists of classes
+\[
+  [x_0, \ldots , x_{i-1} ,0,x_{i+1} , \ldots , x_n]
+.\]
+Thus by projecting, we obtain $\mathbb{P} _k^n\setminus U_i \cong \mathbb{P} ^{n-1} _k$. Hence
+\[
+  \mathbb{P} _k^n \cong  U_0 \cup \mathbb{P} _k^{n-1} \cong \mathbb{A} _k^n \cup \mathbb{P} ^{n-1} _k
+.\]
+We call the embedding $\mathbb{P} _k^{n-1} $ the \emph{hyperplane at infinity}.
+
+There are other ways of thinking of $\mathbb{P} _{\mathbb{C} } ^n$. We can show that they are compact in the analytic topology. Recall the orbit-stabilizer theorem. Let $G$ act transitively on a set $S$, and then $S = G / G_x$ where $G_x$ is the stabilizer of some $x\in S$:
+\[
+  G_x = \left\{ g\in G\mid gx=x \right\} 
+.\]
+We can apply this in projective space. If $S$ is simply lines in $\mathbb{C} ^{n+1} $, then $\operatorname{GL} (n+1)$ acts transitively on $S$, and orbits of $\operatorname{GL} (n+1)$ are $(n+1)\times (n+1)$ invertible matrices.
+
+Let's give an example. Fix $L\in \mathbb{P} ^n$. We can write $L = ge_1$, where $g\in \operatorname{GL} (n+1)$ and $e_1$ is a basis vector by taking
+\[
+  g = \begin{pmatrix}
+  L & ? & \cdots  & ?
+  \end{pmatrix}
+\]
+where the $?$ are anything, as long as it's invertible.
+
+Now we can compute $\operatorname{GL} (n+1)_{e_1} $: if $ge_1=e_1$, then
+\[
+  g = \begin{pmatrix}
+  1 & ? & \cdots  & ? \\
+  0 & a_{11}  & \cdots  & a_{1n}  \\
+  \vdots & \vdots & \ddots & \vdots \\
+  0 & a_{n1}  & \cdots  & a_{nn} 
+  \end{pmatrix}
+.\]
+For $g$ to be invertible, we simply require $(a_{ij} )$ to be invertible, hence $(a_{ij} )\in \operatorname{GL} (n)$. This is called the \emph{parabolic subgroup $P$}, and we can realize via the orbit stabilizer theorem that
+\[
+  \mathbb{P} _{\mathbb{C} } ^{n} \cong \operatorname{GL} (n+1) / P
+.\]
+Thus $\mathbb{P} _{\mathbb{C} } ^n$ is a sort of homogeneous space; it arises as a quotient. Now $\operatorname{GL} (n+1)$ is not compact, but we can replace it with a subgroup which \emph{is} compact: $\mathrm{U} (n+1) \subseteq \operatorname{GL} (n+1)$. This is a compact group, since the columns just have length 1. This bounds each entry in the matrix, hence it's a closed and bounded group. Write
+\[
+  \mathbb{P} _{\mathbb{C} } ^n\cong \mathrm{U} (n+1) / \mathrm{U} (n)
+.\]
+This follows since unitarity forces the $?$ components of $g$ to be 0.
+
+Using $\mathbb{P}^n_{\mathbb{C} } \cong \mathbb{P} ^{n-1} _{\mathbb{C} } \cup \mathbb{A} ^n$, we can see that $\mathbb{P} ^n_{\mathbb{C} } $ is a CW complex.
+
+Let's talk about generalizations of projective space.
+\begin{definition}\label{dfn:grassmannian} 
+Define the \emph{Grassmannian}
+\[
+  \mathrm{Gr}_{\mathbb{K} } (n,k) \coloneqq \left\{ k\text{- dimensional subspaces of } \mathbb{K}  \right\} 
+.\]
+\end{definition}
+
+Grassmannians have group-theoretic presentation over $\mathbb{C} $, realizing them as compact in the analytic topology. The same argument as before, applied to $\left\{ e_1, \ldots , e_k \right\} $ views
+\[
+  \mathrm{Gr}_{\mathbb{C} } (n,k) \cong \operatorname{GL} (n) \setminus \operatorname{span} \left\{ e_1, \ldots , e_k \right\} 
+.\]
+We can write the stabilizer as another parabolic group, where the first $k$ columns are $e_1, \ldots , e_k$ and the remainder has a $\operatorname{GL} (n-k)$ in the bottom right block. So
+\[
+  \mathrm{Gr} _{\mathbb{C} } (n,k) \cong \operatorname{GL} (n) \setminus \mathbb{P} _k
+.\]
+We can use the same argument we used with projective space to replace with $\mathrm{U} (n)$ modulo $\mathrm{U} (n-k)$.
+
+\begin{definition}\label{dfn:flag-manifold}
+  A complete flag in $k^{n+1} $ is a sequence of subspaces
+  \[
+    \left\{ 0 \right\} =E_0 \subsetneq E_1 \subsetneq E_2 \subsetneq \cdots \subsetneq E_n = k^n,
+  \]
+  where $\dim E_i=i$. The set of complete flags is denoted $\operatorname{Fl} (n)$.
+\end{definition}
+
+Working in $\mathbb{C}^{n+1}$, start with the model flag
+\[
+  \mathrm{fl}_{st} = \left(0 \subsetneq \operatorname{span} \left\{ e_1 \right\} \subsetneq \operatorname{span} \left\{ e_1,e_2 \right\} \subsetneq \cdots \subsetneq \mathbb{C} ^{n+1} \right)
+.\]
+We claim that any complete flag in $\mathbb{C} ^{n+1} $ is an image of the model flag under a $\operatorname{GL} (n+1)$-action.
+
+Since $\mathbb{C} ^{n+1} $ is a vector space, we write
+\[
+  F = \left( 0 \subsetneq \operatorname{span} \left\{ v_1 \right\} \subsetneq \operatorname{span} \left\{ v_1,v_2 \right\} \subsetneq \cdots \subsetneq \mathbb{C} ^{n+1}  \right) 
+.\]
+Then since $\left\{ v_1, \ldots , v_{n+1}  \right\} $ is a basis, the matrix $g = (v_1, \ldots , v_{n+1} )$ maps $\mathrm{fl}_{st} $ onto $F$. The stabilizer of $\mathrm{fl}_{st} $ is as follows. Map $e_1 \mapsto \lambda _1e_1$ for nonzero $\lambda _1$. We then need the second column to be $(*,\lambda _2, 0\ldots ,0)$, and so on:
+\[
+  \begin{pmatrix}
+  \lambda _1 & * & \cdots  & * \\
+  0 & \lambda _2 & \cdots  & 0 \\
+  \vdots & \vdots & \ddots & \vdots \\
+  0 & 0 & \cdots  &\lambda _n
+  \end{pmatrix}
+.\]
+As long as $\lambda _i$ are nonzero, this is an invertible matrix. This group is famous, and we call it the \emph{Borel group} $B$. Then
+\[
+  \mathrm{Fl} (n) \cong \operatorname{GL} (n) /B
+.\]
+Note that these quotient spaces keep getting smaller. Hence projective space is kinda the smallest quotient we can make from $\operatorname{GL} (n)$. A \emph{fascinating} fact is that such a space is compact \emph{if and only if} it contains the Borel group $B$. These are interesting in representation theory, and are the origins of \emph{geometric rep theory}. One can define sheaves here that capture the structure of simple Lie algebras. For example, finite dimensional representations can be realized as sections over line bundles on the flag variety. For infinite dimensional representations, we can use $\mathcal{D} $-modules over the sheaf $\mathcal{D} $ of differential operators.
+
+
+\begin{definition}\label{dfn:homogeneous-coord-ring}
+  A polynomial $f\in k[x_1, \ldots , x_n]$ is \emph{homogeneous} of degree $d$ if $f(\lambda x)=\lambda ^d f(x)$. In other words, $f(x) = cx^d$ for some $d$.
+\end{definition}
+
+Given a homogeneous polynomial $f$, we see that $f$ can act on projective space. The action is not fully well-defined, since we have $f(x) = \lambda ^df(x)$ for all $x$. However, the \emph{vanishing locus} of $f$ is thus well-defined, so we can pass $V(f)\subseteq \mathbb{A} _k^{n+1}$ to the quotient space $\mathbb{P} ^n_k$.
+
+\begin{definition}\label{dfn:graded-ring}
+  A \emph{graded ring} $R$ is a collection $\left\{ R^i \right\}_{i\in\mathbb{Z} } $ of abelian groups (equivalently, we view $R = \bigoplus_{i} R^i$) together with a multiplication operation
+  \[
+    \mu : R\otimes_{\mathbb{Z} } R \to R
+  \]
+  where $\otimes _{\mathbb{Z} } $ is the \emph{graded tensor product}. In other words, $R^iR^j \subseteq R^{i+j} $.
+\end{definition}
+
+Note that $R[x]$ is a graded ring with grading by polynomial degree, and homogeneous elements are homogeneous polynomials. Hence the terminology of \emph{homogeneous polynomials} makes sense.

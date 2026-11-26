@@ -2,6 +2,8 @@
 
 \section{Definition of vertex algebras, \cite{frenkel-ben-zvi}}
 
+\subsection{Formal power series}
+
 \begin{definition}\label{dfn:formal-power-series}
 	Let $R$ be a $\mathbb{C} $-algebra. An \emph{$R$-valued formal power series} (or formal distribution) in variables $z_1, \ldots , z_n$ is an arbitrary (finite or infinite) series
 	\[
@@ -133,6 +135,328 @@ These properties yield an abstract characterization of $\delta $ and its derivat
 	\[
 		(\Delta ^Nf)_{n,m} =\sum_{j=0}^{N} (-1)^j \binom{N}{j} f_{n-N+j,m-j}
 	.\]
-	
+  idk the solutions end up being linearly independent.
 \end{proof}
+
+
+We can reinterpret $(z-w)\delta (z-w)=0$ as follows. Write
+\[
+  \delta (z-w) = \frac{1}{z} \sum_{n\geq 0} \left( \frac{w}{z}  \right) ^n + \frac{1}{z} \sum_{n > 0} \left( \frac{z}{w}  \right) ^n \eqqcolon \delta _{-} + \delta _{+} 
+.\]
+If $\left| z \right| >\left| w \right| $, then $\delta (z-w)_-$ converges to the meromorphic function $\frac{1}{z-w} $ (by geometric series). Similarly, if $\left| w \right| >\left| z \right| $, then $\delta (z-w)_+$ converges to $-\frac{1}{z-w} $. Hence we can view $\delta (z-w)_{-} $ as the expansion of $\frac{1}{z-w} $ on $\left| z \right| >\left| w \right| $, and $-\delta (z-w)_{+} $ as the expansion when $\left| w \right| >\left| z \right| $. When $w=z$, we see that $\delta (z-w)=0$, so the series is supported on the diagonal.
+
+We can make this more precise analytically. Fix $w\in\mathbb{C} $ so that $\delta (z-w)$ becomes a formal power series in 1 variable. Thus $\delta (z-w)$ is a functional on $\mathbb{C} [z,z^{-1} ]$. The value of this functional on some $g(z)\in \mathbb{C} [z,z^{-1} ]$. Recall that this is via the residue of $g(z)\delta (z-w)$. We have
+\[
+  g(z) = \sum_{k\in\mathbb{Z} } g_kz^k,\qquad g(z)\delta (z-w) = \sum_{k,m} g_kz^{k+m} w^{-m-1} 
+.\]
+The residue picks out the $-1$th coefficient, so we want $k+m=-1$, hence $m=-k-1$. Since $w$ is a constant,
+\[
+  \operatorname{Res}_zg(z)\delta (z-w)\dd z = \sum_{k} g_kw^{-(-k-1) - 1} =\sum_{k} g_kw^{k} =g(w)
+.\]
+Hence, $\delta (z-w)$ defines the evaluation at $w$ functional on $\mathbb{C} [z,z^{-1} ]$.
+
+We can also consider the functionals yielded by $\delta _{\pm} $. If $g(z)$ is a Laurent polynomial, then we have
+\[
+  \operatorname{Res}_z g(z)\delta _{\pm} (z-w)\dd z = \mp \lim_{\epsilon \to +0} \int_{\left| z \right| =1} \frac{1}{z-wq^{\mp \epsilon } g(z)}\dd z 
+,\]
+where $\left| q \right| <1$. To show this, note that each term in the formal power series contains something like $w/z$ or $z/w$. Hence, we can take $\left| w \right| =1$ without loss of generality, and move the magnitude component to $z$. Take $\left| q \right| <1$, and let $\epsilon >0$. Then $\left| wq^{\epsilon }  \right| <1$ (i forgot why this works; as long as the exponent is positive, any number less than 1 gets exponentiated to a number less than 1, even with small exponents. now recall $\left| - \right| $ preserves multiplication), and similarly $\left| wq^{-\epsilon }  \right| >1$.
+
+Using geometric series, we see that $\delta (z-wq^{-\epsilon } )_{-} $ has a pole at ok this is unimportant
+
+Such distributions are called \emph{boundary values} of holomorphic functions. Writing $\delta =\delta _{+} +\delta _{-} $ means that $\delta $ is the difference of boundary values of functions holomorphic in the interior and exterior of the circle $\left| w \right| =1$. This is analogous to the Sokhotsky-Plemelj formula
+\[
+  2\pi i \delta (x) = \frac{1}{x+i0} - \frac{1}{x - i0} 
+.\]
+Here we take the difference of the boundary values of the function $1/x$ on the real line from the upper and lower half planes. The result is $\delta _0$.
+
+Let $R$ be a $\mathbb{C} $-algebra. Let $R[[z]]$ denote the space of $R$-valued formal Taylor series in $z$ $\sum_{n\geq 0} a_nz^n$, where the coefficients $a_n\in R$. Let $R((z))$ denote the $R$-valued formal Laurent series in $z$, meaning its a $\mathbb{Z} $-indexed series which is finite in the negative direction. If $R$ is a field, then so is $R((z))$.
+
+Let $R\coloneqq \mathbb{C} ((z))$, such that $R((w))\cong \mathbb{C} ((z))((w))$. Essentially, $\delta (z-w)_-\in\mathbb{C} ((z))((w))$. This is the algebraists way of saying that $\delta _{-} $ is the expansion of $1/(z-w)$ in the domain $\left| z \right| >\left| w \right| $, i.e. in positive powers of $w/z$. The idea is that since we are working over a field which contains $1/z$, we can use terms of the form $w/z$. Similarly, $\delta(z-w)_{+} \in\mathbb{C} ((w))((z))$.
+
+Let $\mathbb{C} ((z,w))$ be the field of fractions of $\mathbb{C} [[z,w]]$. There are two natural topologies on this field, where the basis of open neighborhoods at 0 consists of elements of the form $w^Nf(z,w)$, for $N\in\mathbb{Z} $, where $f(z,w)$ does not contain $w$ in the denominator, and similarly for $z$. The completions of $\mathbb{C} ((z,w))$ with respect to these topologies are $\mathbb{C} ((z))((w))$, and $\mathbb{C} ((w))((z))$, respectively. Thus, $\mathbb{C} ((z))((w))$ consists of series expansions of 2-variable meromorphic functions near the $z$-axis, and similarly for $\mathbb{C} ((w))((z))$.
+
+This yields two embeddings $\mathbb{C} ((z,w)) \hookrightarrow \mathbb{C} ((z))((w)),\mathbb{C} ((w))((z))$ whose images of $1/(z-w)$ are $\delta (z-w)_-$ and $-\delta (z-w)_{+} $, respectively.
+
+Observe that $\mathbb{C} ((z))((w))$ and $\mathbb{C} ((w))((z))$ embed into the space $\mathbb{C} [[z^{\pm1} ,w^{\pm1} ]]$ of formal power series in 2 variables. These embeddings do \emph{not} equalize the embeddings of $\mathbb{C} ((z,w))$ into these completions, but they \emph{do} equalize the restriction along Laurent polynomials (i.e. the positive direction is also finite). This is easy to see just using the dirac delta: clearly $\delta (z-w)_{-} \neq -\delta (z-w)_{+} $. The difference of these functions is exactly $\delta (z-w)$, as noted previously. In fact,
+\[
+  \mathbb{C} ((w))((z)) \cap \mathbb{C} ((z))((w)) = \mathbb{C} [[z,w]][z^{-1} ,w^{-1} ]
+,\]
+so any term with poles that is other than $z^{-1} $ or $w^{-1} $ in the denominator (such as $1/(z-w)$) will have different expansions.
+
+However, we note that $1/(z-w)$, multiplied by $(z-w)$, is a \emph{finite polynomial} (in this case, 1). Hence we see that $(z-w)\delta (z-w)_{-} =(z-w)(-\delta (z-w)_{+} )=1$ since the embeddings agree on Laurent polynomials. Thus we conclude $(z-w)\delta (z-w) = 0$ by this logic.
+
+\subsection{Locality}
+
+Let $V$ be a $\mathbb{C} $-vector space. Let $\End(V) $ be the $\mathbb{C} $-algebra of linear maps on $V$. A formal
+
+\begin{definition}\label{dfn:field}
+  Let $V$ be a $\mathbb{C} $-vector space, and let $\End(V) $ be the $\mathbb{C} $-algebra of linear operators on $V$. A \emph{formal power series}
+  \[
+    A(z) = \sum_{j\in\mathbb{Z} } A_jz^{-j} \in \End(V) [[z^{\pm 1} ]]
+  \]
+  is called a \emph{field} on $V$ if for sufficiently large $j$, we have $A_jv=0$ for all $v\in V$. In other words, the negative direction is finite, so $A(z)v\in V((z))$. Fields on $V$ form a vector space, denoted $\mathcal{F} (V)$.
+\end{definition}
+
+\begin{definition}\label{dfn:homogeneous-field}
+  Let $V$ be a $\mathbb{Z} $-graded $\mathbb{C} $-vector space. A \emph{homogeneous field} of conformal dimension $\Delta \in\mathbb{Z} $ is a field $A$ on $V$ in the sense of \cref{dfn:field}, such that $A_j$ is homogeneous of degree $-j+\Delta $. In other words, $A_j$ has cohomological degree $j+\Delta $ (in this section we use homological conventions).
+\end{definition}
+
+Suppose that $V$ is bounded below, i.e. for all $k<K$ with some fixed $K\in\mathbb{Z} $, we have $V_k\cong 0$. Let $A(z)\in \End(V) [[z^{\pm1} ]]$ have conformal dimension $\Delta $, but not necessarily be a field. Then for any $v\in V_n$, we have $\operatorname{deg}(A_jv)=n-j+\Delta $, hence $A_jv=0$ for all $j>n+K+\Delta $. IN particular, there is some $N$ such that $A_j=0$ for $j>N$. Thus
+\[
+  A(z)v = \sum_{j\in\mathbb{Z} } (A_jv)z^{-j} = \sum_{j\leq n+K+\Delta } (A_jv)z^{-j} \in V((z))
+,\]
+and we see that $A$ is a field. Thus for bounded graded $\mathbb{C} $-vector spaces, all morphisms are fields.
+
+If $A$ has conformal dimension $\Delta $, then
+\[
+  \partial_zA(z) = \sum_{j\in\mathbb{Z} } (-1)A_jz^{-j-1} 
+.\]
+I think that this is a definition; since $A_j$ acts on $V$ and $z$ is a formal variable, hence not in $z$, it makes sense to commute $A_j$ and $\partial _z$. Note that this is a field of conformal dimension $\Delta +1$.
+
+If we substitute the formal variable $z$ for some nonzero $z\in\mathbb{C} $, then $A(z)v$ yields an infinite sum of homogeneous elements lying in the subspaces $V_n$ for each $n\in\mathbb{Z} $. This need not exist in the total space $\bigoplus_{n} V_n$, but it \emph{does} exist in the completed space (i.e. the product)
+\[
+  \overline{V} \coloneqq \prod_{n\in\mathbb{Z} } V_n
+,\]
+which allows for infinite tuples. However, if $V_n$ is concentrated in finitely many degrees, then our summation is finite, hence we obtain $A(z)v\in \bigoplus_{n} V_n$.
+
+If $V_n$ is bounded below with $V_{n<K} \cong 0$, then we can write
+\[
+  V=\bigoplus_{n=K}^{\infty } V_n
+.\]
+It follows that $\overline{V} $ is the completion of $V$ in the topology, with a basis of open neighborhoods of 0 of the form
+\[
+  V_{\geq k} =\bigoplus_{n=k} ^{\infty } V_n,\qquad k \geq K
+.\]
+Thus for any nonzero $z\in\mathbb{C} ^{\times } $, we see that $A(z)$ can be considered as a linear map $V\to \overline{V} $.
+\begin{remark}
+  By this, we mean the set of all basis elements containing 0. All other basis elements are obtained by affine translation.
+\end{remark}
+
+
+We can formulate a reasonable notion of commutativity of fields, referred to as locality, where $A(z),B(w)$ are fields on $V$ in different variables.
+
+Let $v\in V$ and $\varphi : V \to \mathbb{C} $ a linear functional. Then we can consider $\left\langle \varphi ,A(z)v \right\rangle $ via linearity:
+\[
+  \left\langle \varphi ,A(z)v \right\rangle =\sum_{j\in\mathbb{Z} } \varphi (A_jv)z^{-j} 
+.\]
+Since $\varphi $ preserves 0, this is a Laurent power series, i.e. $\left\langle \varphi ,A(z)v \right\rangle \in\mathbb{C} ((z))$.
+
+If $A(z),B(w)$ are fields, define $A(z)B(w)v$ as an $\End(V) $-valued power series in $z,w$ via
+\[
+  A(z)B(w)v = \sum_{j} A(z)B_jvw^{-j} 
+.\]
+Note that $B_jv\in V$, hence $A(z)B_jv\in V((z))$. Thus $A(z)B(w)v\in V((z))((w))$. Consider now the matrix element
+\[
+  \left\langle \varphi ,A(z)B(w)v \right\rangle \in\mathbb{C} [[z^{\pm1} ,w^{\pm1} ]]
+.\]
+This formal power series still belongs to $\mathbb{C} ((z))((w))$. Indeed, the degrees in $w$ are bounded below, and the coefficient in front of $w^{-j} $ is $\left\langle \varphi ,A(z)B_jv \right\rangle $. Since $B_jv\in V$, we see from before that this lives in $\mathbb{C} ((z))$.
+
+Similarly, $\left\langle \varphi ,B(w)A(z)v \right\rangle \in\mathbb{C} ((w))((z))$.
+
+Natively asking that $A(z)$ and $B(w)$ commute implies that for all $v,\varphi $, we see that $\left\langle \varphi ,A(z)B(w)v \right\rangle $ lies in the intersection $\mathbb{C} ((w))((z)) \cap \mathbb{C} ((z))((w))$, seen earlier to be $\mathbb{C} [[z,w]][z^{-1} ,w^{-1} ]$.
+
+As explored earlier, this is a strong condition (eg. $\delta $ does not satisfy this). However, it is quite reasonable to expect instead that these two different expressions be expansions of the same rational function of $z,w$, or more generally to agree as an element of $\mathbb{C} ((z,w))$. We then request that poles only arise at $z,w=0$ or $z-w=0$.
+\begin{definition}\label{dfn:locality}
+  Fields $A(z),B(w)$ acting on a vector space $V$ are said to be \emph{local} with each other if for every $v\in V$ and $\varphi \in V^*$, the matrix elements
+  \[
+    \left\langle \varphi ,A(z)B(w)v \right\rangle \quad \text{and} \quad \left\langle \varphi ,B(w)A(z)v \right\rangle 
+  \]
+  are expansions of the same element
+  \[
+    f_{v,\varphi } \in \mathbb{C} [[z,w]][z^{-1} ,w^{-1} ,(z-w)^{-1} ]
+  \]
+  in $\mathbb{C} ((z))((w))$ and $\mathbb{C} ((w))((z))$, respectively, and the order of the pole $(z-w)$ in $f_{v,\varphi } $ is uniformly bounded for all $v,\varphi $.
+\end{definition}
+The last condition is equivalent to saying that there is some $N\in\mathbb{Z} _{>0} $ such that
+\[
+  (z-w)^Nf_{v,\varphi } \in\mathbb{C} [[z,w]][z^{-1} ,w^{-1} ]
+\]
+for all $v,\varphi $. But then the expansions in the two rings are equal (they lie in the interection; see earlier discussion), so we have
+\[
+  (z-w)^NA(z)B(w)=(z-w)^NB(w)A(z)
+.\]
+Hence if two fields are local, this follows. The converse is true.
+
+\begin{proposition}\label{prp:awooo}
+  Fields $A(z),B(w)$ are local if and only if there is some $N>0$ such that
+  \[
+    (z-w)[A(z),B(w)]=0
+  \]
+  as a formal power series in $\End(V) [[z^{\pm1} ,w^{\pm1} ]]$, for $[-,-]$ the commutator.
+\end{proposition}
+\begin{proof}
+  ($\implies $) See above.
+
+  ($\impliedby $) We have
+  \[
+    (z-w)^N\left\langle \varphi ,A(z)B(w)v \right\rangle =(z-w)^N\left\langle\varphi ,B(w)A(z)v\right\rangle
+  .\]
+  As noted previously, this is given by some $P(z,w)\in\mathbb{C} [[z,w]][z^{-1} ,w^{-1} ]$. Thus $f(z,w)=\left\langle \varphi ,A(z)B(w)v \right\rangle $ solves the equation
+  \[
+    (z-w)^Nf(z,w)=P(z,w)
+  .\]
+  Since $f(z,w)\in\mathbb{C} ((z))((w))$, which is a field, \cref{lma:delta} yields a unique solution for this equation in $\mathbb{C} ((z))((w))$. Namely,
+  \[
+    P(z,w)\delta (z-w)_{-}^N
+  .\]
+  This is the expansion of $P(z,w) / (z-w)^N$ in positive powers of $w/z$. We see that the other expansion is an expansion of the same thing.
+\end{proof}
+
+\begin{remark}\label{rmk:local-graded}
+  If $V$ is graded and bounded below, then define
+  \[
+    V^{\vee } \coloneqq \bigoplus_{n=K}^{\infty } V_n^*
+  .\]
+  If $\varphi \in V^{\vee } $, then it has only finitely many nonzero homogeneous components, so $\left\langle \varphi ,A(z)v \right\rangle \in\mathbb{C} [z^{\pm1} ]$ is a finite series. We then have
+  \[
+    \left\langle \varphi ,A(z)B(w)v \right\rangle \in\mathbb{C} [z^{\pm 1} ]((w))
+  .\]
+  Locality is then reformulated as saying the two matrix elements are expansions of the same rational function $f_{v,\varphi } \in\mathbb{C} [z^{\pm1} ,w^{\pm 1} (z-w)^{-1} ]$ in $\mathbb{C} [z^{\pm1} ]((w))$ and $\mathbb{C} [w^{\pm 1} ]((z))$. In other words, there is $N>0$ such that
+  \[
+    (z-w)^N\left\langle \varphi ,A(z)B(w)v \right\rangle =(z-w)^N\left\langle \varphi ,A(z)B(w)v \right\rangle 
+  \]
+  for all $v,\varphi $. Note that this is a Laurent polynomial.
+\end{remark}
+
+
+We continue to let $V$ to be graded. Let this grading be bounded below at $K$. Let $A(z)$ be a field on $V$. Hence for all $z\in\mathbb{C} ^{\times } $, $A(z)$ is a linear operator $V\to \overline{V} $. So how can we compose two operators $A(z),B(w)$ which act from $V\to \overline{V} $? First, if $P : V \to \overline{V} $, write
+\[
+  P_j^i : V_i \subseteq V \to \overline{V} \twoheadrightarrow V_j
+.\]
+We can then define composites via
+\[
+  (P\circ Q)_j^i = \sum_{k>0}P_k^j\circ Q_i^k
+.\]
+This would make sense via universality, but unfortunately this is an infinite sum of operators.
+
+We will say the composite $P\circ Q$ \emph{exists} if for any $\varphi \in V_j^*$ and any $v\in V_i$, the series
+\[
+  \sum_{k>0} \left\langle \varphi ,P_k^jQ_k^iv \right\rangle 
+\]
+converges absolutely in $\mathbb{C} $. If the composition exists in this sense, then the composition exists in the sense of the word ``exists'', hence our terminology is good.
+
+Now suppose $A(z),B(w)$ are local, using \cref{rmk:local-graded}, $(z-w)^NA(z)B(w)$ is a well-defined linear operator $V\to \overline{V} $, depending holomorphically on $z,w\in\mathbb{C} ^{\times } $.
+
+We can observe some analytic details. First, a meromorphic function $f\in[z^{\pm1} ,w^{\pm1} ,(z-w)^{-1} ]$ maps to an element of $\mathbb{C} [z^{\pm1} ]((w))$ which converges on $\left| z \right| >\left| w \right| $, and similarly $\mathbb{C} [w^{\pm1} ]((z))$ converges on $\left| w \right| >\left| z \right| $. If $\left\{ P_i^j \right\}_{i,j>0} $ are meromorphic matrix-valued functions on $\mathbb{C} ^2$, which are holomorphic away from $M\subseteq \mathbb{C} ^2$, then we call this an operator-valued meromorphic function with singularities along $M$.
+
+\begin{proposition}\label{prp:analytic-local}
+  Fields $A(z),B(w)$ are local if and only if
+  \begin{enumerate}
+    \item For any $z,w\in\mathbb{C} ^{\times } $, with $\left| z \right| >\left| w \right| $, the composition $A(z)B(w)$ exists, and can be analytically continued to an operator-valued meromorphic function $R(A(z)B(w))$ on $\mathbb{C} ^2$ with singularities along $\left\{ z=0,w=0,z=w \right\} $, such that the order of the pole at $z=w$ is uniformly bounded.
+    \item For $\left| w \right| >\left| z \right| $, the composition $B(w)A(z)$ exists and the same above criterion applies.
+    \item We have $R(A(z)B(w)) = R(B(w)A(z))$.
+  \end{enumerate}
+\end{proposition}
+
+\subsection{Definition of a vertex algebra}
+
+\begin{definition}\label{dfn:vertex-algebra}
+  A \emph{vertex algebra} is the following data:
+  \begin{itemize}
+    \item (state space) A vector space $V$;
+    \item (vacuum state) A vector $|0\rangle\in V$;
+    \item (translation operator) A linear map $T : V \to V$;
+    \item (vertex operators) A linear operation
+    \[
+      Y(-,z): V \to \End(V) [[z^{\pm1} ]]
+    \]
+    mapping each $A\in V$ to a field
+  \[
+    Y(A,z) = \sum_{n\in\mathbb{Z} } A_{(n)} z^{-n-1} 
+  \] acting on $V$.
+  \end{itemize}
+  This data is subject to the following axioms.
+  \begin{enumerate}
+    \item (vacuum axiom) We have $Y(|0\rangle,z)=1_V$. Additionally, for all $A\in V$,
+    \[
+      Y(A,z)|0\rangle \in V[[z]]
+    \]
+    so that $Y(A,z)|0\rangle$ has a well-defined value at $z=0$, and this value is $A$. In other words, $A_{(n)} |0\rangle=0$ for $n\geq 0$, and $A_{(-1)} |0\rangle =A$.
+  \item (translation axiom) For any $A\in V$,
+  \[
+    [T,Y(A,z)]=\partial _zY(A,z)
+  \]
+  and $T|0\rangle=0$.
+\item (locality axiom) All fields $Y(A,z)$ are local with respect to each other.
+  \end{enumerate}
+  A vertex algebra is called $\mathbb{Z} $-graded if $V$ is graded, $|0\rangle\in V_0$, $T$ has degree 1, and each $A\in V_m$ yields a field $Y(A,z)$ of conformal dimension $m$.
+\end{definition}
+
+\begin{variant}
+  Suppose that $V$ is a super vector space, i.e. $\mathbb{Z} /2$-graded. If $V=V_0 \oplus V_1$, then we modify \cref{dfn:vertex-algebra} as follows. Elements of $V_0$ have \emph{even partiy}, and elements of $V_1$ have \emph{odd parity}. If $A\in V_i$, we require $Y(A,z)$ to have parity $i$; we require $|0\rangle\in V_0$; we insert a sign in the definition of locality:
+  \[
+    (z-w)^NY(A,z)Y(B,w)=(-1)^{p(A)p(B)} (z-w)^NY(B,w)Y(A,z)
+  \]
+  for some $N$.
+\end{variant}
+
+Most vertex algebras we consider are $\mathbb{Z} $-graded, and some are $\mathbb{Z}_{>0} $-graded. Not every vertex algebra is $\mathbb{Z} $-graded though.
+
+By the translation axiom, the action of $T$ on $V$ is determined by $Y$; namely $TA = A_{(-2)} |0\rangle$. This follows since $A_{(-1)} |0\rangle=A$, and $(\partial_zY(A,z))_{(-2)}|0\rangle =Y(A,z)_{(-1)}|0\rangle =A$. 
+
+The vacuum axiom implies that $A\mapsto A_{(-1)} $ is injective. Thus, $Y$ is injective.
+
+Apparently vertex algebras are a natural generalization of commutative algebras. Recall that an algebra is a vector space $V$ and a map $Y : V \to \End(V) $ of degree 0, and an element $1\in V_0$ such that $Y(-)1=Y$ and $Y(A)\circ Y(B)=Y(B)\circ Y(A)$. The product structure is simply $AB \coloneqq Y(A)(B)$.
+
+We can think of the vertex operator in two ways. In the first, it defines an infinite collection of products labeled by integers ($n$), or by points on the punctured disk ($z$). Locality is an analog of commutativity in the more general language of these operators, and the first half oof the vacuum axiom is an analog of the unit axiom. There is an analog of associativity that follows from this data as well.
+
+\begin{definition}\label{dfn:morphism-va}
+  Let $V,W$ be vertex algebras. A morphism $\rho : V \to W$ is a linear map preserving the vacuum state, translation, and
+  \[
+    \rho (Y(A,z)B) = Y(\rho (A),z)\rho (B)
+  .\]
+  A \emph{vertex subalgebra} is a subspace whose inclusion is a vertex algebra map. A \emph{vertex algebra ideal} is a $T$-invariant subspace $I$ with the absorbtion property $Y(A,z)B\in I((z))$ for all $A\in I$ and $B\in V$. It will follow that $Y(B,z)A\in I((z))$, hence $I$ is automatically two-sided. The quotient $V/I$ is a vertex algebra.
+\end{definition}
+
+\begin{exercise}
+  Let $\rho : V \to W$ a map of vertex algebras.
+
+  (1) We check the axioms for $\Im \rho $. We have
+  \[
+    Y(|0\rangle,z)\rho (B) = Y(\rho|0\rangle,z)\rho (B) = \rho (Y(|0\rangle,z)B) = \rho (B)
+  .\]
+  Hence $Y(|0\rangle,z)=1$. We have by the same logic
+  \[
+    Y(\rho (A),z)|0\rangle = \rho (Y(A,z)|0\rangle)
+  \]
+  has a well-defined value at $z=0$, and thus this value is $\rho (A)$. Now translation. For any $A\in V$,
+  \[
+    [T,Y(\rho (A),z)] = TY(\rho (A),z) - Y(\rho (A),z)\circ T
+  .\]
+  Acting this on an element $\rho (B)$ we obtain
+  \[
+    TY(\rho (A),z)B - Y(\rho (A),z)T\rho (B) = T\rho (Y(A,z)B) - Y(\rho (A),z)\rho (TB) = \rho (TY(a,z)B) - \rho (Y(A,z)TB) = 0
+  \]
+  by linearity of $\rho $. We then have $T|0\rangle = \rho (T|0\rangle) = \rho (0)=0$. FInally, locality. If $\rho (A)$ and $\rho (B)$ are local, then there is $N$ such that
+  \[
+    (z-w)^N Y(\rho (A),z)Y(\rho (B),w) = (z-w)^N Y(\rho (B),w)Y(\rho (A),z)
+  .\]
+  Act this on some $v\in V$ by picking some $\varphi \in V^*$. Then using the same axiom, it falls out in the same way.
+
+  (2) Now to show the kernel is a vertex ideal. Let $v\in \Ker \rho $. Then $\rho (T(v)) = T(0) = 0$ since $T$ is a linear map. Thus, $\Ker \rho $ is $T$-invariant. It is a vector subspace since it is a kernel. Let $A\in \Ker \rho $ and $B\in V$. We want to show $Y(A,z)B\in I((z))$. We have $\rho (Y(A,z)B) = Y(\rho (A),z)\rho (B)$. But $\rho (A)=0$, so linearity of $Y$ sets $Y(0,z)=0$. Hence $\rho (Y(A,z)B) = 0$. Unpacking the definition of acting $Y(\rho (A),z)$ on $\rho (B)$, this is precisely the requirement that $\rho (A_{(n)} B)=0$ for all $n$. Thus $A_{(n)} B\in \Ker \rho $, yielding $Y(A,z)B\in \Ker \rho ((z))$ by definition of formal Laurent series.
+\end{exercise}
+
+\begin{lemma}\label{lma:tensor-va}
+  If $V_1,V_2$ are vertex algebras, then $V_1\otimes _{\mathbb{C} } V_2$ is a vertex algebra with vacuum state $|0\rangle \times |0\rangle$, translation $T_1\otimes 1 + 1 \otimes T_2$, and vertex operator
+  \[
+    Y(A_1 \otimes A_2,z) = Y_1(A_1,z) \otimes Y_2(A_2,z)
+  .\]
+\end{lemma}
+
+\subsection{First example: commutative vertex algebras}
+
+\begin{definition}\label{dfn:va-commutative}
+  A vertex algebra $V$ is \emph{commutative} if the vertex operators \emph{strictly commute} rather than being local. In other words, we can take $N=0$ in the usual locality formula.
+\end{definition}
+
+If $V$ is a commutative vertex algebra, then
+\[
+  Y(A,z)B = Y(A,z)Y(B,w)|0\rangle|_{w=0} = Y(B,w)Y(A,z)|0\rangle|_{w=0} 
+.\]
+By the vacuum axiom, the last expression has no negative powers of $z$, so $Y(A,z)B\in V[[z]]$ for all $A,B\in V$, so $Y(A,z)\in \End(V) [[z]]$ for all $A$. Conversely, if there are no negative powers of $z$, then the locality expression simplifies to $N=0$ by just cancelling. Thus $V$ is commutative. Thus we have a characterization of commmutative vertex algebras as one where all $Y(A,z)$ has no pole at $z=0$.
+
+Let $Y_A$ be the endomorphism of $V$ which is the constant term of $Y(A,z)$, and define $A\circ B \coloneqq Y_AB$. By construction, $Y_AY_B=Y_BY_A$. Thus $\circ $ is commutative and associative. The vacuum state is a unit for this operation. $T$ is a derivation for $\circ $. Conversely, commutative algebras with a derivation have a canonical vertex algebra structure
+\[
+  Y(A,z) \coloneqq \sum_{n\geq 0} \frac{z^n}{n!} (T^nA) = e^{zT} A,\qquad |0\rangle = 1,\qquad T = T
+.\]
 

@@ -1,0 +1,179 @@
+\documentclass[11pt, letterpaper]{article}
+\input{/home/hyperion/.config/LatexHub/preambles/base.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/tikz.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/diagrams.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/macros-cat-theory.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/macros-algebra.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/refs-homework.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/homework-formatting-global.tex}
+\usepackage{titlepageBU}
+% Shared title metadata for newly generated homework and reports.
+% Edit this file to change future assignments; existing .tex files keep their block.
+% LaTeXHub replaces Assignment 09, MA511, , Enkowsky,
+% , and  with the assignment/course values.
+% Uncomment any optional field below to include it.
+\title{Assignment 09}
+\courseID{MA511}
+
+\begin{document}
+\makeproblem
+
+
+\begin{enumerate}
+
+    \item \textbf{Exercise 8.3.2.}
+    Let \(A\subseteq B\subseteq C\), and let \(f:C\to A\) be an
+    injection. Set \(D_0=B\setminus A\) and \(D_{n+1}=f(D_n)\)
+    for each \(n\geq 0\). Prove that the sets \(D_n\) are pairwise
+    disjoint and that the function \(g:A\to B\) defined by
+    \[
+        g(x)=
+        \begin{cases}
+            f^{-1}(x), & x\in\bigcup_{n=1}^{\infty}D_n,\\
+            x,         & \text{otherwise}
+        \end{cases}
+    \]
+    is a bijection.
+
+    \begin{proof}
+        For every \(k\geq 1\), we have \(D_k=f(D_{k-1})\subseteq A\).
+        Since \(D_0=B\setminus A\), it follows that
+        \(D_0\cap D_k=\varnothing\).
+
+        Now fix \(0\leq m<n\). Since \(A\subseteq C\), we may iterate
+        \(f\). Write \(f^0=\mathrm{id}_C\). The iterate \(f^m\) is
+        injective, so it preserves intersections of images in the sense
+        that \(f^m(P)\cap f^m(Q)=f^m(P\cap Q)\) for all \(P,Q\subseteq C\).
+        Thus
+        \[
+            D_m\cap D_n
+            = f^m(D_0)\cap f^m(D_{n-m})
+            = f^m(D_0\cap D_{n-m})
+            = \varnothing,
+        \]
+        where the last equality follows from \(n-m\geq 1\).
+
+        To prove that \(g\) is a bijection, set
+        \[
+            U=\bigcup_{n=0}^{\infty}D_n,
+            \qquad
+            V=\bigcup_{n=1}^{\infty}D_n.
+        \]
+        We have \(U\subseteq B\), \(V\subseteq A\), and
+        \[
+            f(U)=\bigcup_{n=0}^{\infty}f(D_n)
+                =\bigcup_{n=1}^{\infty}D_n
+                =V.
+        \]
+        Hence \(f|_U:U\to V\) is a bijection. In particular, each
+        \(x\in V\) has a unique preimage under \(f\), and that preimage
+        lies in \(U\). This proves that the first branch of \(g\)
+        maps \(V\) bijectively onto \(U\).
+
+        Since \(U=(B\setminus A)\cup V\), we also have
+        \[
+            B\setminus U=A\setminus V.
+        \]
+        The second branch of \(g\) is therefore the identity bijection
+        from \(A\setminus V\) onto \(B\setminus U\). Together the two
+        branches give a bijection from \(A\) onto \(B\), so
+        \(\lvert A\rvert=\lvert B\rvert\).
+    \end{proof}
+
+    \item Is it possible to have an uncountable collection of pairwise
+    disjoint intervals in \(\mathbb{R}\)?
+
+    \begin{proof}[Solution]
+        If singleton intervals are allowed, then yes. The family
+        \[
+            \bigl\{[x,x]:x\in\mathbb{R}\bigr\}
+        \]
+        is pairwise disjoint and is indexed bijectively by \(\mathbb{R}\).
+
+        If each interval must contain at least two distinct points,
+        then the answer is no. Let \(\mathcal{I}\) be a family of
+        pairwise disjoint such intervals and enumerate
+        \(\mathbb{Q}=\{q_1,q_2,\ldots\}\). Each \(I\in\mathcal{I}\)
+        contains a rational number, since there is a rational strictly
+        between any two distinct points of \(I\). We may thus define
+        \[
+            n(I)=\min\{n\geq 1:q_n\in I\}.
+        \]
+        If \(n(I)=n(J)\), then \(q_{n(I)}\in I\cap J\), so pairwise
+        disjointness implies \(I=J\). Hence \(I\mapsto n(I)\) is an
+        injection into \(\mathbb{N}\), and \(\mathcal{I}\) is at most
+        countable.
+    \end{proof}
+
+    \item \textit{Exercise 9.1.6.}
+    Let \(X\subseteq\mathbb{R}\). Show that \(\overline{X}\) is closed
+    and that every closed set containing \(X\) contains \(\overline{X}\).
+
+    \begin{proof}
+        Let \(x\in\overline{\overline{X}}\) and fix \(\varepsilon>0\).
+        Since \(x\) is adherent to \(\overline{X}\), there exists
+        \(y\in\overline{X}\) such that \(\lvert x-y\rvert<\varepsilon/2\).
+        Since \(y\) is adherent to \(X\), there exists \(z\in X\) such
+        that \(\lvert y-z\rvert<\varepsilon/2\). It follows that
+        \[
+            \lvert x-z\rvert
+            \leq \lvert x-y\rvert+\lvert y-z\rvert
+            <\varepsilon.
+        \]
+        Thus \(x\in\overline{X}\), proving
+        \(\overline{\overline{X}}\subseteq\overline{X}\).
+        The reverse inclusion holds because every set is contained in
+        its closure. Hence \(\overline{X}\) is closed.
+
+        Now let \(Y\) be closed with \(X\subseteq Y\). If
+        \(x\in\overline{X}\), then every neighborhood of \(x\) meets
+        \(X\) and therefore meets \(Y\). Thus \(x\in\overline{Y}=Y\).
+        This proves \(\overline{X}\subseteq Y\), so \(\overline{X}\)
+        is the smallest closed set containing \(X\).
+    \end{proof}
+
+    \item \textit{Exercise 9.1.9.}
+    Let \(X\subseteq\mathbb{R}\). Show that every adherent point of
+    \(X\) is either a limit point or an isolated point of \(X\), but
+    cannot be both. Prove the converse as well.
+
+    \begin{proof}
+        Suppose \(x\) is adherent to \(X\). If every neighborhood of
+        \(x\) meets \(X\setminus\{x\}\), then \(x\) is a limit point of
+        \(X\) by definition. Otherwise, there is a neighborhood \(U\)
+        of \(x\) such that \(U\cap(X\setminus\{x\})=\varnothing\).
+        Since \(x\) is adherent to \(X\), we still have
+        \(U\cap X\neq\varnothing\). Thus \(U\cap X=\{x\}\), so
+        \(x\in X\) and \(x\) is isolated. This same neighborhood
+        rules out \(x\) being a limit point.
+
+        Conversely, if \(x\) is a limit point of \(X\), then every
+        neighborhood of \(x\) meets \(X\setminus\{x\}\) and hence
+        meets \(X\). If \(x\) is an isolated point of \(X\), then
+        \(x\in X\), so every neighborhood of \(x\) meets \(X\) at
+        \(x\) itself. In either case, \(x\) is adherent to \(X\).
+    \end{proof}
+
+    \item \textit{Exercise 9.1.15.}
+    Let \(E\subseteq\mathbb{R}\) be bounded and nonempty, and let
+    \(S=\sup E\). Show that \(S\) is adherent to both \(E\) and
+    \(\mathbb{R}\setminus E\).
+
+    \begin{proof}
+        Fix \(\varepsilon>0\). Since \(S-\varepsilon<S\) and \(S\)
+        is the least upper bound of \(E\), the number \(S-\varepsilon\)
+        cannot be an upper bound of \(E\). Hence there exists \(e\in E\)
+        such that
+        \[
+            S-\varepsilon<e\leq S.
+        \]
+        Thus \((S-\varepsilon,S+\varepsilon)\) meets \(E\).
+        The same interval contains \(S+\varepsilon/2\), which lies
+        outside \(E\) because it exceeds the upper bound \(S\).
+        Since \(\varepsilon>0\) was arbitrary, \(S\) is adherent to
+        both \(E\) and \(\mathbb{R}\setminus E\).
+    \end{proof}
+
+\end{enumerate}
+
+\end{document}

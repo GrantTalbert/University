@@ -1,0 +1,1571 @@
+\chapter{Differentiation and integration}
+\section{Differentiation of functions}
+
+The usual construction of the derivative using the limit formula is extremely ad hoc. It's unclear from this formulation why the derivative is an interesting object, why this is the natural definition, or why this is even the correct definition. It's much more natural to consider the algebraic theory surrounding topological invariants. When working in 1-dimensional geometry, we will see that the derivative arises. Our main theorem of the section, \cref{thm:smooth-is-presmooth}, essentially says that the analytic properties of the derivative are a natural result of the algebraic properties of the derivative.
+
+
+\subsection{Graded algebra}\label{sec:graded-algebra}
+
+
+Throughout this section, we fix a commutative ring $R$. We can take $R$ to be graded and much of our theory will still apply, but we will not pursue such generality.
+
+\begin{definition}\label{dfn:Z-graded}
+  A \emph{$\mathbb{Z} $-graded module $M^{\bullet}$} is a functor $M^{\bullet} : \mathbb{Z}  \to \Mod_R$, where $\mathbb{Z} $ is regarded as a discrete category. We write $M^{\bullet}(n)$ as $M^n$, and call it the \emph{$n$th degree} component of $M^{\bullet}$. We define $M$ as the direct sum
+  \[
+    M\coloneqq \bigoplus_{n\in\mathbb{Z} } M^n
+  ,\]
+  and call this the \emph{underlying module} of $M$. We say $\alpha \in M$ is \emph{homogeneous} or is a \emph{homogeneous element} if $\alpha \in M^n$ for some $n$. We write $\alpha \in M^{\bullet} $ to mean that $\alpha \in M$ is a homogeneous element. If $\alpha $ is homogeneous, we say its \emph{degree is $n$}, and we write $\left| \alpha  \right| =n$, if $\alpha \in M^n$. The functor category $\Mod _R^{\mathbb{Z} } $ is called the \emph{category of graded $R$-modules}, and is denoted $\mathcal{G} \Mod_R$.
+\end{definition}
+
+We will very often suppress the superscript $\bullet$, and will write $M$ for both the graded module and the underlying module. In such a case, all elements are taken to be homogeneous unless otherwise specified.
+
+If there is only one $n$ such that $M^n$ is nontrivial, then we say $M$ is \emph{concentrated in degree $n$}. We use similar terminology even when $M$ is concentrated in multiple degrees. For example, if $M^n$ is trivial for all $n\leq 0$, then we would say $M$ is concentrated in positive degree.
+
+Observe that a map $f : M \to N$ of graded $R$-modules is simply a collection $\left\{ f^n : M^n \to N^n \right\} _{n\in\mathbb{Z} } $ of $R$-linear maps. We will call maps of graded $R$-modules anything from $R$-linear, graded $R$-linear, maps, or morphisms. Note that such a collection of maps induces maps on the underlying modules, and vice versa, by universality. Hence nothing will be lost by working with the functorial approach. There aer some areas where the two approaches are not equivalent (I encountered this when working with graded vector bundles), but we will not see any of these situations in this discussion.
+
+Since $\mathbb{Z} $ is discrete, it has a natural symmetric monoidal structure given by normal integer addition. We could define a symmetric monoidal structure on $\mathcal{G} \Mod _R$ by taking the $R$-linear tensor product degreewise, but a much more natural approach is to define a tensor product which takes into account the monoidal structure of both $\Mod _R$ and $\mathbb{Z} $. There is a natural construction known as the \emph{Day convolution} which produces exactly this.
+
+
+\begin{construction}\label{const:day-convolution}
+  The \emph{Day convoltion} takes two symmetric monoidal categories $(\mathcal{C},\otimes _\mathcal{C}) ,(\mathcal{D} ,\otimes _\mathcal{D} )$, and provides a closed symmmetric monoidal structure on $\Fun(\mathcal{C} ,\mathcal{D} )$. This requires that $\mathcal{D} $ is cocomplete, closed, and the tensor product $\otimes_{\mathcal{D}}$ preserves colimits in both arguments, which follows in $\Mod _R$ since it is closed symmetric monoidal.
+
+	To derive the Day convolution, let $F,G : \mathcal{C}  \to \mathcal{D} $. It might be useful to start by considering the functor $F\boxtimes G : \mathcal{C} \times \mathcal{C}  \to \mathcal{D} $ given by $(F\boxtimes G)(c_1,c_2)=F(c_1)\otimes _\mathcal{D} F(c_2)$. This is functorial since it asises as the composite $\otimes _\mathcal{D} \circ (F\times G)$. We want to turn this into a functor $\mathcal{C} \to \mathcal{D} $ in a natural way. To do this, we can take the left Kan extension
+	\[\begin{tikzcd}[row sep = 2.5em, column sep = 2.5em]
+		\mathcal{C} \times \mathcal{C} \ar[" F\boxtimes G "{name=owo}, rr] \ar[" \otimes_\mathcal{C}   "', dr]  &  & \mathcal{D}  \\
+	 & \mathcal{C} \ar[" \Lan_{\otimes _\mathcal{C} } F\boxtimes G "', dashed, ur]  & 
+	 \arrow[from=owo, to=2-2, Rightarrow, shorten=7pt]
+	\end{tikzcd}\]
+	This is clearly a fairly natural way to construct such a structure, since it is the universal way to construct a functor $\mathcal{C} \to \mathcal{D} $ from $F,G$ which maps $c_1\otimes_\mathcal{C} c_2 \mapsto F(c_1)\otimes _\mathcal{D} F(c_2)$. Moreover, using the left Kan extension is more natural than the right Kan extension, since tensor products are generally left-adjoint, hence are generally computed by colimits. Thus we define $F\otimes D \coloneqq \Lan_{\otimes _\mathcal{C} } F\boxtimes G$.
+
+  Now we assume that everything is sufficiently well-behaved such that the Kan extensions exist. We can compute the Kan extension by the coend (\cite[\S10.4 Thm.~1]{ml})
+	\[
+		\Lan_{\otimes _\mathcal{C} } (F\boxtimes G)(c) \cong \int^{(c_1,c_2)\in \mathcal{C}\times \mathcal{C}  } \mathcal{C} (c_1\otimes_\mathcal{C}  c_2,c)\cdot (F\boxtimes G)(c_1, c_2)
+	\]
+	\[
+		\cong \int^{(c_1,c_2)\in \mathcal{C} \times \mathcal{C} } \mathcal{C} (c_1\otimes_\mathcal{C}  c_2,c)\cdot (F(c_1)\otimes_\mathcal{D}  F(c_2))
+	,\]
+	where $\cdot $ denotes the copower.
+
+  This defintion of a tensor product can be shown to endow $\Fun(\mathcal{C} ,\mathcal{D} )$ with the structure of a symmetric monoidal category. We omit the proof of the coherence conditions since they are messy, so we refer the reader to \cite{day1970construction} or \cite[\S6]{loregian2015coend} for the proof. If $1_\mathcal{C} $ is the unit for $\otimes _\mathcal{C} $, then $\mathcal{C} (1_\mathcal{C} ,-)$ is the unit for Day's tensor product.
+\end{construction}
+
+\begin{construction}\label{const:day-convolution-for-modules}
+  We now apply \cref{const:day-convolution} to construct a tensor product $\otimes $ for $\mathcal{G} \Mod _R$. Since $\mathbb{Z} $ is discrete, the computation of the coend is simplified dramatically by $\mathbb{Z} (i,j)$ being empty when $i\neq j$ and the singleton when $i=j$. Hence for $M,N$ graded $R$-modules and $\delta _{i}^j $ the Kronecker delta (where $0,1$ are viewed as finite ordinals for convenience), we have
+	\begin{align*}
+		(M\otimes N)^k &\coloneqq \int^{(i,j)\in \mathbb{Z} \times \mathbb{Z} } \mathbb{Z} (i+j,k)\cdot \left( M^i \otimes_R M^j \right) \\
+			       &=\int^{(i,j)\in\mathbb{Z} \times \mathbb{Z} } \delta_{i+j}^k \cdot \left( M^i\otimes _RN^j \right).
+	\end{align*}
+	For convenience of notation, we write $F : (\mathbb{Z} \times \mathbb{Z} )^{\mathrm{op}} \times (\mathbb{Z} \times \mathbb{Z} ) \to \mathcal{G} \Mod _R$ for the functor
+	\[
+		((i,j),(k,\ell ))\mapsto \mathbb{Z} (i+j,-)\cdot \left( M^k\otimes _R M^\ell  \right) 
+	\]
+	such that
+	\[
+    M\otimes N \coloneqq \int^{\mathbb{Z} \times \mathbb{Z} } F
+	.\]
+  We can then compute the coend as the coequalizer of the diagram (\cite{ml})
+	\[\begin{tikzcd}[column sep=2.5em]
+	{\displaystyle{\coprod_{(f,g) : (i,j)\to (k,\ell )}^{(f,g)\in\Mor(\mathbb{Z}\times \mathbb{Z} )}F(i,j,k,\ell) }} \ar[shift left, r] \ar[shift right, r] & {\displaystyle{\coprod_{(i,j)\in\mathbb{Z}\times \mathbb{Z} }F(i,j,i,j)}}
+\end{tikzcd}\]
+	where the arrows act by the action of $F$ on $(f,1_{(k,\ell )} )$ and $(1_{(i,j)} ,g)$. Since these morphisms only exist when $f,g$ are the identities, and since $F$ must map an identity to an identity, we see that these actions are trivial here, so both arrows are the identity. Their coequalizer is thus their codomain
+	\[
+		\coprod_{i,j\in\mathbb{Z} } F(i,j,i,j)
+	.\]
+  Since the coproduct in $\Mod _R$ is the direct sum, and since $\mathcal{G} \Mod _R$ is a functor category and thus universals are computed pointwise by \cite[\S5.3 Thm.~1]{ml}, we obtain that this is
+	\[
+    (M\otimes N)^{\bullet} \cong \bigoplus_{i,j\in\mathbb{Z} } \delta _{i+j}^{\bullet} \left( M^i\otimes _RM^j \right) 
+	.\]
+	We now can compute the $k$th degree of $M\otimes N$:
+	\[
+		(M\otimes N)^k \cong \bigoplus_{i,j\in\mathbb{Z} } \delta _{i+j} ^k \left( M^i\otimes_RM^j \right) \cong \bigoplus_{i,j\in\mathbb{Z}}^{i+j=k}M^i\otimes _RM^j
+	.\]
+\end{construction}
+\begin{definition}\label{dfn:graded-tensor}
+	Let $M,N$ be graded $R$-modules. Then the \emph{graded tensor product} $M\otimes_R N$ is defined by
+	\[
+		(M\otimes_R N)^k \coloneqq \bigoplus_{i,j\in\mathbb{Z} }^{i+j=k} M^i\otimes _RM^j
+	.\]
+\end{definition}
+\begin{proposition}\label{prp:graded-tensor-monoidal}
+	The graded tensor product promotes $\mathcal{G} \Mod _R$ to a symmetric monoidal category such that the unit for the tensor is $R$ concentrated in degree 0.
+\end{proposition}
+
+The proof of \cref{prp:graded-tensor-monoidal} is routine, albeit messy, so we omit it here. The statment follows from the fact that $\otimes _R$ is symmetric monoidal, and from the nice properties of direct sums. Much of the proof amounts to unpacking definitions and throwing basic results at the resulting formulas.
+
+Some investigation of \cref{dfn:graded-tensor} is in order. A homogeneous element $\alpha $ of degree $k$ in $M\otimes_RN$ is simply a (finite sum of elements of the following form:) symbol $\alpha =a\otimes b$, where $a\in M$ and $b\in N$, where $\otimes $ is $R$-bilinear, and $k=\left| \alpha  \right| =\left| a \right| +\left| b \right| $. Hence the tensor product $a\otimes b$ can be thought of as just bilinearly joining the elements $a$ and $b$, and adding their degrees together.
+
+\begin{remark}[Historical] 
+  Day's convolution was first introduced in Brian Day's PhD thesis \cite{day1970construction} using the machinery of promonoidal categories and coend calculus; investigation of his equation (3.1.4) together with \cite[\S10.4 Thm.~1]{ml} reveals it to be precisely the Kan extension formula we employed in \cref{const:day-convolution}. Since ``extending the tensor product $\otimes_{\mathcal{C} } $ along a tensor product $\boxtimes$ arising from $\otimes_{\mathcal{D} } $'' feels much more natural than simply writing down a coend (a priori; sufficient motivation using coend calculus reveals the coend formula to also be natural), we employ that approach here. In \cref{rmk:internal-hom}, we construct an internal hom for $\mathcal{G} \Mod _R$ using the Day convolved tensor product. However, it was precisely the search for symmetric monoidal structors on functor categories that led Day to discover his convolution product, hence the existence of such an internal hom can be proven more generally. In fact, Day was able to show that if $\mathcal{V} $ is a cosmos and $\mathcal{C} $ is symmetric monoidal, then $\Fun(\mathcal{C} , \mathcal{V} ) $ is a cosmos when endowed with the convolution tensor. There are a number of other nice properties of the convolution product. A simple and modern discussion can be found in section 6 of \cite{loregian2015coend}, although Loregian continues into a discussion of operads which is irrelevant for our purposes.
+\end{remark}
+
+\begin{remark}\label{rmk:concentrated-degree-0}
+	Let $M$ be an $R$-module. Then we can view $M$ as a graded $R$-module by viewing it as the graded $R$-module concentrated in degree $0$ with $M^0=M$. This yields a canonical embedding $i : \Mod _R \to \mathcal{G} \Mod _R$ which is easily seen to be fully faithful.
+\end{remark}
+
+\begin{remark}\label{rmk:internal-hom}
+	The category $\mathcal{G} \Mod _R$ is closed symmetric monoidal. To construct the internal hom, we look for a left adjoint $-\otimes M \dashv \underline{\mathcal{G} \Mod }_R (M,-)$. This must satisfy the universal property that for any graded $R$-modules $N,P$ and any diagram of solid arrows
+	\[\begin{tikzcd}[row sep = 2.5em, column sep = 2.5em]
+	N\otimes M \ar[" f ", r]  & P \\
+	\underline{\mathcal{G} \Mod}_R (M,N)\ar[u] \ar[dashed, ur]  & 
+	\end{tikzcd}\]
+	there is a unique dashed arrow as indicated, rendering the diagram commutative. To show how this arises, continuity of representable functors and the usual tensor-hom adjunction $-\otimes _RM \dashv \Hom_R(M, -) $ yields
+	\begin{align*}
+		\mathcal{G} \Mod _R(N\otimes M,P) &\cong \prod_{i,j\in\mathbb{Z} } \Hom_R(N^j\otimes _RM^i, P^{i+j} ) \cong\\
+						  &\prod_{i,j\in\mathbb{Z} } \Hom_R(M^i, \Hom_R(N^j, P^{i+j} ) ) \\
+						  &\cong \prod_{i\in\mathbb{Z} } \prod_{j\in\mathbb{Z} } \Hom_R(M^i, \Hom_R(N^j, P^{i+j} ) ) \\
+						  &\cong \prod_{i\in\mathbb{Z} } \Hom_R(M^i, \prod_{j\in\mathbb{Z} } \Hom_R(N^j, P^{i+j} ) )
+	.\end{align*}
+	An element of this product is a tuple $\left\{ f^i \right\}_{i\in\mathbb{Z} } $ such that $f^i : M^i \to \prod_{j} \Hom_R(N^j, P^{i+j} ) $. Then simply define
+	\[
+		\underline{\mathcal{G} \Mod}_R(N,P)_j \coloneqq \prod_{j\in\mathbb{Z} } \Hom_R(N^j, P^{i+j} ) 
+	.\]
+	We thus have our adjunction $-\otimes M \dashv \underline{\mathcal{G} \Mod}_R$. We can simplify notation slightly.
+\end{remark}
+
+\begin{definition}\label{dfn:shift-functor}
+  Let $n\in\mathbb{Z} $. Then define the \emph{shift functor} $\mathcal{G} \Mod _R \to \mathcal{G} \Mod _R$, denoted $M\mapsto M[n]$, where $M[n]^{k} = M^{n+k}$. The action on morphisms is similar. A morphism $f : M \to N[n]$ is said to \emph{have cohomological degree $n$}, or to be a map $M\to N$ of cohomological degree $n$.
+\end{definition}
+
+Note that an element of $\underline{\mathcal{G} \Mod } _R(N,P)^j$ is a tuple $\left\{ f^i \right\} _{i\in\mathbb{Z} } $ of maps $f^i : N^i \to P^{i+j} $. Hence this is precisely the datum of a map $f : N \to P[j]$. Hence
+\[
+  \underline{\mathcal{G} \Mod }_R(N,P)^{\bullet} = \mathcal{G} \Mod (N,P[\bullet])
+.\]
+
+\begin{warning}
+  There is a lot of abuse of notation with the shift functor. For example, if we have a map $f : M \to N$ and a map $g : P \to M[n]$, we will typically simply write $f\circ g$ rather than $f[n]\circ g$, even though the latter is correct. Typically if we suppress the shift functor on a morphism, then it is clear from context what the overall cohomological degree is.
+\end{warning}
+
+
+
+\begin{notation}\label{notation:standardize}
+	Throughout \cref{sec:graded-algebra}, we have denoted the tensor product in $\mathcal{G} \Mod _R$ by $\otimes $ and the internal hom by $\underline{\mathcal{G} \Mod}_R$. These notations were very convenient in the short term for making distinctions between operations in $\mathcal{G} \Mod _R$ and $\Mod _R$, but will be inconvenient in the long term. Let $M,N$ be graded $R$-modules. We will write $M\otimes _RN$ for their graded tensor product and $\underline{\Hom}_R(M,N)$ for their internal hom. We reconcile this notation with the usual use of these notations in $\Mod_R$ as follows. Since there is a canonical embedding $\Mod _R\hookrightarrow \mathcal{G} \Mod _R$ by viewing $R$-modules as concentrated in degree 0, we can consider the graded tensors and internal homs of normal $R$-modules $M,N$. By \cref{const:day-convolution-for-modules},
+	\[
+		(M\otimes _RN)^k \cong \bigoplus_{i,j\in\mathbb{Z} }^{i+j=k} M^i\otimes _RN^j
+	.\]
+	Since $M^i \otimes_RN^j $ is nonzero if and only if $i=j=0$, in which case it is the usual tensor product $M\otimes _RN$, we obtain that the graded tensor product $M\otimes _RN$ is simply the usual tensor product of $R$-modules, concentrated in degree 0. Hence the inclusion is monoidal. Similarly, since $\Hom_R(M^i, N^j) $ is a singleton whenever $i$ or $j$ is nonzero, the internal hom
+	\[
+		\underline{\Hom}_R(M,N)^i \cong \prod_{j\in\mathbb{Z} } \Hom_R(M^j, N^{i+j} ) \cong \Hom_R(M^{0} , N^i) 	
+	\]
+	is nonzero only in degree 0, where it is simply $\Hom_R(M, N) $. Hence the inclusion also preserves the internal hom.
+\end{notation}
+
+So far, we have identified an extremely natural symmetric monoidal structure on graded $R$-modules, and computed the induced internal hom. However, topological invariants typically take values in \emph{differential graded $R$-modules}, which require slightly more structure.
+
+\begin{definition}\label{dfn:cochain}
+  A \emph{cochain complex} or \emph{differential graded $R$-module} is a pair $(M,\dd)$ where $M$ is an $R$-module and $\dd : M \to M[1]$ is an $R$-linear map such that for all $n\in\mathbb{Z} $, $\dd ^n \circ \dd ^{n-1} =0$. More succinctly, $\dd \circ \dd [-1]=0$. We typically write $\dd ^2=0$. A morphism $f : (M,\dd _M) \to (N,\dd _N)$ of differential graded $R$-modules is a morphism $M\to N$ of graded $R$-modules such that $f\circ \dd_N =\dd_M \circ f$. We call $\dd $ the \emph{differential} or \emph{boundary} morphism. The category of differential graded $R$-modules is denoted $\Ch_R$.
+\end{definition}
+
+\begin{convention} 
+	The functors $[n]$ defined in \cref{dfn:shift-functor} extend to functors $\Ch(R) \to \Ch(R) $. It is convention to define, if $(M,d_M)$ is a differential graded $R$-module, the differential $d_{M[n]} \coloneqq (-1)^{n} d_M[n]$.
+\end{convention}
+
+
+Given a differential graded $R$-module $M$, we will always understand $\dd _M$ to mean the differential of $M$. We may also write $\dd $ for the differential when confusion is not possible with other differentials. Some differentials have special notations, such as $\partial $ or $\Delta $.
+
+Any graded $R$-module $M$ can be regarded as a differential graded $R$-module by defining $\dd =0$. Unless otherwise specified, a graded $R$-module is always regarded as differential graded in this way.
+
+There is an evident forgetful functor $\Ch_R \to \mathcal{G} \Mod _R$. It is natural to ask for this functor to be monoidal, hence $\Ch_R$ should inherit the monoidal structure of graded $R$-modules. This requires endowing the graded tensor product with a differential. It is actually beneficial to start by endowing the internal hom with a differential; the differential on the graded tensor product will then follow as a consequence of this.
+
+
+\begin{construction}\label{const:internal-hom-differential}
+	For now, we will write the internal hom for $\Ch(R) $ as $\underline{\Ch}_R(-,-)$, and the normal hom as $\Ch_R(-,-)$.
+
+	Let $(M,\dd_M),(N,\dd _N)$ be differential graded $R$-modules. Since we want the tensor product to promote to $\Ch(R) $, it makes sense to define $\underline{\Ch} _R(M,N) = \underline{\Hom} _R(M,N)$, and to simply define the differentials. Initially this seems strange since $\underline{\Ch}_R(M,N)$ now contains information that does not respect the differential (for example, one might expect the degree 0 homogeneous elements to be precisely the chain maps $\Ch_R(M,N)$, but we have all graded $R$-module maps, not all of which are chain maps). However, this definition is forced if we want the forgetful functor to be monoidal. Luckily, the the differential will be forced to detect the chain maps, and in fact this is the defining property of the differential. We explore how this arises.
+
+  Note that the internal hom must respect the canonical identification
+	\[
+		\Ch_R(M,N) \cong \Ch_R(R\otimes _RM,N) \cong \Ch_R(R,\underline{\Ch}_R (M,N))
+	.\]
+  Recall by \cref{rmk:internal-hom} and the following discussion that degree 0 homogeneous elements of the internal hom are $\Hom_R(M,N)$. Let $f : R \to \underline{\Ch}_R(M,N)$, and consider the degree 0 morphism $f^0 : R^0 \to \Hom_R(M,N) $. Since $R^0=R$ is a ring concentrated in degree 0, $f^0$ is uniquely determined by the image of its identity element $1\in R$. In other words, the correspondence
+  \[
+     \Ch_R(R, \underline{\Ch}_R(M,N))\cong \Ch_R(M,N)
+  \]
+  is given by $f \mapsto f^0(1)$.
+
+  Since $f$ is a morphism of differential graded $R$-modules, we obtain $f^1 \circ \dd_R^0 = \dd^0\circ f^0$, where $\dd ^0$ is the zeroth degree of the differential on the internal hom. Since $R^1\cong 0$, we see that $\dd _R^0=0$, hence this equation reads $\dd ^0 \circ f^0=0$. In particular, $(\dd ^0\circ f^0)(1)=0$. Let $\varphi =f^0(1): M \to N$. As noted earlier, this must live in $\Ch_R(M,N)$, hence $\varphi $ is a cochain map, meaning $\dd _N \circ \varphi =\varphi \circ \dd _M$. In particular,
+	\[
+		\dd _N \circ \varphi -\varphi \circ \dd _M = 0 = \dd ^0(\varphi )
+	.\]
+	Note that $\dd _N \circ \varphi : M \to N[1]$ and $\varphi \circ \dd _M : M \to N[1]$, so this equality indeed holds. Moreover, suppose we have any graded $R$-module homomorphism $\psi : M \to N$ such that $\dd _N \circ \psi-\psi \circ \dd _M=0$. Then $\dd _N \circ \psi =\psi \circ \dd _M$, so $\psi $ is a differential graded map. Thus if we define
+	\[
+		\dd ^0(\psi )\coloneqq \dd _N \circ \psi -\psi \circ \dd _M
+	\]
+	for all $\psi \in \underline{\Ch}_R(M,N)^0$, then we obtain that the possible choices of $f^0(1)$ are precisely differential graded maps $\Ch_R(M,N)$, giving us our identification $\Hom_{R}(R, \Hom_R(M,N))\cong \Ch_R(M,N)$.
+
+	We now want to define $\dd ^i$ fully generally. Consider $\dd ^1$. If we defined $\dd ^1(f) = \dd _N \circ f - f\circ \dd _M$, then we would not obtain $\dd ^1 \circ \dd ^0=0$: let $f : M \to N$ be a differential graded $R$-module morphism. Then
+	\begin{align*}
+		(\dd ^1\circ \dd ^0)(f) = \dd ^1(\dd _N \circ f-f\circ \dd _M) &= \dd _N\circ \dd _N \circ f - \dd _N\circ f\circ \dd _M - \dd _N \circ f \circ \dd _M + f\circ  \dd _M \circ \dd _M\\
+								&=-2\dd _N \circ f \circ \dd _M\\
+								&\neq 0
+	.\end{align*}
+	It appears that there has been a sign mismatch which made cancellation fail. Indeed, this issue is resolved by instead defining $\dd ^1(f) = d_N \circ f + f \circ \dd _M$. The same logic shows that we must have $\dd ^2(f) = \dd _N \circ f - f \circ \dd _M$, or else we would have the same sign mismatch, and this shows $\dd ^3(f) = \dd _N \circ f + f \circ \dd _M$, and so on. In full generality we can thus define
+	\[
+		\dd ^i(f) = \dd _N \circ f - (-1)^{\left| f \right| } f\circ \dd _M
+	.\]
+  This yields our internal hom for cochains.
+\end{construction}
+
+\begin{notation}\label{notation:internal-hom-cochains}
+  From now on, we write the internal hom of $\Ch_R $ as $\underline{\Hom}_R(M,N)$, since it is the same as that of $\mathcal{G} \Mod _R$. However, we continue writing the unenriched hom-sets as $\Ch_R(M,N)$. Critically, note that the underlying graded set of the internal hom is \emph{not} $\Ch_R(M,N[\bullet])$.
+\end{notation}
+
+
+\begin{construction}\label{const:graded-tensor-differential}
+	We now promote the graded tensor product of \cref{dfn:graded-tensor} to $\Ch(R) $ such that $\Ch(R) $ is closed monoidal with internal hom as given in \cref{const:internal-hom-differential}. We would also like the evident forgetful functor $U : \Ch(R)  \to \mathcal{G} \Mod _R$ to be monoidal, so we are forced to define the tensor in $\Ch(R) $ in the same way as in $\mathcal{G} \Mod _R$. All we need to define are the differentials.
+
+  Let $M,N$ be differential graded $R$-modules. Recall from \cref{dfn:graded-tensor} that the tensor product is
+	\[
+		\left( M\otimes _RN \right) ^k = \bigoplus_{i,j\in\mathbb{Z} } ^{i+j=k} M^i\otimes _R N^j.
+	\]
+	It suffices to construct $R $-linear maps $\dd ^i : (M\otimes _RN)^{i-1}  \to (M\otimes _RN)^i$ which square to 0 by enforcing the tensor-hom adjunction.
+
+	As explored in \cref{DO THIS}, the adjunct $\Ch_{R} (M\otimes _RN,P)\cong \Ch_{R} (M,\HOM_{R}(N, P) )$ is given by mapping $f : M\otimes _RN \to P$ to a map $\widehat{f} : M \to \HOM_{R}(N, P) $ given by $\widehat{f} (m)=f(m\otimes -)$ for any homogeneous element $m\in M$. To simplify notation, write $\dd _h$ for the differential on the internal hom. For the tensor-hom adjunction to hold in $\Ch_{R} $, this map must commute with differentials in the sense that
+	\[
+		\dd _{h} \circ \widehat{f} =\widehat{f} \circ \dd _M
+	.\]
+	We evaluate both sides on a homogeneous element $m\in M$, yielding the equality
+	\[
+		\dd _h(\widehat{f} (m)) = \widehat{f} (\dd _M(m))
+	.\]
+	Note that $\left| \widehat{f} (m) \right| =\left| m \right| $ since $\widehat{f} $ is a morphism of graded modules. Applying this to the formula for $\dd _h$ found in \cref{const:internal-hom-differential}, we have that
+	\[
+		\dd _h(\widehat{f} (m)) = \dd _P\circ \widehat{f} (m) - (-1)^{\left| m \right| } \widehat{f} (m)\circ \dd _M
+	.\]
+	We now evaluate both sides on a homogeneous element $n\in N$:
+	\[
+		\dd _P(f(m\otimes n)) - (-1)^{\left| m \right| } f(m\otimes \dd _N(n)) = f(\dd _M(m)\otimes n)
+	.\]
+	Rearranging yields
+	\[
+		\dd _P(f(m\otimes n)) = f(\dd _M(m)\otimes n) + (-1)^{\left| m \right| } f(m\otimes \dd _N(n)) = f\left( \dd _M(m)\otimes n + (-1)^{\left| m \right| } m\otimes \dd _N(n) \right) 
+	\]
+	by $\mathbb{Z} $-linearity of $f$. Since this must hold on all $m\otimes n\in M\otimes _RN$, we obtain that
+	\[
+		\dd _P \circ f = f\circ \left(\dd _M \otimes _R1_N + (-1)^{\left| - \right| } 1_M \otimes _R \dd _N\right)
+	.\]
+	Since $f$ is a chain map, we have $\dd _P \circ f = f \circ \dd _{M\otimes_R N} $. We can choose $f,P$ such that $f$ is monic. Then we obtain
+	\[
+		\dd _{M\otimes _RN} (m\otimes n) = \dd _M(m) \otimes n + (-1)^{\left| m \right| } m\otimes \dd _N(n)
+	.\]
+	This defines the differential on $M\otimes _RN$. Note that it is $R$-bilinear in the relevant sense due to $R$-linearity of $\dd _M$ and $\dd _N$.
+\end{construction}
+
+
+\begin{warning} 
+There is an important realization to make at this point. In \cref{const:internal-hom-differential}, we pick up a factor of $(-1)^{\left| f \right| }$ in the definition of $\dd f$. In \cref{const:graded-tensor-differential}, we pick up a factor of $(-1)^{\left| m \right| } $. This has severe implications for the symmetric monoidal structure of $\Ch_R$, which are not immediately obvious. In particular, we want the forgetful functor $U : \Ch_R \to \mathcal{G} \Mod _R$ and the inclusion functor $\mathcal{G} \Mod _R \to \Ch_R$ to be symmetric monoidal, meaning in particular that they preserve the symmetry isomorphism. We would expect that the symmmetry isomorphism $\sigma : M\otimes _RN \cong N \otimes _RM$ in $\mathcal{G} \Mod _R$ is simply
+\[
+  \sigma (m\otimes n) = n\otimes m
+.\]
+For $U$ to be symmetric monoidal, we must have $U(\sigma )=\sigma $ is both the symmetry in $\Ch_R$ and $\mathcal{G} \Mod _R$, but since it is a natural transformation, each component must be a cochain map. Hence we require $\sigma : M\otimes _RN \cong N\otimes _RM$ to be a cochain map. Let's see if this definition of $\sigma $ commutes with differentials. Let $m\in M$ and $n\in N$ be homogeneous; we require
+\[
+  (\sigma \circ \dd )(m\otimes n) = (\dd \circ \sigma )(m\otimes n)
+.\]
+Calculating, we have
+\begin{align*}
+  (\sigma \circ \dd )(m\otimes n)&=\sigma (\dd m\otimes n + (-1)^{\left| m \right| } m\otimes \dd n)\\
+                                 &= \sigma (\dd m\otimes n) + (-1)^{\left| m \right| } \sigma (m\otimes \dd n) \\
+                                 &=n\otimes \dd m + (-1)^{\left| m \right| } \dd n\otimes m,
+\end{align*}
+where we have used the fact that since $\sigma $ is a cochain map, it must be $R$-linear. Now we expand the other side of the equation:
+\[
+  (\dd \circ \sigma )(m\otimes n) = \dd (n\otimes m) = \dd n \otimes m + (-1)^{\left| n \right| } m \otimes \dd n
+.\]
+Since there are no relations between $M$ and $N$, for us to have
+\[
+  n\otimes \dd m + (-1)^{\left| m \right| } \dd n + m = \dd n \otimes m + (-1)^{\left| n \right| } m\otimes \dd n,
+\]
+we would need $n\otimes \dd m = (-1)^{\left| m \right| } n\otimes \dd m$ and $\dd n\otimes m = (-1)^{\left| n \right| } \dd n\otimes m$. Clearly, this does not hold in general. Thus we \emph{cannot use this isomorphism}.
+\end{warning}
+
+\begin{construction}\label{const:koszul}
+  To compute what the symmetry isomorphism $\sigma $ must be, we employ naturality. Recall that a symmetric monoidal category requires $\sigma $ to be a natural isomorphism $\sigma _{a,b} : a\otimes b \cong b\otimes a$ for all objects $a,b$. More precisely, if $\mathcal{C} $ is a category and $\tau : \mathcal{C} ^2 \to \mathcal{C} ^2$ is the functor given by precomposition by the nontrivial transposition on 2 (recall $\left| S_2 \right| =2! = 2$; also recall $\mathcal{C}  \times\mathcal{C} \cong \Fun(2, \mathcal{C} )$ ), then
+  \[
+    \sigma : \otimes \cong \otimes \circ \tau 
+  .\]
+  Explicitly, for all $a,b\in \mathcal{C} $, $\tau (a,b) = (b,a)$,  so
+  \[
+    \sigma_{a,b} : a\otimes b\cong b\otimes a
+  .\]
+  We also note that for any morphisms $f,g$ in $\mathcal{C} $, we have $\tau (f,g)=(g,f)$ in $\mathbb{C} ^2$.
+
+  This isomorphism is required to satisfy Mac Lane's coherence conditions (\cite[\S7.7]{ml}), but those will not be important here. The important aspects are naturality, commutativity with differentials, and preservation of homogeneous degree.
+
+Let $p\in\mathbb{Z} $. Define the complex $D_p$ which is concentrated in degrees $p$ and $p+1$, where
+\[
+  D_p^p = R\{x\},\qquad D_p^{p+1} \coloneqq R\{\dd x\}
+.\]
+Here, the notation $R\{x\}$ denotes the free $R$-module generated by a formal symbol $x$, and $R\{\dd x\}$ denotes the free $R$-module generated by a formal symbol $\dd x$. Since differentials are $R$-linear, it suffices to define the differential on generators. Define $\dd (x) = \dd x$. Since all other degrees are trivial, this is evidently a cochain complex since all possible composites of differentials involve at least one 0 morphism. We call $x\in D_p$ the \emph{bottom generator}.
+
+The useful property of $D_p$ is the fact that for any cochain complex $M$, there is an isomorphism of sets $\Ch_R(D_p,M)\cong M^p$. Indeed, let $m\in M^p$ have degree $p$. Then there is a chain map $D_p\to M$ mapping $x\mapsto m$, and the requirements of this map to commute with the differentials force $\dd x \mapsto \dd m$. This determines the map on generators, hence the bijection is evident. This bijection is actually natural, yielding an isomorphism of functors $\Ch_R(D_p,-) \cong (-)^p$, but this fact will not be needed here, hence we avoid proving it.
+
+Now let $p,q\in \mathbb{Z} $ and denote the bottom generators of $D_p$, $D_q$ by $x,y$, respectively, and consider the tensor product $D_p \otimes _RD_q$. The element $x \otimes y$ must have degree $p+q$. More precisely,
+\[
+  (D_p\otimes _RD_q)^{p+q} \cong \bigoplus_{i+j=p+q} D_p^i \otimes _RD_p^j \cong D_p^p \otimes _R D_q^q \cong R\{x\} \otimes _R R\{y\} \cong R\otimes _RR \cong R
+.\]
+Hence the degree $p+q$ component of the graded tensor is free, and generated by $x\otimes y$. The upshot of this is that for any element $r\in (D_p\otimes _RD_q)^{p+q} $, there is some $\varepsilon (r)\in R$ such that
+\[
+  r = \varepsilon (r)x\otimes y
+.\]
+In particular, let $\sigma : D_p \otimes _R D_q \cong D_q \otimes _R D_p$ be the symmetry isomorphism for the monoidal structure on $\Ch_R$. It must be a chain map, and in particular a map of graded modules, hence it preserves degrees. Thus since $x\otimes y$ has degree $p+q$, we see that $\sigma (x\otimes y)$ has degree $p+q$. But by what we just found, there must be some $\varepsilon (x,y)\in R$ such that
+\[
+  \sigma (x\otimes y) = \varepsilon (x,y)y\otimes x
+.\]
+Here we note that $y\otimes x$ is the generator of $D_q \otimes _RD_p$ in $(p+q)$th degree, by the same logic as above.
+
+We now enforce naturality on $\sigma $. Let $M,N$ be cochain complexes, and let $m\in M^p$, $n\in N^q$ be homogeneous elements. As noted earlier, these induce maps $f_m : D_p \to M$ and $f_n : D_q \to N$ by the above formulas $x\mapsto m$ and $y\mapsto n$. Since tensor is a bifunctor, there is an induced map
+\[
+  f_m \otimes f_n : D_p\otimes _RD_q \to M\otimes _RN
+\]
+which is defined in the evident way by
+\[
+  (f_m\otimes f_n)(x\otimes y) = f_m(x) \otimes f_n(y) = m\otimes n
+.\]
+Naturality requires that the square
+\[
+  \begin{tikzcd}[row sep = 2.5em, column sep = 2.5em]
+  D_p \otimes D_q \ar[" f_m\otimes f_n ", r] \ar[" \sigma  "', d]  & M\otimes _RN \ar[" \sigma  ", d]  \\
+  D_q \otimes D_p \ar[" f_n \otimes f_m "', r]  & N \otimes _RM
+\end{tikzcd}
+\]
+commutes (here recall the action of $\tau $ on morphisms). Tracing the element $x\otimes y$ around the square, we see
+\[
+  \begin{tikzcd}[row sep = 2.5em, column sep = 2.5em]
+  x\otimes y \ar[" f_m\otimes f_n ", mapsto, r] \ar[" \sigma  "', mapsto, d]  & m\otimes n \ar[" \sigma  ", mapsto, d]  \\
+  \varepsilon (x,y)y\otimes x \ar[" f_n\otimes f_m "', mapsto, r]  & \varepsilon (x,y)n\otimes m = \sigma (m\otimes n)
+\end{tikzcd},
+\]
+where we have used $R$-linearity of $f_n\otimes f_m$ to write
+\[
+  (f_n\otimes f_m)(\varepsilon (x,y)y\otimes x) = \varepsilon (x,y)(f_n\otimes f_m)(y\otimes x) = \varepsilon (x,y)(n,m)
+.\]
+In particular, we obtain that for any homogeneous $m\in M$ and $n\in N$, the morphism $\sigma : M\otimes _RN \cong N\otimes _RM$ \emph{must} be of the form
+\[
+  \sigma (m\otimes n) = \varepsilon (x,y)n\otimes m
+\]
+for some coefficient $\varepsilon (x,y)\in R$. Note that $\varepsilon (x,y)$ is independent of $m$ and $n$, and depends only on their degrees. Thus we prefer to write $\varepsilon (p,q)$, where $p=\left| m \right| $ and $q=\left| n \right| $.
+
+We now use the fact that $\sigma $ commutes with differentials, and the definition of the differential on the graded tensor product, to compute $\varepsilon (p,q)$. In particular, we need to find $\varepsilon (p,q)\in R$ such that for all cochains $M,N$, the equation
+\[
+  (\dd \circ \sigma)(m\otimes n) = (\sigma \circ \dd )(m\otimes n)
+\]
+hold for all $m\in M^p$ and $n\in N^q$. Once again, using $R$-linearity of differentials and $\sigma $, we compute
+\[
+.\]
+\begin{align*}
+  (\dd \circ \sigma )(m\otimes n) &= \dd (\varepsilon (p,q)n\otimes m)\\
+                                  &= \varepsilon (p,q)\dd (n\otimes m)\\
+                                  &= \varepsilon (p,q)\dd n\otimes m + \varepsilon (p,q)(-1)^{\left| n \right| } n\otimes \dd m
+\end{align*}
+We also compute
+\begin{align*}
+  (\sigma \circ \dd )(m\otimes n)&=\sigma (\dd m\otimes n) + (-1)^{\left| m \right| } \sigma (m\otimes \dd n) \\
+                                 &= \varepsilon (p+1,q)(n\otimes \dd m) + (-1)^{\left| m \right| } \varepsilon (p,q+1)(\dd n\otimes m)
+\end{align*}
+Here we have used $\left| \dd m \right| =\left| m \right| +1$ and $\left| \dd n \right| =\left| n \right| +1$. Matching coefficients and rewriting independently of $m$ and $n$, we obtain the system of equations
+\[
+  \begin{cases}
+    \varepsilon (p,q) =(-1)^{p} \varepsilon (p,q+1) \\
+    \varepsilon (p+1,q) =(-1)^{q} \varepsilon (p,q)
+\end{cases}.
+\]
+Set $p=0$. Since $p =0$, we have $(-1)^{p} =1$, hence our equations read
+\[
+  \varepsilon (0,q) = \varepsilon (0,q+1),\qquad \varepsilon (1,q) = (-1)^{\left| n \right| } \varepsilon (0,q)
+.\]
+In particular, inducting on $q$ shows that when $p=q$,
+\[
+  \varepsilon (0,q) = \varepsilon (0,0)\qquad \forall q\in\mathbb{Z} 
+.\]
+
+We compute $\varepsilon (0,0)$ directly. By Mac Lane's coherence conditions (\cite[\S7.7]{ml}), since $R$ is the monoidal unit of $\Ch_R$, the left unitor $\lambda_M : R\otimes _RM \cong M$ and the right unitor $\rho_M : M\otimes _RR \cong M$ satisfy the compatibility condition
+\[
+  \rho  = \lambda \circ \sigma 
+.\]
+In particular, consider the diagram
+\[
+  \begin{tikzcd}[row sep = 2.5em, column sep = 2.5em]
+     R\otimes _RR \ar[" \sigma_{R,R}   "', d]   \ar[" \rho_R  ", dr]  &   \\
+   R\otimes_RR \ar[" \lambda_R  "', r]  & R
+\end{tikzcd},
+\]
+which commutes by this coherence condition. Note that the left unitor is defined by
+\[
+  \lambda : R\otimes M \to M,\qquad r\otimes m\mapsto r m
+.\]
+Mac Lane's coherence axioms for general monoidal categories (\cite[\S7.1]{ml}) require that the components $\lambda _R,\rho _R$ of the left and right unitors at the unit element agree. Hence $\rho _R : R\otimes _R \cong R$ is the same as $\lambda _R : R\otimes R \cong R$, hence $\rho _R(r\otimes s) = rs$. Now trace the element $1\otimes 1\in R\otimes _RR$ around the diagram to obtain the equality
+\[
+  \begin{tikzcd}[row sep = 2.5em, column sep = 2.5em]
+  1\otimes 1 \ar[" \rho _R ", mapsto, r] \ar[" \sigma _{R,R}  "', mapsto, d]  & 1 \ar[equals, d]  \\
+  \varepsilon (0,0)1\otimes 1 \ar[" \lambda _R "', r]  & \varepsilon (0,0)
+\end{tikzcd}.
+\]
+Thus $\varepsilon (0,0)=1$. By our earlier logic, $\varepsilon (0,q)=1$ for all $q\in\mathbb{Z} $.
+
+We now compute $\varepsilon (p,q)$ using our relation $\varepsilon (p+1,q) = (-1)^{q} \varepsilon (p,q)$. For example, we have
+\[
+  \varepsilon (1,q) = (-1)^{q} \varepsilon (0,q) = (-1)^{q} 
+,\]
+\[
+  \varepsilon (2,q) = (-1)^{q}\varepsilon (1,q) = (-1)^{q} (-1)^{q} =(-1)^{2q} 
+,\]
+\[
+  \varepsilon (3,q) = (-1)^{q}\varepsilon (2,q) = (-1)^{q} (-1)^{q}(-1)^{q}  =(-1)^{3q} 
+.\]
+Notice that in these three cases, $\varepsilon (p,q) = (-1)^{pq} $. We claim this is true in general. We proceed by induction. For $p\geq 0$, we have
+\[
+  \varepsilon (p+1,q) = (-1)^{q} (-1)^{pq} =(-1)^{pq+q} =(-1)^{(p+1)q} 
+.\]
+For $p\leq 0$, we note that $(-1)^{pq} =(-1)^{-pq} $, hence we have $\varepsilon (p-1,q) = (-1)^{p} \varepsilon (p,q)$, and the same induction proof suffices. Therefore $\varepsilon (p,q)=(-1)^{pq} $ in general.
+
+To summarize, if $M,N$ are cochains and $m\in M$, $n\in N$ are homogeneous elements, then the symmetry isomorphism $\sigma : M\otimes _RN \cong N\otimes _RM$ is defined by
+\[
+  \sigma (m\otimes n) = (-1)^{\left| m \right| \left| n \right| } n\otimes m
+.\]
+\end{construction}
+
+\begin{definition}\label{dfn:koszul-braiding}
+  We call the symmetry isomorphism $\sigma $ derived in \cref{const:koszul} the \emph{Koszul sign rule}, or \emph{Koszul braiding}. We use this as the symmetry isomorphism for both $\Ch_R$ and $\mathcal{G} \Mod _R$.
+\end{definition}
+
+
+\begin{corollary}\label{cor:dg-tensor-hom}
+	The inclusion functor $\mathcal{G} \Mod _R \to \Ch_{R} $ which views graded $R$-modules as having 0 differential is symmetric monoidal. The forgetful functor $U : \Ch_{R}  \to \mathcal{G} \Mod _R$ is symmetric monoidal.
+\end{corollary}
+\begin{proof}
+  We have verified everything other than the fact that $\sigma $ satisfies Mac Lane's coherence axioms for symmetric monoidal categories.
+\end{proof}
+
+The differential on the tensor product will turn out to be very interesting. Note that since adjunctions are unique, this is the unique differential on the tensor product which satisfies this corollary. Hence we have made no arbitrary choices in this section, as the only choice we made was that \cref{cor:dg-tensor-hom} should be true. This assumption led us to our definitons of the differential on the graded tensor, the internal hom, \emph{and} Koszul braiding as our new symmetry isomorphism. As we will see shortly, the cohomology $H^{\bullet}\underline{\Hom}_R(M,N)^k$ is precisely the homotopy classes of $\underline{\Hom} _R(M,N)$. Since homotopy classes themselves are defined in order to work in cohomology, we see that this symmetric monoidal structure is not only extraordinarily natural, but it plays nicely with cohomology theory.
+
+For now, we explore some consequences of Koszul braiding, and the signs that appear on the graded tensor and internal hom differentials. We begin with some simple observations concerning algebras in $\Ch_R$.
+
+\begin{definition}\label{dfn:associative-algebra}
+  Let $\Ass$ be the associative algebra operad. The category of graded associative $R$-algebras is the category $\Alg_{\Ass} (\mathcal{G} \Mod _R)$ of $\Ass$-algebras in $\mathcal{G} \Mod _R$, and is denoted $\mathcal{G} \Alg_{R} $. The category of differential graded associative $R$-algebras is the category $\Alg_{\Ass} (\Ch_R)$ of $\Ass$-algebras in $\Ch_R$, and is denoted $\mathcal{D} \mathcal{G} \Alg_{R} $.
+\end{definition}
+
+Let $A$ be a differential graded associative $R$-algebra. Then multiplication is a map $A\otimes _RA \to A$, hence if $a,b\in A$ are homogeneous elements, then we see that
+\[
+  \left| ab \right| =\left| a\otimes b \right| =\left| a \right| +\left| b \right| 
+\]
+since multiplication must be a map of cochains. We can also investigate how the differential interacts with multiplication.
+
+\begin{lemma}\label{lma:leibniz}
+  Let $A$ be a differential graded associative $R$-algebra. Then the differential satisfies a Leibniz rule: for all $xy\in A$, we have $\dd_A(xy) = (\dd_Ax)y + (-1)^{\left| x \right| } x(\dd_Ay)$.
+\end{lemma}
+\begin{proof}
+  Let $x,y\in A$ be homogeneous elements. Since $A$ is an $\Ass$-algebra in $\Ch_R$, we see that multiplication $\mu : A\otimes _RA \to A$ is a morphism in $\Ch_{R} $, hence it must satisfy $\mu \circ \dd _{A\otimes_RA} =\dd _A \circ \mu $. Using our definition of $\dd _{A\otimes _RA} $ from \cref{const:graded-tensor-differential}, we have
+  \begin{align*}
+    \dd _A(xy) &= (\dd _A \circ \mu )(x\otimes y)\\
+                              &= \mu \left( \dd _A(x)\otimes y + (-1)^{\left| x \right| } x\otimes \dd _A(y) \right)\\
+                              &=\mu \left( \dd _A(x)\otimes y \right) +(-1)^{\left| x \right| } \mu \left( x\otimes \dd _A(y) \right) \\
+                              &=\dd _A(x)y+(-1)^{\left| x \right| } x\dd _A(y).
+  \end{align*}
+\end{proof}
+
+\begin{definition}\label{dfn:commutative-algebra}
+  Let $\Com$ be the commutative algebra operad. The category of graded commutative $R$-algebras is the category $\mathcal{C} \Alg_{\Com} $ of symmetric $\Com$-algebras in $\mathcal{G} \Mod _R$, and is denoted $\mathcal{G} \mathcal{C} \Alg_{R} $. The category of differential graded commutative $R$-algebras is the category $\Alg_{\Com} (\Ch_R)$ of symmetric $\Com$-algebras in $\Ch_R$, and is denoted $\mathcal{D} \mathcal{G} \mathcal{C} \Alg_{R} $.
+\end{definition}
+
+\begin{lemma}\label{lma:koszul-comm-alg}
+  Let $A$ be a differential graded commutative $R$-algebra. Then $A$ is a differential graded associative $R$-algebra such that for all $x,y\in A$,
+  \[
+    xy = (-1)^{\left| x \right| \left| y \right| } yx
+  .\]
+\end{lemma}
+\begin{proof}
+  Indeed, ignoring the symmetric structure, $\Ass$ and $\Com$ are the same operad. Thus it suffices to show $xy=(-1)^{\left| x \right| \left| y \right| } yx$. The $S_n$-action on $\Com$ is trivial so if $k$ is an $n$-ary operation in $\Com$ and $\tau \in S_n$ is any permutation, we have $k = k\cdot \tau $. Denote by $k_A$ the corresponding $n$-ary operation in the symmetric algebra $A$. Recall that symmetric algebras are $S_n$-equivariant, hence for any $n$-ary operation $k$ and any $\tau \in S_n$, we have
+  \[
+    (k\cdot \tau )_A = k_A \circ (\sigma \otimes \sigma \otimes \cdots \otimes \sigma ),
+  \]
+  where the configuration of $\sigma $'s corresponds to the arrangement of elements of $\tau $ (this is precisely the colored operad structure of a symmetric monoidal category). However, $k\cdot \tau =k$, so we obtain that for any configuration $\widetilde{\tau } $ of symmetry morphisms with corresponding permutation $\tau $,
+  \[
+    k_A = (k\cdot \tau )_A = k_A \circ \widetilde{\tau } 
+  .\]
+  In particular, let $\mu $ be the binary operation in $\Com$, and let $\tau $ be the transposition $(01)$. Observe that
+  \[
+    xy = \mu _A(x\otimes y) = (\mu \cdot \tau )_A(x\otimes y) = (\mu _A\circ \sigma )(x\otimes y)
+  \]
+  \[
+  =(-1)^{\left| x \right| \left| y \right| } \mu (y\otimes x) = (-1)^{\left| x \right| \left| y \right| } yx
+  .\]
+  Thus we conclude.
+\end{proof}
+
+The study of graded and differential graded algebra is easily motivated by topology. Although a precise investigation of the reasons for this would take us too far afield, it will be motivational to briefly discuss some important constructions and results.
+
+\begin{definition}\label{dfn:cohomology}
+  Let $M$ be a cochain complex, and write $\dd ^n : M^{n-1}  \to M^n$ for the differential. The \emph{cohomology} of $M$, denoted $H^{\bullet}(M)$, is the graded $R$-module defined by
+  \[
+    H^k(M) = \frac{\Ker \dd ^n}{\Im \dd ^{n-1} } 
+  .\]
+  This is well-defined since $\dd ^n \circ \dd ^{n-1} =0$ implies that the image of $\dd ^{n-1} $ must fall fully within the kernel of $\dd ^n$.
+\end{definition}
+
+\begin{proposition}\label{prp:functoriality-cohomology}
+  Cohomology is a functorial construction.
+\end{proposition}
+\begin{proof}
+  Since $\mathcal{G} \Mod _R$ is a functor category and $\Mod _R$ is complete and cocomplete, it suffices to show that cochains are stable under limits and colimits. The statement then follows by functoriality of (co)limit in (co)complete categories (\cite{ml}). We prove this in the following proposition.
+\end{proof}
+\begin{proposition}\label{prp:cocomplete}
+  The category $\Ch_R$ is complete and cocomplete.
+\end{proposition}
+\begin{proof}
+  We appeal to \cite[\S5.2 Thm.~1]{ml} and prove stability under products and equalizers. The proof for cocompleteness is analogous and we leave it to the reader. Let $\left\{ (M_i ,\dd _i)\right\}_{i\in I} $ be cochain complexes, and note that the product $\prod_{i} M_i$ is taken componentwise:
+  \[
+    \left( \prod_{i\in I} M_i \right) ^k = \prod_{i\in I} M_i^k
+  \]
+  by \cite[\S5.3 Thm.~1]{ml}. It suffices to show that $\prod_{i} \dd _i$ is a differential. Indeed, it is evidently $R$-linear, so for any tuple $\left\{ m_i \right\} _{i\in I} \in \prod_{i} M_i$, we compute
+  \[
+    \left( \prod_{i\in I} \dd _i^2 \right) \left\{ m_i \right\}_{i\in I} = \left\{ \dd _i^2m_i \right\}_{i\in I} =\left\{ 0 \right\}_{i\in I} =0
+  .\]
+  Now let $f,g : M \to N$ be cochain maps. Since free $R$-modules exist, hence the forgetful functor $U : \Mod _R \to \Set $ is right adjoint, by \cite[\S5.5 Thm.~1]{ml} the equalizer in $\Mod _R$ has the same underlying structure as the equalizer of sets. Hence by \cite[\S5.3 Thm.~1]{ml}, we have
+  \[
+    \mathrm{Eq}^n(f,g) = \left\{ m\in M^n \mid f^n(m)=g^n(m) \right\} 
+  .\]
+  Since this is a subcomplex of $M$, we see that the differential must be inherited, hence there is an evident differential such that $\mathrm{Eq} (f,g)$ is universal.
+\end{proof}
+
+The idea of cohomology is to obtain more computable modules than the cochains themselves. For example, given a space $X$, one defines the singular cochains $C^{\bullet}(X)$ by taking the graded dual of the complex whose $(-n)$th degree consists of the free $R$-module on the set of all continuous maps from the $n$-simplex $\Delta ^n \to X$. This is a massive, and generally intractible $R$-module. However, the cohomology is oftentimes very computable, and when $R$ is a field it is very often finite dimensional. This provides us with a set of very computable and very topologically interesting invariants.
+
+This suggests a homotopy theory of cochain complexes: define an equivalence $M \simeq N$ of cochains to be a map $f : M \to N$ which descends to an isomorphism $H^{\bullet}(f) : H^{\bullet}(M) \cong H^{\bullet}(N)$ on cohomology. We usually call such a map a \emph{quasi-isomorphism}. There are a number of approaches to this homotopy theory, especially in interesting subcategories of $\Ch_R$ consisting of complexes that are bounded in at least one direction, but to work in maximal generality we pass to the $\infty $-categorical localization, denoted $\mathcal{D} _{\infty } (R)$ and called the \emph{derived $\infty $-category of cochains}.
+
+
+
+
+
+\begin{definition}[\cite{kerodon} 2.5.3.1, 2.5.3.5]\label{dfn:6-1-10}
+	Let $\mathcal{C} $ be a $\Ch_{\mathbb{Z} } $-category with $\Ch_{\mathbb{Z} } $-hom $\underline{\mathcal{C} }(-,-) $. Define the simplicial set $\mathrm{N}^{\mathrm{dg} }_{\bullet} (\mathcal{C} )$ as follows.
+	\begin{itemize}
+		\item An $n$-simplex $\sigma \in \mathrm{N} ^{\mathrm{dg} }_n(\mathcal{C} )$ is a pair of tuples
+			\[
+				\sigma=\left( \left\{ x_i \right\}_{1\leq i\leq n} , \left\{ f_I \mid I = \left\{ i_0 > i_1 > \cdots > i_k \right\} \subseteq [n]\right\} \right) 
+			,\]
+			where each $x_i$ is an object of $\mathcal{C} $, and $f_I$ is a homogeneous element of $\underline{\mathcal{C} } (x_{i_k} ,x_{i_0} )^{1-k} $ of degree $1-k$, satisfying the identity
+			\[
+			\dd f_I = \sum_{a=1}^{k-1} (-1)^{a} \left( f_{\left\{ i_0 > \cdots > i_a \right\} } \circ f_{\left\{i_a > \cdots > i_k\right\}} - f_{I\setminus \left\{ i_a \right\} }  \right) 
+			.\]
+			Here $\dd $ is the differential of $\underline{\mathcal{C} } $. Note that this requires $I$ have at least two elements.
+		\item Given a morphism $\alpha : [n] \to [m]$ in the simplex category, the map $\alpha ^* : \mathrm{N} ^{\mathrm{dg}}_m(\mathcal{C} ) \to \mathrm{N} ^{\mathrm{dg} } _n(\mathcal{C} )$ is given by
+			\[
+				\left( \left\{ x_i \right\}_{1\leq i\leq m} ,\left\{ f_I \right\}  \right) \mapsto \left( \left\{ x_{\alpha (j)}  \right\}_{1\leq j\leq n} ,\left\{ g_J \right\}  \right) 
+			\]
+			for
+			\[
+				g_J \coloneqq 
+				\begin{cases}
+					f_{\alpha (J)} ,& \alpha |J\text{ is injective}\\
+					1_{x_i} ,& J=\left\{ j_0 > j_1 \right\} \text{ with } \alpha (j_0)=\alpha (j_1)=i\\
+					0,& \text{otherwise} 
+				\end{cases}
+			.\]
+	\end{itemize}
+\end{definition}
+It is shown in \cite{kerodon} 2.5.3.10 that $\mathrm{N} ^{\mathrm{dg} }_{\bullet}(\mathcal{C} )$ is a quasi-category. Note that the definition Lurie presents works with homological grading conventions, whereas we work with cohomological grading conventions. Thus, a morphism of degree $k$ for Lurie has degree $-k$ for us.
+
+In the special case $\mathcal{C} =\Ch_R$, we note that since all $R$-modules are abelian groups, there is a symmetric monoidal forgetful functor $\Ch_R \to \Ch_{\mathbb{Z} } $, hence the internal enrichment of $\Ch_R$ induces a $\Ch_{\mathbb{Z} } $-enrichment. Thus we define
+\[
+  \mathcal{D} _{\infty } (R) \coloneqq \mathrm{N} ^{\mathrm{dg} }_{\bullet}(\Ch_R)
+.\]
+Recall that the $\infty $-category of spaces is defined as the homotopy coherent nerve $\mathcal{S} \coloneqq \mathrm{N}^{\mathrm{h}}_{\bullet}(\mathcal{K} \mathrm{an} )$, for $\mathcal{K} \mathrm{an} \subseteq \sSet $ the full $\sSet $-subcategory of simplicial sets spanned by Kan complexes. The singular cochains functor $C^{\bullet} : \Top \simeq \sSet  \to \Ch_R$ induces an $\infty $-functor $C_{\infty } : \mathcal{S}  \to \mathcal{D} _{\infty } (R)$ as follows. TODO: FINISH
+
+\subsection{Derivations}
+
+We have at this point seen deep connections between the homotopy theory of spaces and the homotopy theory of cochains, and many examples of topological invariants taking values in cochains. This motivates the abstract study of cochain complexes as an algebraic tool used to fascilitate computation in the world of topology. There are many interesting areas to focus on here. The derivative arises when investigating algebraic aspects of $\Ch_R$, so we will investigate this area.
+
+Recall from \cref{lma:leibniz} that a differential graded associative algebra $A$ has a differential which acts as
+\[
+  \dd (xy) = (\dd x)y + (-1)^{\left| x \right| } x(\dd y)
+.\]
+We call this a \emph{graded Leibniz rule}, and we call $\dd $ a \emph{derivation}.
+
+\begin{definition}\label{dfn:derivation}
+  Let $A$ be a graded associative $R$-algebra. A \emph{derivation} $D$ on $A$ of degree $k$ is a map $D : A \to A[k]$ such that for all homogeneous $a,b\in A$, the map $D$ satisfies the graded Leibniz rule
+  \[
+  D(ab) = (Da)b + (-1^{\left| a \right| }) a(Db)
+  .\]
+  The set of degree $k$ derivations on $A$ is denoted $\operatorname{Der}^k(A)$.
+\end{definition}
+\begin{variant}
+  If $\mu : N\otimes _RP \to M$ is a binary operation, then we can more generally define a \emph{derivation for $\mu $} to be a map $D : M \to M$ with
+  \[
+    (D \circ \mu )(x\otimes y) = \mu (Dx \otimes y) + (-1)^{\left| x \right| } \mu (x\otimes Dy)
+  .\]
+  We will not pursue such generality, but it's important to know that derivations can exist for maps beyond multiplication. We can also define derivations for higher arity maps: if $\mu : A^{\otimes n}  \to A$ (once again we can use different modules, but we refrain for simplicity), then a derivation $D$ for $\mu $ satisfies
+  \[
+    (D\circ \mu )(x_1 \otimes \cdots \otimes x_n) = \sum_{i=1}^{n} (-1)^{\sum_{j=1}^{i-1} \left| x_j \right| } \mu (x_1, \ldots , Dx_i, \ldots , x_n)
+  .\]
+\end{variant}
+
+Derivations of a differential graded associative $R$-algebra naturally form their own algebraic structure, known as a \emph{differential graded Lie $R$-algebra}.
+
+\begin{construction}\label{const:lie-operad}
+	We define the Lie operad $\mathfrak{Lie}_R$ as a symmetric $\Mod _R$-operad.
+
+  Let $V_n$ be a free $R$-module on $n$ symbols. Let $\mathfrak{f}(V_n)$ be the \emph{free Lie $R$-algebra} on $V_n$, formally defined as the left adjoint to the forgetful functor. To construct $\mathfrak{f}(V_n)$ explicitly, let $T(V_n) = \bigoplus_{k\geq 0} V_n^{\otimes k}$ be the tensor $R$-algebra, which forms a Lie $R$-algebra via $[x,y]\coloneqq x\otimes y-y\otimes x$. Then $F(V_n)$ is the Lie $R$-subalgebra generated by the image of $V_n$ under the inclusion $V_n \subseteq T(V_n)$.
+		
+  An element of $F(V_n)$ is thus an $R$-linear combination of a nested collection of commutators of elements of $V_n$. For example, $[x_1,[x_2,x_3]]$ and $[[x_1,x_2],x_3]$ are both valid nested commutators of $3$ elements. We will typically denote a nested commutator involving elements $x_1, \ldots , x_n$ as $P(x_1, \ldots , x_n)$ when we do not need to be specific about the precise way the commutators are nested, and we will call $P(x_1, \ldots , x_n)$ a \emph{Lie polynomial}.
+		
+  Define the space $\mathfrak{Lie}_R(n)$ of $n$-multimorphisms as the subspace of $F(V_n)$ spanned by Lie polynomials $P(x_1, \ldots , x_n)$ where each $x_i$ appears exactly once. Given $P(x_1, \ldots ,x_n)\in \mathfrak{Lie} _R(n)$ and $\sigma \in S_n$, define the $S_n$-action to be
+			\[
+				(P\cdot \sigma )(x_1, \ldots ,x_n) = P(x_{\sigma (1)} , \ldots , x_{\sigma (n)} ).
+			\]
+		
+      Let $P\in \mathfrak{Lie} _R(m)$, let $f : \left\langle n \right\rangle  \to \left\langle m \right\rangle $, and let $Q_j\in \mathfrak{Lie}_R(f^{-1} (j))$ for all $j\in \left\langle m \right\rangle $. The composition map is defined as $Q_1 \otimes_R \cdots \otimes _RQ_m \otimes_R P \mapsto P(Q_1, \ldots ,Q_m)$, where the notation means substitution. or example, if $P(x_1, x_2)=[x_1,x_2]$, if $Q_1(y_1, y_2,y_3)=[[y_1,y_2],y_3]$, and $Q_2(z_1,z_2,z_3)=[z_1,[z_2,z_3]]$, then
+			\[
+				P(Q_1,Q_2) = [[[y_1,y_2],y_3],[z_1,[z_2,z_3]]]
+			.\]
+\end{construction}
+
+\begin{discussion}\label{disc:lie-operad}
+	The definition of the $\mathfrak{Lie}_R$ operad is highly involved and deserves significant analysis. The reason for requiring enrichment over $\Mod _R$ is twofold. First, the Jacobi identity requires enrichment over abelian groups in some sense, since we need to be able to add and negate morphisms. Additionally, $R$-multilinearity of the Lie bracket requires $R$-enrichment. Thus we will see later that a Lie $R$-algebra is an algebra over the operad $\mathfrak{Lie} _R$ in $\Mod _R$. For now, we investigate the structure of the operad itself. We start with the basic structure of the spaces of multimorphisms.
+
+	Since $V_0 \cong 0$, we see that $F(V_0) \cong 0$ contains exactly one element. One can define the zero Lie polyomial $P(0)=0$, showing that $\mathfrak{Lie} _R(0)\cong 0$. This will guarentee that the element 0 of a Lie $R$-algebra annihilates higher arity operations.
+
+	Since $V_1$ is 1-dimensional, any nonzero element forms a basis. Let $x\in V_1$ be nonzero. The only valid Lie polynomial of degree 1 is $P(x) = x$, so we see there is at least one unary operation in $\mathfrak{Lie} _R(1)$. We call this operation the \emph{identity morphism}, meaning we have $\mathfrak{Lie} _R(1)\cong \left\langle P=1_x \right\rangle $ is the free $R$-module on the identity morphism. Note that $P + P = 2P \neq P$, so $\left\{ P \right\} $ is not an $R$-module, hence this module is nontrivial, unlike the nullary operations.
+
+	Now we consider $V_2$, which is where we expect to see some notion of a Lie bracket. Since $V_2$ has dimension 2, we can choose a basis $\left\{ x,y \right\} $ for $V_2$. The only valid Lie polynomials of degree 2 are $P(x,y) = [x,y]$ and $Q(x,y) = [y,x]$. However, in the tensor $R$-algebra $T(V_2)$, it can be shown that $[x,y]=-[y,x]$, hence $Q=-P$. We thus find that $\mathfrak{Lie} _R(2) \cong \left\langle P \right\rangle $ is the 1-dimensional free $R$-module generated by $P(x,y) = [x,y]$. It will be important to note for later that if $\tau =(12)\in S_2$ is the nontrivial permutation, then $P\cdot \tau =Q=-P$. We will call this element the Lie bracket.
+
+  Now consider $V_3$, which will be the final space we consider. Let $\mu (x,y)$ be the Lie polynomial $[x,y]$ that we previously denoted by $P$. Let $x_1,x_2,x_3\in V_3$ be generators. It is clear that $\mathfrak{Lie} _R$ is spanned by all permutations of the two possible nested commutators $P(x_1,x_2,x_3)=[x_1,[x_2,x_3]]$ and $Q(x_1,x_2,x_3)=[[x_1,x_2],x_3]$. However, by antisymmetry of the commutator in the tensor algebra,
+	\[
+		Q(x_1,x_2,x_3) = [[x_1,x_2],x_3] = -[x_3,[x_1,x_2]] = P(x_3,x_1,x_2) = (P \cdot (123))(x_1,x_2,x_3)
+	.\]
+	Thus $Q$ is in the span of the permutations of $P$, hence $\mathfrak{Lie}_R(3) \cong \left\langle P\cdot S_3 \right\rangle $. Using the fact that $T(V_3)$ is the tensor algebra, expanding all the brackets can compute the identity
+	\[
+		P(x_1,x_2,x_3) + P(x_2,x_3,x_1) + P(x_3,x_1,x_2) = 0
+	.\]
+	Let $1_*$ be the identity morphism, and note that $P = \mu \circ (1_*,\mu )$. We will thus rewrite this as
+	\[
+		(\mu \circ (1_*,\mu ))(x_1,x_2,x_3) + (\mu \circ (1_*,\mu ))(x_2,x_3,x_1) + (\mu \circ (1_*,\mu ))(x_3,x_1,x_2)=0
+	.\]
+  Here $1_*$ is the identity morphism. It thus suffices to show $P=\mu \circ (1_*,\mu )$. Recall from \cref{const:lie-operad} that composition is given by substitution, meaning $\mu \circ (1_*,\mu ) = \mu (1_*,\mu )$. Evaluating on the basis yields
+	\[
+		(\mu (1_*,\mu ))(x_1,x_2,x_3) = \mu (1_*(x_1),\mu (x_2,x_3)) = [x_1,[x_2,x_3]] = P(x_1,x_2,x_3)
+	.\]
+  We call this particular identity the \emph{Jacobi identity}.
+\end{discussion}
+
+\begin{definition}\label{dfn:lie-algebra}
+	A \emph{Lie $R$-algebra} is an algebra for $\mathfrak{Lie}_R$ over $\Mod _R$. The category of Lie $R$-algebras, denoted $\Lie _R$, is the category $\mathcal{C}\Alg_{\mathfrak{Lie}_R} (\Mod _R)$.
+\end{definition}
+
+\begin{discussion}\label{disc:lie-algebra-modules}
+	The structure of Lie $R$-algebras should aready be fairly well-understood from \cref{disc:lie-operad}, especially since the category of enrichment is concrete, meaning the study of enriched category theory is simplified by identifying with the underlying category. Let $\mathfrak{g} $ be a Lie $R$-algebra. All arity $n\geq 2$ operations are generated by the Lie bracket $\mu $ and the identity morphism. Moreover, we immediately observe the identities
+  \[
+    [x,y] = -[y,x],\qquad [x,[y,z]] + [y,[z,x]] + [z,[x,y]] = 0,
+  ,\]
+  where
+  \[
+    [-,-]: \mathfrak{g} \otimes _R\mathfrak{g}  \to \mathfrak{g} 
+  \]
+  is the Lie bracket.
+\end{discussion}
+
+\begin{definition}\label{dfn:dgla-operad}
+  Define the graded Lie operad $\mathfrak{gLie}_R$ to be the $\mathcal{G} \Mod _R$-operad where $\mathfrak{gLie}_R(n)$ is defined as $\mathfrak{Lie}_R$ concentrated in degree 0. A \emph{graded Lie $R$-algebra} is an algebra for $\mathfrak{gLie}_R$ over $\mathcal{G} \Mod _R$. The category of graded Lie $R$-algebras, denoted $\mathcal{G} \Lie _R$, is the category $\mathcal{C}\Alg_{\mathfrak{gLie}_R} (\mathcal{G} \Mod _R)$. 
+  
+  Define the differential graded Lie operad $\mathfrak{dgLie}_R$ to have $\mathfrak{dgLie}_R(n)\coloneqq  \mathfrak{gLie}_R(n)$ together with the 0 differential.  A \emph{differential graded Lie $R$-algebra} is an algebra for $\mathfrak{dgLie} _R$ over $\Ch_{R} $. The category of differential graded Lie $R$-algebras, denoted $\mathcal{D} \mathcal{G} \Lie_R$, is the category $\mathcal{C}\Alg_{\mathfrak{dgLie}_R} (\Ch_{R} )$.
+\end{definition}
+
+\begin{discussion}\label{disc:graded-lie-alg}
+  Let $\mathfrak{g} $ be a graded Lie $R$-algebra. We see first that $\mathfrak{g} $ is a graded $R$-module. By \cref{disc:lie-algebra-modules}, we see that there is a map $[-,-]: \mathfrak{g} \otimes _R\mathfrak{g}  \to \mathfrak{g} $ induced by the 2-ary generator $\mu \in \mathfrak{gLie}_R(2)^0$. By \cref{disc:lie-operad}, we have that $\mu \cdot (12) = -\mu $ It will be useful to view $\mathfrak{g} $ as a functor of colored operads, so write $[-,-] = \mathfrak{g} (\mu )$. Note that the action of the transposition $(12)$ in symmetric monoidal categories is the symmetry isomorphism, hence if $\sigma $ is Koszul braiding, then we must have
+  \[
+    (-1)^{\left| x \right| \left| y \right| }[y,x] =([-,-]\circ \sigma )(x,y) = (\mathfrak{g} (\mu )\circ \sigma) (x,y) 
+  \]
+  \[
+    = \mathfrak{g} (\mu \cdot (12))(x,y) = \mathfrak{g} (-\mu )(x,y) = -\mathfrak{g} (\mu )(x,y) = -[x,y]
+  .\]
+  It follows that
+  \[
+    [x,y] = -(-1)^{\left| x \right| \left| y \right| } [y,x]
+  .\]
+  We call this property \emph{graded antisymmetry}.
+
+	We also remark that since $[-,-]: \mathfrak{g} \otimes _R\mathfrak{g}  \to \mathfrak{g} $ is a morphism of graded $R$-modules, it must preserve degrees. Using the explicit construction of the graded tensor product in \cref{dfn:graded-tensor}, it follows that $[x,y]$ has degree $\left| x\otimes y \right| =\left| x \right| +\left| y \right| $. This is sometimes written as $[\mathfrak{g} ^i,\mathfrak{g} ^j]\subseteq \mathfrak{g} ^{i+j} $.
+
+	We next show the Lie bracket satisfies a \emph{graded Jacobi identity}, which is usually written as
+	\begin{equation}\label{eq:2.3.9.1}
+		[x,[y,z]]=[[x,y],z]+(-1)^{\left| x \right| \left| y \right| } [y,[x,z]].\tag{$*$}
+	\end{equation}
+	The Jacobi identity in $\mathfrak{gLie}_R$ can be rewritten using the permutations $\tau_1 = (123)$ and $\tau _2 = (132)=(123)^2$. We have
+	\[
+		(\mu \circ (1,\mu ))+(\mu \circ (1,\mu ))\cdot \tau_1 + (\mu \circ (1,\mu ))\cdot \tau _2=0
+	.\]
+  Mac Lane's coherence axioms for symmetric monoidal categories (\cite{ml}) prove that we may write the action of these permutations on $\mathcal{G} \Mod _R$ as follows:
+	\[\begin{tikzcd}[row sep = 2.5em, column sep = 2.5em]
+	x\otimes y\otimes z \ar[" \tau _1 ", bend left, rr] \ar[" \sigma \otimes 1  ", r]  & y\otimes x\otimes z \ar[" 1\otimes \sigma  ", r]  & y\otimes z\otimes x,
+	\end{tikzcd}\]
+	\[\begin{tikzcd}[row sep = 2.5em, column sep = 2.5em]
+	x\otimes y\otimes z \ar[" \tau _2 ", bend right, rr] \ar[" 1\otimes \sigma  ", r]  & x\otimes z\otimes y \ar[" \sigma \otimes 1 ", r]  & z\otimes x\otimes y.
+	\end{tikzcd}\]
+	Since $\mathfrak{g} $ is a $\mathcal{G}\Mod _R$-functor and a functor of symmetric colored operads, it preserves the $S_3$-action, addition, and the zero element. We thus have
+	\begin{align*}
+		\mathfrak{g} ( (\mu \circ (1,\mu ))+(\mu \circ (1,\mu ))\cdot \tau_1 + (\mu \circ (1,\mu ))\cdot \tau _2 ) &= \mathfrak{g} ( \mu \circ (1,\mu ) ) +\mathfrak{g} (\mu \circ (1,\mu ))\circ \tau _1+\mathfrak{g} (\mu \circ (1,\mu ))\circ \tau _2\\
+															   &=[-,[-,-]]+[-,[-,-]]\circ \tau _1 + [-,[-,-]]\circ \tau _2\\
+															   &=0
+	.\end{align*}
+	We evaluate this on an element $x\otimes y\otimes z$:
+	\[
+		([-,[-,-]]+[-,[-,-]]\circ \tau _1 + [-,[-,-]]\circ \tau _2)(x\otimes y\otimes z)
+	\]
+	\begin{equation}\label{eq:2.3.9.2}
+		=[x,[y,z]]+(-1)^{\left| x \right| \left| y \right| } (-1)^{\left| x \right| \left| z \right| } [y,[z,x]]+(-1)^{\left| y \right| \left| z \right| } (-1)^{\left| x \right| \left| z \right| } [z,[x,y]]=0.\tag{$**$}
+	\end{equation}
+	One form of the Jacobi identity (the one listed on Wikipedia) is derived from this as follows. We multiply both sides by $(-1)^{\left| x \right| \left| z \right| } $ to obtain
+	\[
+		(-1)^{\left| x \right| \left| z \right| } [x,[y,z]]+(-1)^{\left| x \right| \left| y \right| } [y,[z,x]]+(-1)^{\left| y \right| \left| z \right| } [z,[x,y]]=0
+	.\]
+	The other form \eqref{eq:2.3.9.1} of the Jacobi identity is derived from \eqref{eq:2.3.9.2} as follows.
+
+	We can rewrite the second and third terms using graded antisymmetry. For the second term, applying graded antisymmetry to the inner bracket yields $[z,x] = -(-1)^{\left| x \right| \left| z \right|}[x,z]$, so
+    \[
+        (-1)^{\left| x \right| \left| y \right| + \left| x \right| \left| z \right| } [y,[z,x]] = -(-1)^{\left| x \right| \left| y \right| + 2\left| x \right| \left| z \right| } [y,[x,z]] = -(-1)^{\left| x \right| \left| y \right|} [y,[x,z]]
+    .\]
+    For the third term, recall that the degree of $[x,y]$ is $\left| x \right| + \left| y \right|$. Applying graded antisymmetry to the outer bracket yields $[z,[x,y]] = -(-1)^{\left| z \right|(\left| x \right| + \left| y \right|)} [[x,y],z]$, so
+    \[
+        (-1)^{\left| y \right| \left| z \right| + \left| x \right| \left| z \right| } [z,[x,y]] = -(-1)^{2\left| y \right| \left| z \right| + 2\left| x \right| \left| z \right| } [[x,y],z] = -[[x,y],z]
+    .\]
+    Substituting these back into our evaluated sum gives
+    \[
+        [x,[y,z]] - (-1)^{\left| x \right| \left| y \right| } [y,[x,z]] - [[x,y],z] = 0
+    ,\]
+    which rearranging yields equation \eqref{eq:2.3.9.1}:
+    \[
+        [x,[y,z]]=[[x,y],z]+(-1)^{\left| x \right| \left| y \right| } [y,[x,z]]
+    .\]
+    Thus we find that a graded Lie $R$-algebra is simply a graded $R$-module $\mathfrak{g} $ with a graded antisymmetric map $[-,-]: \mathfrak{g} \otimes _R\mathfrak{g}  \to \mathfrak{g} $ satisfying a graded Jacobi identity.
+\end{discussion}
+
+\begin{discussion}\label{disc:dgla}
+	Now let $\mathfrak{g} $ be a differential graded Lie $R$-algebra. Since this is an object of $\Ch_{R} $ (with some extra algebraic properties), it has a differential $d$. By \cref{cor:dg-tensor-hom}, the forgetful functor $U : \Ch_{R}  \to \mathcal{G} \Mod _R$ is symmetric monoidal, so if $\mathfrak{g} $ is a differential graded Lie $R$-algebra, then $U\circ \mathfrak{g} $ is a graded Lie $R$-algebra. Thus the underlying graded structure of $\mathfrak{g} $ is described by \cref{disc:graded-lie-alg}, meaning we only need to consider the additional structure of the differential $\dd $.
+
+	We will show that $\dd $ acts as a derivation on the Lie bracket, meaning for any homogeneous elements $x,y\in \mathfrak{g} $, it satisfies a graded Leibniz rule:
+	\[
+		\dd [x,y] = [\dd x,y] + (-1)^{\left| x \right| } [x,\dd y]
+	.\]
+	Since $\mathfrak{g} $ is an algebra in $\Ch_{R} $, we find that the Lie bracket must be a map of differential graded $R$-modules, meaning it commutes with $\dd $ in the sense that $\dd \circ [-,-] = [-,-]\circ \dd _{\mathfrak{g} \otimes \mathfrak{g} } $, where $\dd _{\mathfrak{g} \otimes \mathfrak{g} } $ is the differential on the tensor product $\mathfrak{g} \otimes \mathfrak{g} $. Recall by \cref{const:graded-tensor-differential} that for any $x,y\in \mathfrak{g} $,
+	\[
+		\dd _{\mathfrak{g} \otimes \mathfrak{g} } (x\otimes y) = \dd x\otimes y + (-1)^{\left| x \right| } x\otimes \dd y
+	.\]
+	We therefore obtain equalities
+	\[
+		\dd [x,y] = (\dd \circ [-,-])(x\otimes y) = ([-,-]\circ \dd _{\mathfrak{g} \otimes \mathfrak{g} } )(x\otimes y) = [-,-]\left( \dd x\otimes y + (-1)^{\left| x \right| } x\otimes \dd y \right) 
+	.\]
+	By $R$-linearity of the bracket, this implies
+	\[
+		\dd [x,y] = [\dd x,y] + (-1)^{\left| x \right| } [x,\dd y]
+	.\]
+	Thus, a differential graded Lie $R$-algebra is simply a graded Lie $R$-algebra together with a differential which acts as a derivation on the Lie bracket.
+\end{discussion}
+
+
+\begin{proposition}\label{prp:dgla}
+  A \emph{differential graded Lie $R$-algebra} is a differential graded $R$-module $(\mathfrak{g},\dd )$ and a bilinear map called the \emph{graded Lie bracket}
+  \[
+    [-,-] : \mathfrak{g} \otimes _R\mathfrak{g}  \to \mathfrak{g} 
+  \]
+  which satisfies the following axioms.
+  \begin{enumerate}
+    \item (Derivation) For $x,y\in \mathfrak{g} $ homogeneous elements,
+    \[
+      \dd [x,y] = [\dd x,y] + (-1)^{\left| x \right| } [x,\dd y]
+    .\]
+    \item (Graded antisymmetry) For $x,y\in \mathfrak{g} $ homogeneous elements,
+      \[[x,y]=(-1)^{\left| x \right| \left| y \right| } [y,x].\]
+    \item (Graded Jacobi identity) For $x,y,z\in \mathfrak{g} $ homogeneous elements,
+    \[
+      (-1)^{\left| x \right| \left| z \right| } [x,[y,z]] + (-1)^{\left| y \right| \left| x \right| } [y,[z,x]]+(-1)^{\left| z \right| \left| y \right| } [z,[x,y]]=0
+    .\]
+  \end{enumerate}
+\end{proposition}
+\begin{proof}
+  Evidently, all Lie polynomials arise as multilinear composites of the Lie bracket and the identity morphism. Some work shows that the Jacobi identity is the only relation we must impose; we omit this proof here.
+\end{proof}
+
+
+\begin{construction}
+  The graded $R$-module $\operatorname{Der} ^{\bullet}(A)$ is a differential graded Lie $R$-algbera. Define the differential $\dd $ by
+  \[
+    \dd D = [D,\dd _A]
+  .\]
+  for $[-,-]$ the graded commutator
+  \[
+    [a,b] = ab - (-1)^{\left| a \right| \left| b \right| } ba
+  .\]
+  Then for any $a,b\in A$,
+  \[
+    (\dd D)(ab) = [D,\dd _A](ab) = (D \dd _A)(ab) - (-1)^{\left| a \right| \left| b \right| } (\dd _AD)(ab)
+  .\]
+  By \cref{lma:leibniz}, $\dd _A$ is a derivation for $A$. Hence
+  \[
+    (D \dd _A)(ab) = D((\dd _Aa)b) + D(a(\dd _A b)) = (D \dd _A a)b + (\dd _A a)(Db) + (Da)(\dd _A b) + a(D \dd _A b)
+  ,\]
+  \[
+    (\dd _A D)(ab) = \dd _A((Da)b + a(Db)) =
+  .\]
+  finish later
+\end{construction}
+
+Hence one can act a differential graded Lie $R$-algebra $\mathfrak{g} $ on any associative algebra $A$ by considering a map $\mathfrak{g} \to \operatorname{Der} ^{\bullet}(A)$ of differential graded Lie $R$-algebras. Since Lie algebras intuitively encode infinitesimal symmetries, which are a fundamentally geometric notion, it thus makes sense to consider derivations in a geometric setting.
+
+We begin by considering the affine line $R[x]$ (TODO: connect to some space). Note that the only nonzero derivations have degree 0. Let $D : R[x] \to R[x]$ be a derivation. Since $D$ is $R$-linear, we compute that for any $r\in R$,
+\[
+  Dr = D(r1) = (Dr)1 + r(D1) = (Dr) + r(D1) \implies D1 = Dr - Dr = 0
+.\]
+Hence $Dr = r(D1) = r0=0$. Now apply \cref{lma:leibniz} to a homogeneous monomial. For example,
+\[
+  D(x^2) = (Dx)x + x(Dx) = 2x(Dx)
+,\]
+\[
+  D(x^3) = D(x^2\cdot x) = (Dx^2)x + x^2(Dx) = (2xDx)x + x^2(Dx) = 3x^2(Dx)
+.\]
+Inductively, we can show that $D(x^n) = nx^{n-1}D(x)$ for $n\geq 1$. Indeed,
+\[
+  D(x^{n+1} ) = (Dx^{n} )x + x^n(Dx) = nx^{n-1}(Dx)x + x^n(Dx) = (n+1)x^{n} (Dx)
+.\]
+Hence $D$ is uniquely determined by the value of $Dx\in R[x]$, hence $\operatorname{Der} ^{\bullet}(R[x]) \cong R[x]$.
+
+There is a canonical element of the derivations. Choose the derivation $\dd $ with $\dd (x)=1$. Then if $D$ is any other derivation with $D(x) = p$ for some $p\in R[x]$, then we can write $D = p\dd $. Hence $\operatorname{Der} ^{\bullet}(R[x])$ is generated by $\dd $.
+
+\begin{definition}\label{dfn:derivative}
+  The derivation $\dd : R[x] \to R[x]$ which maps $x\mapsto 1$ is called the \emph{derivative}.
+\end{definition}
+
+Observe that if $p(x) = \sum_{i=0}^n r_ix^i$ is a polynomial, then
+\[
+  \dd p(x) = \sum_{k=0}^n r_k \dd (x^k) = \sum_{k=1}^n kr_k x^{k-1} 
+.\]
+\begin{proposition}\label{prp:power-rule}
+  The derivative satisfies the \emph{power rule}:
+  \[
+    \dd (x^n) = nx^{n-1} 
+  .\]
+\end{proposition}
+
+
+\subsection{Fr\'echet space}\label{sec:frechet}
+
+In the special case $R=\mathbb{R} $, we can extend the derivative significantly. To understand our approach, we begin with significant motivation. Much of this motivation is non-rigorous; for example, we speak of convergence of series based purely on what convergence \emph{feels like}. We will make all of our intuition rigorous after introducing the motivation.
+
+Recall that one can approximate many non-polynomial functions with polynomials. For example, consider the function
+\[
+  f(x) = \sum_{n=0}^{\infty} \frac{x^n}{n!} 
+.\]
+It can be shown (and in fact, we will show later) that this series converges for all $x\in\mathbb{R} $, hence $f(x)$ is a well-defined function. Additionally, given any $\varepsilon >0$,one can find a polynomial
+\[
+  f_{N} (x)=\sum_{n=0}^{N} \frac{x^n}{n!} 
+\]
+by taking $N$ sufficiently large, such that for all $x\in\mathbb{R} $,
+\[
+  \left| f(x) - f_{N} (x) \right| <\varepsilon 
+.\]
+Hence there is a series of polynomials $\left\{ f_N \right\}_{N\geq 0} $ which we can think of as converging to $f$ at every point $x\in\mathbb{R} $. We call this \emph{pointwise convergence}.
+
+The issue with generalizing this definition immediately is that pointwise convergence relies critically on the point $x\in\mathbb{R} $. We would \emph{like} to say that the sequence converges $f_N \to f$ as $N\to \infty $,  but we can only say this at every point $x$ by evaluating. This is an important distinction. Recall that we are trying to study the derivative $\dd $, which is a derivation on $\mathbb{R} [x]$. Hence it would make sense to extend $\mathbb{R} [x]$ to a larger algebra $\widehat{\mathbb{R} [x]} $ of functions on which $\dd $ still acts as a derivation, and this is not true for all limits of pointwise-convergent sequences of functions.
+
+For example, consider the sequence $\left\{ f_n \right\} _{n\geq 0} \subseteq \mathbb{R} [x]$ of polynomials
+\[
+  f_n(x) = x\left( 1-x^2 \right) ^n
+.\]
+Let $0<\left| x \right| <1$. We claim that $f_n(x) \to 0$. Indeed, if $0 < \left| x \right| < 1$, then $0<x^2<1$ by the exponent laws we established in [CITATION], hence
+\[
+  1-0 > 1-x^2 > 1-1 \implies 1 > 1-x^2 > 0
+\]
+by the inequality laws. Let $\varepsilon >0$. Then
+\[
+  \left| x(1-x^2)^n \right| = \left| x \right| \left| 1-x^2 \right| ^n < \left| 1-x^2 \right| ^n
+.\]
+Since $0<1-x^2<1$, we have for any $n\geq 1$,
+\[
+  (1-x^2)^n \leq 1-x^2
+.\]
+Hence by taking $N$ sufficiently large, we can find $N$ such that $n\geq N$ implies $\left| f_n(x) \right| <\varepsilon $. Thus $f_n\to 0$ pointwise. The same statement follows for $x=0,\pm1$. 
+
+Note that $\dd 0=0$. Thus we expect that $\dd f_n \to \dd 0 = 0$. However, this is not the case. Using the Leibniz rule and the power rule, we compute
+\begin{align*}
+  \dd \left( x\left( 1-x^2 \right) ^n \right) &= (\dd x)\left( 1-x^2 \right) ^n + x \sum_{i=1}^{n} \left(\dd (1-x^2) \prod_{j=1}^{n-1} (1-x^2)\right)\\
+                                              &=\left( 1-x^2 \right) ^n + x \sum_{i=1}^{n} \left((\dd 1 + \dd (x^2)) \cdot (1-x^2)^{n-1}\right) \\
+                                              &=\left( 1-x^2 \right) ^n + x \sum_{i=1}^{n} \left( 2x \left( 1-x^2 \right) ^{n-1}  \right) \\
+                                              &=\left( 1-x^2 \right) ^n + \sum_{i=1}^{n} 2x^2\left( 1-x^2 \right) ^{n-1} \\
+                                              &=\left( 1-x^2 \right) ^n + 2nx^2 \left( 1-x^2 \right) ^{n-1} 
+.\end{align*}
+Consider $\dd f_n(0)$:
+\[
+  (\dd f_n)(0) = \left( 1-0^2 \right) ^n + 2n\cdot 0^2 \left( 1-0^2 \right) ^{n-1} = 1
+.\]
+Hence we see that $\dd f_n(0) \to 1$ as $n\to \infty $. In particular, we cannot have pointwise convergence $\dd f_n \to \dd 0$.
+
+Hence pointwise convergent series do not necessarily play nice with the derivative. Since we want to study the properties of $\dd $, it makes sense to introduce another notion of convergence which is better suited for studying the properties of $\dd $. It would also be nice to define convergence of a sequence of polynomials simply as convergence in the sense of a metric.
+
+To begin our discussion, we would like to start by removing the pointwise aspect of pointwise convergence, and simply consider functions. A natural idea is to simply consider the supremum, so we start by considering $\sup_{t}|f(t)|$. Unfortunately polynomials tend to $\pm \infty $ as $t\to \pm \infty $, so this is inadequate. Thus we introduce a bound: $\left| t \right| \leq m$ for $m\in\mathbb{N}$ some nonnegative integer. We then define
+\[
+  p_m(f) \coloneqq \sup_{\left| t \right| \leq m} \left| f(t) \right| 
+.\]
+We don't need to require $m$ to be an integer, but taking integers gives us a very convenient countable collection of $p_m$'s. We would like to be able to translate these $p_m$'s into some notion of convergence.
+
+But before we do that, let's ensure our $p_m$'s also carry information about $\dd $, so that our convergent sequences play nicely with the derivative. For any integers $m,k\geq 0$, define
+\[
+  p_{m,k} (f) \coloneqq \sup_{\left| t \right| \leq m} \left| \dd ^kf(t) \right| ,
+\]
+where $\dd ^k$ is the $k$-fold derivative, and $\dd ^0$ is the identity function. Observe that each $p_{m,k} $ is a \emph{seminorm}.
+
+TODO: show $p_{m,k}(f)$ is finite for all $f,m,k$.
+
+\begin{definition}\label{dfn:seminorm}
+  Let $X$ be an $\mathbb{R} $-vector space. A \emph{seminorm} is a function $p : X \to \mathbb{R} $ such that for all $x,y\in X$ and $c\in\mathbb{R} $,
+  \begin{enumerate}
+    \item (Triangle inequality) $p(x+y) \leq p(x)+p(y)$;
+    \item (Absolute homogeneity) $p(sx) = \left| s \right| p(x)$.
+  \end{enumerate}
+\end{definition}
+
+\begin{lemma}\label{lma:pmk-seminorm}
+  The function $p_{m,k} : \mathbb{R} [x] \to \mathbb{R} $ defined by
+  \[
+    p_{m,k} (f) = \sup_{\left| t \right| \leq m} \left| \dd ^kf(t) \right| 
+  \]
+  is a seminorm.
+\end{lemma}
+\begin{proof}
+  (Triangle inequality) Let $f,g\in\mathbb{R} [x]$. By the triangle inequality, for all $t\in\mathbb{R} $, we have
+  \[
+    \left| \dd ^k(f+g)(t) \right| = \left| \dd ^kf(t) + \dd ^kg(t) \right| \leq \left| \dd ^kf(t) \right| + \left| \dd ^kg(t) \right| 
+  .\]
+  Hence we have an order preserving function
+  \[
+    \triangle : \left\{ \left| \dd ^k(f+g)(t) \right| \mid \left| t \right| \leq m \right\} \to \left\{ \left| \dd ^kf(t) \right| +\left| \dd ^kg(t) \right| \mid \left| t \right| \leq m \right\} 
+  \]
+  given by the triangle inequality (hence why we call the function $\triangle$). Viewed as posets, it follows that the triangle inequality is a functor. Recall that the sup of a poset is simply its limit, hence
+  \[
+    \sup_{\left| t \right| \leq m} \left| \dd ^k(f+g)(t) \right| =\lim \left\{ \left| \dd ^k(f+g)(t) \right| \mid \left| t \right| \leq m \right\} ,
+  \]
+  \[
+    \sup_{\left| t \right| \leq m} \left(\left| \dd ^kf(t) \right| + \left| \dd ^kg(t) \right| \right) = \lim \left\{ \left| \dd ^kf(t) \right| +\left| \dd ^kg(t) \right| \mid \left| t \right| \leq m \right\} 
+  .\]
+  Since these limits exist, by functoriality of limit we see that there is an induced morphism
+  \[
+    \lim \triangle : \sup _{\left| t \right| \leq m} \left| \dd ^k(f+g)(t) \right|  \to \sup _{\left| t \right| \leq m} \left( \left| \dd ^kf(t) \right| + \left| \dd ^kg(t) \right|  \right) 
+  \] 
+  in $\mathbb{R} $. However, $\mathbb{R} $ is a poset category, hence the datum of such a morphism is the $\leq $ relation. Therefore the limit of the triangle inequality is $\leq $.\footnote{This proof is stupid, but I thought this sentence was hilarious so I kept it.} We conclude by noting that $\sup $ is linear with respect to Minkowski addition of sets.
+
+  (Absolute homogeneity) Since the absolute value preserves multiplication, we obtain
+  \[
+    \sup_{\left| t \right| \leq m} \left| \dd ^k (sf)(t) \right| = \sup_{\left| t \right| \leq m} \left| s \dd ^kf(t) \right| = \sup_{\left| t \right| \leq m} \left( \left| s \right| \left| \dd ^kf(t) \right|  \right) =\left| s \right| \sup_{\left| t \right| \leq m} \left| \dd ^kf(t) \right| 
+  .\]
+\end{proof}
+
+Although these seminorms are not proper norms, hence we cannot immediately define a metric topology, it still makes sense to use them to induce a topology on $\mathbb{R} [x]$ as if they were metrics.
+
+\begin{construction}\label{const:polynomial-topology-pnk}
+  The natural way to introduce a topology is as follows. Let $F \subseteq \mathbb{N}_{\geq 1} \times \mathbb{N} $ be a finite set, and let $\varepsilon >0$. Define
+  \[
+    U(F,\varepsilon ) \coloneqq \left\{ f\in\mathbb{R} [x] \mid p_{m,k} (f) <\varepsilon  \right\} \subseteq \mathbb{R} [x]
+  .\]
+  We think of all possible $U(F,\varepsilon )$ as being a basis of $0\in\mathbb{R} [x]$, and we define bases at other points by translation:
+  \[
+    \forall g\in\mathbb{R} [x],\qquad g+U(F,\varepsilon )\coloneqq \left\{ f+g\in\mathbb{R} [x] \mid p_{m,k} (f)<\varepsilon  \right\} 
+  .\]
+  Define
+  \[
+    \mathcal{B} \coloneqq \left\{ g+U(F,\varepsilon )\mid \varepsilon >0,g\in\mathbb{R} [x],F\subseteq \mathbb{N} _{\geq 1} \times \mathbb{N} \text{ is finite}  \right\} 
+  .\]
+  We want $\mathcal{B} $ to be a basis generating our topology. It suffices to prove that $\mathcal{B} $ is a cover of $\mathbb{R} [x]$, and for all $B_1,B_2\in \mathcal{B} $ and $x\in B_1 \cap B_2$, we can find $B_3\in \mathcal{B} $ with $x\in B_3 \subseteq B_1 \cap B_2$.
+
+  The fact that $\mathcal{B} $ is a cover is immediate: notice that $p_{m,k} (0)=0$, hence for all $\varepsilon >0$ and all $F$ we obtain $0\in U(F,\varepsilon )$, and thus $g+0=g\in g+U(F,\varepsilon )$. Hence if we fix $F$ and $\varepsilon $, then
+  \[
+    \mathbb{R} [x] = \bigcup_{g\in\mathbb{R} [x]} g+U(F,\varepsilon )
+  .\]
+  The second requirement is more subtle. TODO: THIS
+\end{construction}
+
+Hence $\mathcal{B} $ generates a topology on $\mathbb{R} [x]$. We will always use this topology, unless otherwise specified. This topology was not defined with a metric, so we will take a second and collect some facts about this topology, to show it is indeed reasonable.
+
+\begin{proposition}\label{prp:Rx-topology-props}
+  The following are true.
+  \begin{enumerate}
+    \item $\mathbb{R} [x]$ is Hausdorff.
+    \item $\mathbb{R} [x]$ is locally convex.
+    \item $\mathbb{R} [x]$ is metrizable.
+  \end{enumerate}
+\end{proposition}
+\begin{proof}
+  TODO
+\end{proof}
+
+Since $\mathbb{R} [x]$ is metrizable with this topology, we would like to develop some machinery to understand convergence in this space. Although the space is metrizable, the metric need not be simple to understand, so it will be useful to introduce other tools to understand convergence.
+
+Note that for a polynomial $f$ to lie in a Neighborhood $U(F,\varepsilon )$, it must satisfy a \emph{finite} list of tests determined by each $(m,k)\in F$ which simply say that on $[-m,m]$, both $f$ and its first $k$ derivatives are small. Convergence uses infinitely many neighborhoods to ``complete'' these finite tests into an infinite test.
+
+We can simplify the information by introducing new functions $q_n : \mathbb{R} [x] \to \mathbb{R} $ for all $n\geq 1$, which control all $k$th derivatives $0\leq k\leq n$ on $[-n,n]$. The definition is simple: if the maximum of all $\left| \dd ^kf(t) \right| $ is small on $[-n,n]$, then each $\left| \dd ^kf(t) \right| $ is small.
+
+\begin{definition}\label{dfn:alternative-generators}
+  For all $n\geq 1$, define $q_n : \mathbb{R} [x] \to \mathbb{R} $ by
+  \[
+    q_n(f) = \max_{0\leq k\leq n} p_{n,k} (f)
+  .\]
+\end{definition}
+
+\begin{construction}\label{const:polynomial-topology-qn}
+  We use the $q_n$'s to introduce a topology in the same way as \cref{const:polynomial-topology-pnk}. We will then show this is the same topology. Given $n\in\mathbb{N} $ and $\varepsilon >0$, define
+  \[
+    V(n,\varepsilon ) \coloneqq \left\{ f\in \mathbb{R} [x]\mid q_n(f)<\varepsilon \right\} 
+  .\]
+  This is our basis of 0, and our basis at any point $g\in\mathbb{R} [x]$ is once again given by translating by $g$. Hence we claim that
+  \[
+    \widetilde{\mathcal{B} } \coloneqq \left\{ g+V(n,\varepsilon )\mid \varepsilon >0,n\in\mathbb{N} ,g\in\mathbb{R} [x] \right\} 
+  .\]
+  The proof that this is a basis is once again simple. Since $p_{n,k} (0)=0$ for all $n,k$, we have
+  \[
+    q_n(0) = \max_{0\leq k\leq n} p_{n,k} (0) = \max_{0\leq k\leq n} (0) = 0
+  .\]
+  Hence $0\in V(n,\varepsilon )$ for all $\varepsilon ,n$, and thus for any $g\in\mathbb{R} [x]$, we obtain $g\in g+V(n,\varepsilon )$. Thus $\widetilde{\mathcal{B} } $ covers $\mathbb{R} [x]$. Now let $B_1,B_2\in \widetilde{\mathcal{B} } $; for any point $x\in B_1 \cap B_2$, we must find some $B_3\in \widetilde{\mathcal{B} } $ such that $x\in B_3 \subseteq B_1 \cap B_2$.
+\end{construction}
+
+\begin{proposition}\label{prp:same-top}
+  The topologies $\mathcal{T} ,\widetilde{\mathcal{T} } $ generated by the bases of \cref{const:polynomial-topology-pnk} and \cref{const:polynomial-topology-qn}, respectively, are the same.
+\end{proposition}
+\begin{proof}
+  First, let $n\in\mathbb{N} $, and consider
+  \[
+    F = \left\{ (n,m) \right\}_{0\leq m\leq n} 
+  .\]
+  We claim $V(n,\varepsilon ) = U(F,\varepsilon )$ for any $\varepsilon >0$. Indeed, if $f\in V(n,\varepsilon )$, then $q_n(f)<\varepsilon $. Equivalently,
+  \[
+    \max_{0\leq k\leq n} p_{n,k} (f) < \varepsilon 
+  .\]
+  It follows that for all $0\leq k\leq n$, we must have $p_{n,k} (f) <\varepsilon $. Equivalently,
+  \[
+    f\in U(\left\{ (n,0),(n,1), \ldots , (n,n) \right\} ,\varepsilon ) = U(F,\varepsilon )
+  .\]
+  Thus it is evident that $V(n,\varepsilon )=U(F,\varepsilon )$. Therefore $\widetilde{\mathcal{B} } \subseteq \mathcal{B} $, yielding $\widetilde{\mathcal{T} } \subseteq \mathcal{T} $. It suffices to show $\mathcal{B} \subseteq \widetilde{\mathcal{T} } $, i.e. each $U(F,\varepsilon )$ arises as a union of elements of $\widetilde{\mathcal{B} } $.
+
+  Now let $h\in U(F,\varepsilon )$. Since $0\in V(n,\delta )$ for all $n,\delta $, we see that $h\in h+V(n,\delta )$. It thus suffices to show that we can construct $V(n,\delta )$ such that $h+V(n,\delta ) \subseteq U(F,\varepsilon )$. Since $F$ is finite, choose $n\geq 1$ such that $n>m$ for all $(m,k)\in F$. Then since $\left\{ t \mid \left| t \right| \leq m \right\} \subseteq \left\{ t\mid \left| t \right| \leq n \right\} $, viewing this as a morphism of posets, functoriality of limit yields
+  \[
+    \forall f\in\mathbb{R} [x],\qquad p_{m,k} (f) = \sup_{\left| t \right| \leq m} \left| \dd ^kf(t) \right| \leq \sup_{\left| t \right| \leq n} \left| \dd ^kf(t) \right| = p_{n,k} (f)
+  .\]
+  Define
+  \[
+    \delta \coloneqq \min_{(m,k)\in F} (\varepsilon -p_{m,k}(h)) 
+  .\]
+  Since $h\in U(F,\varepsilon )$, we have $p_{m,k} (h)<\varepsilon $, hence $\varepsilon -p_{m,k}(h)>0$, yielding $\delta >0$. As noted above, we can choose $n$ large enough that $p_{m,k}(f) \leq q_n(f)$ for all $(m,k)\in F$ and all $f\in\mathbb{R} [x]$. Note that for any $f\in V(n,\delta )$ hence any $h+v\in h+V(n,\delta )$, and for any $(m,k)\in F$, we have
+  \[
+    p_{m,k} (h+f) \leq p_{m,k} (h) + p_{m,k} (f) \leq p_{m,k} (h) + q_n(f) < p_{m,k} (f) + \delta \leq \varepsilon 
+  .\]
+  The final step follows by $\delta \leq \varepsilon -p_{m,k} (h)$ by definition of $\delta $. Thus
+  \[
+    p_{m,k} (h+f)<\varepsilon \qquad \forall h+f\in h+V(n,\delta ),\;\; \forall (m,k)\in F
+  .\]
+  Thus we have $h+f\in U(F,\varepsilon )$, yielding $h+V(n,\delta ) \subseteq U(F,\varepsilon )$.
+\end{proof}
+
+The reason for defining the $q_n$'s is that they package convergence data into more manageable neighborhoods. Note that $V(n,\varepsilon )$ is simply an $\varepsilon $-ball with respect to $q_n$; the only reason we need multiple $q_n$s to define the topology is that the $q_n$s are not norms.
+
+We can now discuss convergence at length. Recall that a sequence $\left\{ f_n \right\}_{n\geq 0} $ of polynomials converges to some $f_n \to f\in\mathbb{R} [x]$ if for all open neighborhoods $U \subseteq \mathbb{R} [x]$ of $f$, there exists $N\geq 0$ such that if $n\geq N$, then $f_n\in U$. Recall also that it suffices to work only with the basis of the topology when discussing convergence. Thus we can prove the following.
+
+\begin{proposition}\label{prp:convergence-qn}
+  Let $\left\{ f_n \right\} _{n\geq 0} \subseteq \mathbb{R} [x]$ be a sequence, and $f\in\mathbb{R} [x]$ a polynomial. Then the sequence converges $f_n \to f$ with respect to the given topology \emph{if and only if} for all $n$, the sequence $\left\{ q_n(f-f_j) \right\}_{j\geq 0}  $ converges to $0$.
+\end{proposition}
+\begin{proof}
+  ($\implies $) Let the sequence converge. Fix $n$, and note that for all $\varepsilon >0$, we have $f\in f + V(n,\varepsilon )$ for all $\varepsilon >0$. Hence we find that there is $N\geq 0$ such that $j\geq N$ implies that $f_j\in f+V(n,\varepsilon )$. By definition of $V(n,\varepsilon )$, we see that $f_j = f + g$ for some $q_n(g)<\varepsilon $. Note that $f-f_j = -g$, hence $q_n(f-f_j) = q_n(-g)$. By \cref{dfn:seminorm}, we see that $q_n(g) = q_n(-g)$, hence $q_n(f-f_j)<\varepsilon $. Therefore we have found that for all $\varepsilon >0$, there is $N\geq 0$ such that $j \geq N$ implies $q_n(f-f_j)<\varepsilon $. Thus $q_n(f-f_j) \xrightarrow{j\to \infty }0$.
+
+  ($\impliedby $) Let $q_n(f-f_j) \xrightarrow{j\to \infty }0$ for all $n\geq 1$. Let $f+V(n,\varepsilon )$ be an open neighborhood of $f$. By convergence, for all $\varepsilon >0$, there is $N\geq 0$ such that $j\geq N$ implies $q_n(f-f_j)<\varepsilon $. Write $g=f_j-f$ such that $f-f_j=-g$, and thus $q_n(g)=q_n(-g)<\varepsilon $. We have
+  \[
+    f_j = f + g,\qquad q_n(g)<\varepsilon 
+  .\]
+  We thus have $f_j\in f + V(n,\varepsilon )$. Thus $f_j \to f$.
+\end{proof}
+
+The final thing we want to show is that in this topology, multiplication and the derivative are continuous, hence we have a topological commutative $\mathbb{R} $-algebra with a continuous derivation. This is required to ensure that the derivative remains well-behaved when we complete $\mathbb{R} [x]$ with respect to the given topology.
+
+\begin{proposition}\label{prp:top-alg}
+  Multiplication and the derivative are continuous.
+\end{proposition}
+\begin{proof}
+  First we show multiplication is continuous. [there is an argument here using first-countability to recast continuity via sequences, find reference]
+
+  Now we consider the derivative. Observe that
+  \[
+    q_n(\dd f) = \max_{0\leq k\leq n} \sup_{\left| t \right| \leq n} \left| \dd ^{k+1} f(t) \right| = \max_{0\leq k\leq n} p_{n+1,k} (f) \leq \max_{0\leq k\leq n+1} p_{n+1,k} =q_{n+1} (f)
+  .\]
+  the argument continues somehow just do later
+\end{proof}
+
+We now are finally ready to complete $\mathbb{R} [x]$ with respect to the topology. [find citation for sequence $d$-Cauchy iff $q_n$-Cauchy for all $n$]. Thus we propose the following.
+
+\begin{definition}\label{dfn:qn-cauchy}
+  A sequence $\left\{ f_j \right\}_{j\geq 0} \subseteq \mathbb{R} [x]$ is \emph{$q_n$-Cauchy} if for all $\varepsilon >0$, there is $N\geq 0$ such that $i,j\geq N$ implies $q_n(f_i-f_j)<\varepsilon $. If a sequence $f_j$ is $q_n$-Cauchy for all $n\geq 1$, we say $f_j$ is $q_{\bullet}$\emph{-Cauchy}.
+\end{definition}
+\begin{construction}
+  We construct the completion $\widehat{\mathbb{R} [x]} $. Let $\mathscr{C} (\mathbb{R} [x])$ be the set of all $q_{\bullet} $-Cauchy sequences in $\mathbb{R} [x]$. Intuitively a $q_{\bullet} $-Cauchy sequence should converge, hence we seek to identify a $q_{\bullet} $-Cauchy sequence with any other $q_{\bullet} $-Cauchy sequence which is eventually sufficiently close. However, there is an easier approach using the fact that $\mathcal{C} (\mathbb{R} [x])$ is an $\mathbb{R} $-vector space using pointwise addition and multiplication; the same proofs used in the completion of $\mathbb{R} $ will suffice. It would be nice to preserve the vector space structure, hence we should quotient by a subspace; in particular, we should quotient by the subspace consisting of all sequences which we would like to identify with 0. Define the space of null sequences
+  \[
+    \mathscr{N} (\mathbb{R} [x]) \coloneqq \left\{ \left\{ f_j \right\}_{j\geq 0} \in \mathscr{C} (\mathbb{R} [x])\mid q_n(f_j)\xrightarrow{j\to \infty }0\text{ for all } n\geq 1 \right\} 
+  .\]
+  This is evidently a $\mathbb{R} $-vector subspace; once again, the same proofs used in the case for the completion of $\mathbb{R} $ will suffice. Hence we can define the completion as the quotient of vector spaces
+  \[
+    \widehat{\mathbb{R} [x]} \coloneqq \frac{\mathscr{C} (\mathbb{R} [x])}{\mathscr{N} (\mathbb{R} [x])} 
+  .\]
+  An element of $\widehat{\mathbb{R}[x]}$ will be denoted by $[f_j]$, and it will be implicitly assumed that there is a $q_{\bullet}$-Cauchy sequence $\left\{ f_j \right\}_{j\geq 0} $ representing the equivalence class $[f_j]$.
+
+  We extend the seminorms:
+  \[
+    \widehat{q}_n([f_j]) \coloneqq \lim_{j \to \infty} q_n(f_j)
+  .\]
+  We can show that this limit exists. Since $f_j$ is $q_{\bullet}$-Cauchy, for any $\varepsilon >0$, the reverse triangle inequality [TODO: ?????????] gives
+  \[
+    \left| q_n(f_i)-q_n(f_j) \right| \leq q_n(f_i-f_j)
+  .\]
+  Taking $i,j$ sufficiently large, we have $q_n(f_i-f_j)<\varepsilon $, hence $\left\{ q_n(f_j) \right\}_{j\geq 0} \subseteq \mathbb{R} $ is Cauchy. Additionally, this is independent of the representative: if $f_j,g_j$ are representatives of $[f_j]$, then
+  \[
+    \left\{ f_j \right\}_{j\geq 0} - \left\{ g_j \right\} _{j\geq 0} =\left\{ f_j-g_j \right\} _{j\geq 0} \in \mathscr{N} (\mathbb{R} [x])
+  .\]
+  Thus the reverse triangle inequality once again gives
+  \[
+    \left| q_n(f_j) - q_n(g_j) \right| \leq q_n(f_j-g_j) \to 0
+  .\]
+  Thus $\left\{ q_n(f_j) \right\} _{j\geq 0} ,\left\{ q_n(g_j) \right\}_{j\geq 0} $ converge to the same element in $\mathbb{R} $, so $\widehat{q} _n$ respects the equivalence relation. TODO: show seminorms (immediate after passing to limits but still)
+\end{construction}
+
+This is all we can do for now. Before we can pass $\dd $ and multiplication coherently to the completion, we must induce a topology on $\widehat{\mathbb{R} [x]} $ using the $\widehat{q} _n$s, establish a topological embedding $\mathbb{R} [x] \subseteq \widehat{\mathbb{R} [x]} $, and prove completeness.
+
+\begin{terminology}
+  Elements of $ \widehat{\mathbb{R} [x]} $ will be referred to as \emph{presmooth functions}.
+\end{terminology}
+
+Note that the zero vector of $\widehat{\mathbb{R} [x]} $ is the equivalence class of $\left\{ 0 \right\}_{j\geq 0}  $, so we will write $0$ for this presmooth function. We may simply write a presmooth function as a letter $f\in \widehat{\mathbb{R} [x]} $ when the representatives are not important.
+
+\begin{construction}
+  For all naturals $n\geq 1$ and reals $\varepsilon >0$, define $\widehat{V} (n,\varepsilon )\subseteq \widehat{\mathbb{R} [x]} $ as the set
+  \[
+    \widehat{V}( n,\varepsilon ) \coloneqq \left\{ f\in \widehat{\mathbb{R} [x]} \mid \widehat{q} _n(f)<\varepsilon  \right\} 
+  .\]
+  We will take this to be our basis at 0. Define
+  \[
+    \widehat{\mathcal{B} }  \coloneqq \left\{ f+\widehat{V} (n,\varepsilon ) \mid n\geq 1,\varepsilon >0,f\in \widehat{\mathbb{R} [x] }  \right\} 
+  \]
+  to be our basis. We must show this is indeed a basis. Let $[f_j]$ be a representative of 0. Then $[f_j]+[f_j] =[f_j+f_j]= 0$, where we have used the fact that since $\widehat{\mathbb{R} [x]} $ is a vector space quotient, addition commutes with the quotient morphism $\left\{ f_j \right\} \mapsto [f_j]$. Hence we have
+  \[
+    \widehat{q}_n(0) = \widehat{q} _n[f_j+f_j]=\widehat{q} _n[2f_j]=2 \widehat{q} [f_j]= 2\widehat{q} (0)
+  .\]
+  It follows that $\widehat{q} _n(0)=0$ for all $n$, hence $0\in \widehat{V} (n,\varepsilon )$ for all $n,\varepsilon $. Thus for any presmooth function $f$, we have
+  \[
+    f\in f + V(n,\varepsilon )\qquad \forall n,\varepsilon 
+  .\]
+  Thus $\widehat{\mathcal{B} } $ is a cover for $\widehat{\mathbb{R} [x]} $.
+
+  For the intersection property, suppose $f,g,h$ are presmooth functions and $n,m\geq 1$, $\varepsilon ,\eta >0$ such that
+  \[
+    h\in\left(f+\widehat V(n,\varepsilon)\right) \cap \left(g+\widehat V(m,\eta)\right)
+  .\]
+  Set
+  \[
+    N=\max\{n,m\}, \qquad \delta=\min_{n,m}\left\{ \varepsilon-\widehat q_n(h-f),\ \eta-\widehat q_m(h-g) \right\}>0
+  .\]
+  If $k\in h+\widehat{V}(N,\delta)$, then
+  \begin{align*}
+    \widehat q_n(k-f)&\leq \widehat{q}_n(k-h)+\widehat q_n(h-f)\\
+                     &\leq \widehat{q} _N(k-h)+\widehat q_n(h-f)\\
+                     &<\delta+\widehat{q} _n(h-f)\\
+                     &\leq \varepsilon
+  .\end{align*}
+The same calculation with \(m,g,\eta\) shows
+\[
+  h\in h+\widehat{V}(N,\delta)
+\subseteq
+\bigl(f+\widehat{V} (n,\varepsilon)\bigr)
+\cap
+\bigl(g+\widehat V(m,\eta)\bigr).
+\]
+This proves that \(\widehat{\mathcal B}\) is a basis.
+\end{construction}
+
+Given a polynomial $f\in\mathbb{R} [x]$, note that the sequence $\left\{ f \right\}_{j\geq 0} $ is manifestly Cauchy, since $f-f=0$. Hence there is a map $\mathbb{R} \to \widehat{\mathbb{R} [x]} $ mapping $f\mapsto [f]$.
+
+\begin{proposition}\label{prp:embedding-continuous-polynomials}
+  The map $\mathbb{R} [x] \to  \widehat{\mathbb{R} [x]} $ defined by $f\mapsto [f]$ is a continuous linear embedding, i.e. it is continuous, injective, linear and $\mathbb{R} [x]$ is isomorphic as a topological vector space to its image.
+\end{proposition}
+\begin{proof}
+  TODO
+\end{proof}
+
+Finally, we prove completeness.
+\begin{theorem}\label{thm:complete-presmooth}
+  The presmooth functions $\widehat{\mathbb{R} [x]} $ are complete.
+\end{theorem}
+\begin{proof}
+  TODO
+\end{proof}
+\begin{corollary}\label{cor:frechet}
+  Presmooth functions $\widehat{\mathbb{R} [x]} $ form a Fr\'echet space.
+\end{corollary}
+\begin{proof}
+  A Fr\'echet space is a topological vector space if it is Hausdorff, its topology is induced by seminorms, and it is complete with respect to those seminorms. Indeed, at this point we only need to show that the space is Hausdorff, and that addition and scalar multiplication are continuous. TODO
+\end{proof}
+
+We may finally pass multiplication and the derivative to the completion.
+
+\begin{definition}\label{dfn:derivative-presmooth}
+  Let $\widehat{\dd } : \widehat{\mathbb{R} [x]}  \to \widehat{\mathbb{R} [x]} $ be the map
+  \[
+    \widehat{\dd }[f_j] \coloneqq [\dd f_j] 
+  .\]
+  Note that if $f\in\mathbb{R} [x]$ is a polynomial, then by identifying along the embedding of \cref{prp:embedding-continuous-polynomials}, we see that $\widehat{\dd }f=\dd f $. Thus, we abuse terminology and refer to $\widehat{\dd } $ as the \emph{derivative}.
+\end{definition}
+\begin{definition}\label{dfn:multiplication-presmooth}
+  Let $[f_j],[g_j]$ be presmmoth functions. Define their \emph{product}
+  \[
+    [f_j][g_j] \coloneqq [f_jg_j]
+  .\]
+  We call this operation \emph{multiplication}.
+\end{definition}
+\begin{proposition}\label{prp:derivative-multiplication-presmooth}
+  The derivative and multiplication are well-defined and continuous. Moreover, the derivative is a derivation for multiplication.
+\end{proposition}
+\begin{proof}
+  TODO
+\end{proof}
+
+\subsection{The limit definition}
+
+\begin{construction}\label{const:eval-presmooth}
+  Fix $x\in\mathbb{R} $. We define an evaluation morphism $\varepsilon _x : \widehat{\mathbb{R} [x]}  \to \mathbb{R} $ by the formula
+  \[
+    \varepsilon _x[f_j] \coloneqq \lim_{j \to \infty} f_j(x)
+  .\]
+  We must show this limit exists. Choose $n \geq 1, \left| x \right| $ such that $x\in [-n,n]$. Note that for any polynomial $g$,
+  \[
+    |g(x)| \leq \sup_{\left| t \right| \leq n} \left| g(t) \right| =p_{n,0} (g) \leq q_n(g)
+  .\]
+  Applying this to $g=f_i-f_j$, we see that
+  \[
+    |f_i(x) - f_j(x)| \leq q_n(f_i-f_j)
+  .\]
+  Since $f_j$ is $q_{\bullet} $-Cauchy, we see that $q_n(f_i-f_j) \to 0$, hence $|f_i(a)-f_j(a)|$ must also tend to 0. Thus this sequence is indeed Cauchy. We must now show that this map is well-defined. Let $f_j,g_j$ be representatives of the presmooth function $[f_j]$. Then we have
+  \[
+    \left| f_j(x) - g_j(x) \right| \leq q_n(f_j-g_j) \to 0
+  .\]
+  Hence $\varepsilon _x$ respects the equivalence relation, hence is well-defined. Finally, note that this is a unital $\mathbb{R} $-algebra morphism since evaluation on constant polynomials evidently does not change their value, and $\mathbb{R} $-valued limits preserve sums and products:
+  \[
+    \lim_{j \to \infty} (f_j(x)+g_j(x)) = \lim_{j \to \infty} f_j(x) + \lim_{j \to \infty} g_j(x),
+  \]
+  \[
+    \lim_{j \to \infty} f_j(x)g_j(x) = \lim_{j \to \infty} f_j(x) \lim_{j \to \infty} g_j(x)
+  .\]
+\end{construction}
+
+\begin{definition}\label{dfn:presmooth-functions-are-functions}
+  Let $\mathbb{R} ^{\mathbb{R} } $ be the set of all functions $\mathbb{R} \to \mathbb{R} $. Then there is a map $\iota : \widehat{\mathbb{R} [x]}  \to \mathbb{R} ^{\mathbb{R} } $ defined by, for any presmooth function $f$ and point $x\in\mathbb{R} $,
+  \[
+    (\iota f)(x) = \varepsilon _x(f)
+  .\]
+  In other words, presmooth functions are functions.
+\end{definition}
+\begin{proposition}\label{prp:embedding-presmooth-to-functions}
+  The map $\iota : \widehat{\mathbb{R} [x]}  \to \mathbb{R} ^{\mathbb{R} } $ is injective.
+\end{proposition}
+\begin{proof}
+  TODO: is this true?
+\end{proof}
+
+\begin{notation}
+  From now on, if $f$ is a presmooth function, we will identify $f$ with a function and write $f(x) \coloneqq (\iota f)(x) = \varepsilon _x(f)$.
+\end{notation}
+
+We can now obtain a nice formula for the derivative.
+
+\begin{lemma}\label{lma:evt}
+  Let $f\in\mathbb{R} [x]$ be a nonzero polynomial, and let $I=[a,b]\subseteq \mathbb{R} $ be a closed interval such that $f(a)=f(b)=0$. Then there is a point $x\in I$ and an open interval $(x-\delta ,x+\delta ) \subseteq I$ such that one of the following is true:
+  \begin{itemize}
+    \item For all $y\in (x-\delta ,x+\delta )$, we have $f(y)\leq f(x)$. We call this a \emph{local maximum}.
+    \item For all $y\in (x-\delta ,x+\delta )$, we have $f(y) \geq f(x)$. We call this a \emph{local minimum}.
+  \end{itemize}
+\end{lemma}
+\begin{proof}
+  TODO
+\end{proof}
+
+
+\begin{theorem}\label{thm:derivative-as-limit}
+  Let $f$ be a presmooth function. Then for any $x\in\mathbb{R} $, we have
+  \[
+    \widehat{\dd }f = \lim_{h \to 0} \frac{f(x+h)-f(x)}{h}  
+  .\]
+\end{theorem}
+\begin{proof}
+  Let $f=[f_j]$ be a presmooth function, and let $x\in\mathbb{R} $. Since $\widehat{\dd }f $ is presmooth, $\widehat{\dd }f (x)$ is defined.
+
+  We first show that if $p\in\mathbb{R} [x]$ is a polynomial, then for any $h\neq 0$, there is a point $\xi $ strictly between $x$ and $x+h$ such that
+  \[
+    \frac{p(x+h)-p(x)}{h} =(\dd p)(\xi )
+  .\]
+  Write $I_h$ for the closed interval with endpoints $x$ and $x+h$, and let
+  \[
+    m \coloneqq \frac{p(x+h)-p(x)}{h} ,\qquad \mathbb{R} [t]\ni r(t) \coloneqq p(t)-p(x)-m(t-x)
+  .\]
+  Here note that $m$ is a scalar (since $x$ is fixed). Then
+  \[
+    r(x) = p(x) - p(x) - m(x-x) = m0=0
+  .\]
+  Notice that
+  \[
+    r(x+h) = p(x+h) - p(x) - m(x+h-x) = p(x+h) - p(x) - mh 
+  \]
+  \[
+    = p(x+h) - p(x) - p(x+h)+p(x)=0
+  .\]
+  Thus $r(x)=r(x+h)=0$. Now using the fact that $r$ is a polynomial, compute
+  \[
+    \dd r(t) = \dd p(t) - \dd p(x) - \dd m(t-x)
+  .\]
+  Since $x$ is constant, $p(x)$ is constant, and the derivative kills constants. Thus linearity computes
+  \[
+    \dd r(t) = \dd p(t) - m\dd (t-x) = \dd p(t) - m
+  ,\]
+  where we have used $\dd t=1$. Thus $\dd r = \dd p-m$. It thus suffices to show there is some interior point $\xi \in I_h$ such that $\dd r(\xi )=0$, since we would then have $\dd p(\xi )-m=0$, hence $\dd p(\xi )=m$.
+
+  Since $r(t)$ is a polynomial, write
+  \[
+    r(t) = \sum_{k=0}^d b_kt^k
+  .\]
+  Let $s\in \mathbb{R} $, and consider
+  \[
+    r(s+\xi ) = \sum_{k=0}^{d} b_k (s+\xi )^k
+  .\]
+  By the binomial theorem, we have
+  \[
+    r(s+\xi ) = \sum_{k=0}^{d} b_k \sum_{i=0}^{k} \binom{k}{i} s^{k-i} \xi^i
+  .\]
+  Consider the coefficient of $s$ in $r(s+\xi )$:
+  \[
+    \sum_{k=0}^{d} b_k \binom{k}{k-1} s \xi ^{k-1} = s\sum_{k=0}^{d} k b_k \xi ^{k-1} = s \dd r(\xi )
+  .\]
+  Additionally, note that the term that is constant in $s$ is
+  \[
+    \sum_{k=0}^{d} b_k \sum_{i=0}^{k} \binom{k}{k} \xi ^k = \sum_{k=0}^{d} b_k \xi ^k = r(\xi )
+  .\]
+  Thus $r(s+\xi )-r(\xi )$ has no term that is constant in $s$, hence we can write
+  \[
+    r(s+\xi )-r(\xi ) = s(\dd r(\xi )+sR(s))
+  \]
+  for some polynomial $R$. Suppose for contradiction that $\dd r(\xi )\neq 0$ on the interior of $i_h$.  Since $r$ vanishes on the endpoints of $I_h$, by \cref{lma:evt}, if $r\neq 0$, then $r$ attains a local minimum or maximum on the interior of $I_h$. Of course, if $r=0$ then we are done, so let $\xi $ be this local extrema, which we assume without loss of generality is a maximum. TODO: finish
+\end{proof}
+
+\begin{remark}
+  Note that \cref{thm:derivative-as-limit} yields a formula for the derivative that can be applied to arbitrary functions, not just presmooth functions. This suggests a series of definitions.
+\end{remark}
+
+\begin{definition}\label{dfn:diff-able}
+  Let $U\subseteq \mathbb{R} $ be open, and let $f : U \to \mathbb{R} $ be a function. We say $f$ is \emph{differentiable} at a point $x\in U $ if the limit
+  \[
+    \lim_{h \to 0} \frac{f(x+h)-f(x)}{h} 
+  \]
+  exists, and we call this the \emph{derivative of $f$ at $x$}. We say $f$ is differentiable on an open subst $V\subseteq U $ if the derivative of $f$ exists at all points in $U$. We say $f$ is \emph{differentiable} if $f$ is differentiable on $U $.
+\end{definition}
+
+\begin{notation}\label{notation:derivative}
+  Let $f : U \to \mathbb{R} $ be differentiable. Then there is a function, which we will denote $\frac{\mathrm{d}f}{\mathrm{d}x} $ which maps $a$ to the derivative of $f$ at $a$:
+  \[
+    \frac{\mathrm{d}f}{\mathrm{d}x} (a) \coloneqq \lim_{h \to \infty} \frac{f(a+h)-f(a)}{h} 
+  .\]
+  If $\frac{\mathrm{d}f}{\mathrm{d}x} $ is continuous, we say $f$ is \emph{continuously differentiable}. If $\frac{\mathrm{d}f}{\mathrm{d}x} $ is differentiable, we say $f$ is \emph{twice differentiable}, and write
+  \[
+    \frac{\mathrm{d}^2f}{\mathrm{d}x^2} \coloneqq \frac{\mathrm{d}\frac{\mathrm{d}f}{\mathrm{d}x} }{\mathrm{d}x} 
+  .\]
+  If $\frac{\mathrm{d}^2f}{\mathrm{d}x^2} $ is continuous, we say $f$ is \emph{continuously twice differentiable}. More generally, for $n\geq 1$, we write the $n$th derivative, if it exists, as
+  \[
+    \frac{\mathrm{d}^nf}{\mathrm{d}x^n} \coloneqq \frac{\mathrm{d}^{n-1} \frac{\mathrm{d}f}{\mathrm{d}x} }{\mathrm{d}x^{n-1} },
+  \]
+  and we say $f$ is (continuously) $n$-times differentiable. The set of all continuously $n$-times differentiable functions $U\to \mathbb{R} $ is denoted $C^n(U)$. There are a few other notations used. For example, the derivative of a function $f$ is also denoted $f'$, and the $n$th derivative is also denoted $f^{(n)} $. We may write $\frac{\mathrm{d}}{\mathrm{d}x} $ for the differentiation operator which maps a function to its derivative.
+\end{notation}
+
+\begin{definition}\label{dfn:smooth-function}
+  A function $f : U \to \mathbb{R} $ is \emph{smooth} if for all $n\in\mathbb{N} $, the $n$th derivative of $f$ exists. The set of smooth functions $U\to \mathbb{R} $ is denoted $C^\infty(U) $.
+\end{definition}
+
+We have seen that if $f$ is presmooth, then $\frac{\mathrm{d}f}{\mathrm{d}x} =\widehat{\dd }f $ is also presmooth, hence $f$ is necessarily smooth. It would be very interesting if the converse is true. In particular, this would mean that any smooth function can be well approximated by polynomials, in the sense of the $q_n$ seminorms. It turns out that we can directly prove such a fact! However, we must establish some elementary analytic properties of the derivative at this point.
+
+\subsection{Analytic properties of the derivative}\label{sec:analytic-derivative}
+
+TODO: prove the extreme value theorem and Weierstrass approximation theorem.
+
+\begin{proposition}\label{prp:diff-imply-cont}
+  Let $U\subseteq \mathbb{R} $ be open, and let $f : U \to \mathbb{R} $ be differentiable. Then $f$ is continuous.
+\end{proposition}
+
+
+\begin{proposition}[Mean value]\label{prp:mvt}
+  Let $f : [a,b] \to \mathbb{R} $ be continuous on a compact interval, and differentiable on $(a,b)$. Then there is $x\in(a,b)$ such that
+  \[
+    f'(x) = \frac{f(b)-f(a)}{b-a} 
+  .\]
+\end{proposition}
+
+
+\begin{proposition}[Weierstrass approximation]\label{prp:weierstrass-approximation}
+  Let $f : [a,b] \to \mathbb{R} $ be continuous on a compact interval. Then for any $\varepsilon >0$, there is a polynomial $p$ such that
+  \[
+    \sup_{x\in[a,b]}\left| f(x)-p(x) \right| <\varepsilon 
+  .\]
+\end{proposition}
+\begin{proof}
+  We supply a constructive proof using Berntein polynomials, following \cite{TODO:WIKIPEDIA}. TODO
+\end{proof}
+
+
+\subsection{Smooth functions}
+
+In this section, we prove our main result. We have seen that presmooth functions are smooth, and we have seen that smooth functions can be well-approximated by polynomials with respect to the $L^{\infty } $ norm (i.e. the supremum norm). We thus expect that $\widehat{\mathbb{R} [x]}\cong C^\infty(\mathbb{R} )  $. In this section, we prove this statement.
+
+\begin{lemma}\label{lma:polynomial-nice-properties}
+  Let $r$ be a polynomial, and let $f : \mathbb{R}  \to \mathbb{R} $ be a smooth function. Then for any natural $n\geq 1$, there is a polynomial $p_n$ such that $\dd ^np_n = r$ and for all $0\leq k< n$, we have $\dd ^kp_n(0) = f^{(k)} (0)$.
+\end{lemma}
+\begin{proof}
+  Write
+  \[
+    r(x) = \sum_{i=0}^{d} a_it^i
+  .\]
+  Define
+  \[
+    p_n(x) \coloneqq \sum_{k=0}^{n-1} \frac{f^{(k)} (0)}{k!} t^k + \sum_{j=0}^{d} \frac{j!}{(j+n)!} a_jt^{j+n} 
+  .\]
+  We verify the properties by direct computation. Since $f^{(k)} (0)$ is a constant, $p_n$ is indeed a polynomial, hence \cref{prp:power-rule} implies that
+  \[
+    \dd p_n(x) = \sum_{k=1}^{n-1} \frac{f^{(k)} (0)}{k!} k t^{k-1}  + \sum_{j=0}^{d} \frac{j!}{(j+n)!} (j+n) a_j t^{j+n-1} 
+  \]
+  \[
+    =\sum_{k=0}^{n-2} \frac{f^{(k+1)} (0)}{k!} t^k + \sum_{j=0}^{d-1} \frac{j!}{(j+(n-1))!} a_{j} t^{j+(n-1)} 
+  .\]
+  Inductively, assume
+  \[
+    \dd ^a p_n(x) = \sum_{k=0}^{n-a-1} \frac{f^{(k+a)} (0)}{k!} t^k + \sum_{j=0}^{d} \frac{j!}{(j+(n-a))!} a_{j} t^{j+(n-a)} 
+  \]
+  for appropriate $a$. The same computation proves
+  \[
+    \dd ^{a+1} p_n(x) = \sum_{k=0}^{n-(a+1)-1} \frac{f^{(k+(a+1))} (0)}{k!}t^k + \sum_{j=0}^{d} \frac{j!}{(j+(n-a-1))!} a_{j} t^{j+(n-a-1)} 
+  .\]
+  Hence we have inductively proven a formula for the derivatives of $p_n$. Observe that for $a\geq n$, the first sum dies. Hence
+  \[
+    \dd ^np_n(x) = \sum_{j=0}^{d} \frac{j!}{(j+(n-n))!} a_{j} t^{j+(n-n)} = \sum_{j=0}^{d} a_{j} t^{j} = r(x)
+  .\]
+  Thus $\dd ^n p_n=r$. It remains only to be shown that for $0\leq k<n$, we have $\dd ^kp_n(0)=f^{(k)} (0)$. Indeed, observe that if $k<n$, then $n-k >0$, hence there are no constant terms in the second sum
+  \[
+    \dd ^kp_n(x) = \sum_{i=0}^{n-k-1} \frac{f^{(i+k)} (0)}{i!} t^i + \sum_{j=0}^{d} \frac{j!}{(j+(n-k))!} a_jt^{j+(n-k)} 
+  .\]
+  Hence evaluating at 0 kills the second sum, yielding
+  \[
+    \dd ^kp_n(0) = \sum_{i=0}^{n-k-1} \frac{f^{(i+k)} (0)}{i!} 0^i = f^{(k)} (0),
+  \]
+  where we have used $0^0=1$ (if you do not agree with this convention, use the fact that the constant term is the only term not killed by evaluation at 0). Hence $\dd ^kp_n(0)=f^{(k)} (0)$ for $0\leq k\leq n$.
+\end{proof}
+
+
+
+\begin{theorem}\label{thm:smooth-is-presmooth}
+  A function $\mathbb{R} \to \mathbb{R} $ is presmooth if and only if it is smooth. In other words, identifying along the embedding $\widehat{\mathbb{R} [x]}\subseteq \mathbb{R} ^{\mathbb{R} }  $, we have an equality of sets $\widehat{\mathbb{R} [x]}=C^\infty(\mathbb{R} ) $.
+\end{theorem}
+\begin{proof}
+  Let $f$ be presmooth. By \cref{prp:derivative-multiplication-presmooth}, we see that $\widehat{\dd }f $ is presmooth. Inductively, this shows that $\widehat{\dd }^nf $ is presmooth for any $n\in\mathbb{N} $. By \cref{thm:derivative-as-limit}, we see that
+  \[
+    \widehat{\dd }f = \frac{\mathrm{d}f}{\mathrm{d}x}  
+  .\]
+  Inductively suppose that $\widehat{\dd }^nf = \frac{\mathrm{d}^nf}{\mathrm{d}x^n}  $. Then we have
+  \[
+    \widehat{\dd }^{n+1} f = \frac{\mathrm{d}\frac{\mathrm{d}^nf}{\mathrm{d}x^n} }{\mathrm{d}x} \eqqcolon \frac{\mathrm{d}^{n+1} f}{\mathrm{d}x^{n+1} }  
+  \]
+  by \cref{notation:derivative}. Thus $\frac{\mathrm{d}^nf}{\mathrm{d}x^n} $ exists for all $n\geq 0$, hence $f$ is smooth.
+
+  Now let $f$ be smooth. We must show that there is a presmooth function $[p_n]$ such that $[p_n](x) = f(x)$ for all $x\in\mathbb{R} $. By \cref{prp:diff-imply-cont}, $f$ is continuous. By \cref{prp:weierstrass-approximation}, for $n\geq 1$ we can find a polynomial $r_n(t)\in\mathbb{R} [t]$ such that
+  \[
+    \sup_{\left| t \right| \leq n} \left| f^{(n)} (t) - r_n(t) \right| < \frac{2^{-n} }{n^n} 
+  .\]
+  By \cref{lma:polynomial-nice-properties}, there exist polynomials $p_n$ for each $n$ such that $\dd ^n p_n = r_n$ and $\dd ^kp_n(0)=f^{(k)} (0)$ for $0\leq k\leq n$. Define the error at each order by
+  \[
+    e^n_k(t) = f^{(k)} (t) - \dd ^kp_n(t),\qquad 0 \leq k \leq n
+  .\]
+  We thus have
+  \[
+    e^n_k(0) = f^{(k)} (0) - \dd ^kp_n(0) = f^{(k)}(0) - f^{(k)}  (0)=0
+  .\]
+  Observe that $\frac{\mathrm{d}e_k^n}{\mathrm{d}x} $ exists, and is computed as
+  \[
+    \frac{\mathrm{d}}{\mathrm{d}x} \left( f^{(k)} (t) - \dd ^kp_n(t) \right) =f^{(k+1)} (t) - \dd ^{k+1} p_n(t) = e_{k+1} ^n(t)
+  .\]
+  \Cref{prp:mvt} applied to $e^n_k$ between 0 and $t$ gives some $\xi _t$ with
+  \[
+    e^n_{k+1}(\xi _t) = \frac{e^n_k(t)  - e^n_k(0)}{t-0} = t^{-1} e^n_k(t)
+  .\]
+  Hence for any $t\neq 0$, we can find $\xi _t$ between $0$ and $t$ such that $t e^n_{k+1} (\xi _t) = e^n_k(t)$. In particular, $\xi _t$ always falls within $[-\left| t \right| ,\left| t \right| ]$, hence it follows that
+  \[
+    \sup_{\left| t \right| \leq n} \left| e^n_k(t) \right| = \sup_{\left| t \right| \leq n} \left| t e_{k+1} ^n(\xi _t) \right|  \leq  \sup _{\left| t \right| \leq n} \left| ne^n_{k+1} (t) \right| = n \sup_{\left| t \right| \leq n} \left| e_{k+1} ^n(t) \right| 
+  \]
+  since $\xi _t$ can always be found within $[-n,n]$. Iterating $n-k$ times and applying Weierstrass approxiation, we find
+  \[
+  .\]
+  \begin{align*}
+    \sup_{\left| t \right| \leq n} \left| e^n_k(t) \right| &\leq n^{n-k} \sup_{\left| t \right| \leq n} \left| e^n_n(t) \right|\\
+                                                         &= n^{n-k}\sup_{\left| t \right| \leq n} \left| f^{(n)} (t) - \dd ^n p_n(t) \right|\\
+                                                         &= n^{n-k}\sup_{\left| t \right| \leq n} \left| f^{(n)} (t) - r_n(t) \right|\\
+                                                         &< n^{n-k} \frac{2^{-n} }{n^n} \\
+                                                         &=\frac{2^{-n} }{n^k} \\
+                                                         &\leq 2^{-n} ,
+  \end{align*}
+  where we have used $n\geq 1$. Now we show that $\left\{ p_n \right\}_{n\geq 0} $ is $q_{\bullet} $-Cauchy, and converges to $f$. Indeed, we now have that for any $m$,
+  \begin{align*}
+    q_m(p_i - p_j) &= \max_{0\leq k\leq m} \sup_{\left| t \right| \leq m} \left| \dd ^kp_i(t) - \dd ^k p_j(t) \right| \\
+                   &= \max_{0\leq k\leq m} \sup_{\left| t \right| \leq m} \left| \dd ^k p_i(t) - f^{(k)} (t) + f^{(k)} (t) - \dd ^kp_j(t) \right| \\
+                   &\leq \max_{0\leq k\leq m} \sup_{\left| t \right| \leq m} \left( \left| f^{(k)} (t) - \dd ^kp_i(t) \right| + \left| f^{(k)} (t) - \dd ^kp_j(t) \right|  \right) \\
+                   &= \max_{0\leq k\leq m} \sup_{\left| t \right| \leq m} \left( \left| e_k^i(t) \right| + \left| e_k^j(t) \right|  \right) \\
+                   &= \max_{0\leq k \leq m}\left( \sup_{\left| t \right| \leq m} \left| e_k^i(t) \right| + (\sup_{\left| t \right| \leq m} \left| \right)e_k^j(t) \right) \\
+                   &\overset{!}{<}  2^{-i} +2^{-j} ,
+  \end{align*}
+  where we have used the fact that sup preserves Minkowski addition of sets. The inequality marked with a $!$ requires $i,j \geq k$, but since we are allowed to take $i,j$ arbitrarily large when discussing convergence, this introduces no issues. By \cref{find-in-earlier-chapter}, we have $\left\{ 2^{-i}  \right\}_{i\geq 0} $ is Cauchy, and since $0\leq q_m(p_i - p_j)$, we see that this sequence is bounded by two Cauchy sequences. Since $2^{-i} \to 0$, we see that $q_m(p_i - p_j)\to 0$, hence $\left\{ p_n \right\}_{n\geq 0} $ is $q_{\bullet} $-Cauchy, yielding a presmooth function $[p_n]$.
+
+  Finally, fix $x\in\mathbb{R} $. We have
+  \[
+    [p_n](x) = \lim_{n \to \infty} p_n(x)
+  .\]
+  Observe that taking $k=0$ gives
+  \[
+    \sup_{\left| t \right| \leq n} \left| e_0^n(t) \right| < 2^{-n} 
+  .\]
+  Since $e_0^n(t) = f(t) - p_n(t)$, we see that for $x\in[-n,n]$,
+  \[
+    \left| p_n(t) - f(t) \right| < 2^{-n} 
+  .\]
+  Sine $2^{-n} \to 0$, we have $\left| p_n(t) - f(t) \right| \to 0$, hence
+  \[
+    \lim_{n \to \infty} p_n(t) = f(t)
+  .\]
+  Therefore $f=[p_n]$, hence $f$ is presmooth.
+\end{proof}
+
+Therefore, the usual limit formula of the derivative has been recovered as a natural consequence of symmetric monoidal category theory, enriched category theory, differential graded algebra, topology, basic geometry, and functional analysis, thus proving that the derivative is not an ad hoc construction.
+
+\begin{corollary}\label{cor:presmooth-smooth-linear-iso}
+  The map $\iota : \widehat{\mathbb{R}[x] }  \to \mathbb{R} ^{\mathbb{R} } $ induces a bijection $\iota : \widehat{\mathbb{R} [x]}  \cong C^\infty(\mathbb{R} ) $. Moreover, this bijection is an isomorphism of unital commutative $\mathbb{R} $-algebras.
+\end{corollary}
+\begin{proof}
+  Since $\iota $ is injective and $\iota (\widehat{\mathbb{R} [x]})=C^\infty(\mathbb{R} )  $ (i.e. $\iota $ is surjective), we see that $\iota $ is indeed a bijection. Recall that by definition, if $f,g$ are smooth functions,
+  \[
+    (f+g)(x) = f(x)+g(x),\qquad (fg)(x) = f(x)g(x)
+  .\]
+  As noted in \cref{const:eval-presmooth}, the map $\varepsilon_x$ is an $\mathbb{R} $-algeebra morphism, meaning for any fixed $x\in\mathbb{R} $ and any presmooth functions $p,q$, we have
+  \[
+    (p+q)(x) = p(x)+q(x),\qquad (pq)(x) = p(x)q(x)
+  .\]
+  Since the ring operations in $C^\infty(\mathbb{R} ) $ are defined pointwise, this proves that $\iota $ is a ring map. Since scalar multiplication can be seen as multiplication by a constant function, and since the constant function at some $c\in\mathbb{R} $ is clearly presmooth with $c = [c]$ (since there are constant polynomials), we see that
+  \[
+    \iota (cp) = \iota (c)\iota (p)
+  .\]
+  Evaluated at any point $x\in\mathbb{R} $, we have
+  \[
+    \iota (c)(x) = c,\qquad \iota (p)(x) = p(x)
+  .\]
+  Hence
+  \[
+    (cp)(x) = cp(x),
+  \]
+  proving that $\iota (c)=c$, hence $\iota $ is $\mathbb{R} $-linear.
+\end{proof}
+
+\subsection{Completing the assignment requirements}
+\section{The Riemann integral}

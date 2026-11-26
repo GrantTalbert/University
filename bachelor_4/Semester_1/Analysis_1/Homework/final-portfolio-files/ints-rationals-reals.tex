@@ -1,0 +1,398 @@
+\chapter{The integers, rationals, and reals}
+
+\section{Integers and rationals}\label{sec:ints-rationals}
+
+\subsection{Grothendieck's group}
+
+\begin{convention}
+  Rings and semirings are taken to be unital, and (semi)ring maps are taken to be unital. For a refresher on basic algebra, see \cite{df}.
+\end{convention}
+
+\begin{construction}[Grothendieck]\label{const:grothendieck}
+  Fix a commutative monoid $M$ with operation $+$ and unit 0. Let $\mathcal{C} \mathcal{M} \mathrm{on} $ denote the category of commutative monoids, and $\Ab $ the category of abelian groups. There is an evident forgetful functor $U : \Ab \to \mathcal{C} \mathcal{M} \mathrm{on} $, and this functor admits a left-adjoint $F : \mathcal{C} \mathcal{M} \mathrm{on}  \to \Ab $ given by \emph{the Grothendieck group}. Abstractly, $F(M)$ is an abelian group together with a map $i : M \to UF(M)$ of commutative monoids such that for any abelian group $A$ and map $j : M \to U(A)$ of commutative monoids, there is a unique map $\varphi : F(M) \to A$ of abelian groups as indicated by the dashed arrow, rendering the diagram
+  \[
+    \begin{tikzcd}[row sep = 2.5em, column sep = 2.5em]
+    UF(M) \ar[" U(\varphi ) ", dashed, r]  & U(A) \\
+    M \ar[" i ", u] \ar[" j "', ur]  & 
+  \end{tikzcd}
+  \]
+  commutative. Following Wikipedia's presentation in \cite{grothendieck-wikipedia}, we construct $F(M)$ as follows. Define an operation $+$ on $M\times M$ by mapping
+  \[
+    (a,b) + (c,d) \coloneqq (a+c,b+d)
+  .\]
+  Define an equivalence relation $\sim $ on $M\times M$ by
+  \[
+    (a,b) \sim (c,d) \iff \exists k\in M \text{ s.t. } a+d+k = b+c+k
+  .\]
+  Denote the equivalence class of the element $(a,b)$ by $[(a,b)]\in M\times M/\tildesim $. The idea is we think of $[(a,0)]$ as the element $a\in M$, and we think of $[(0,a)]$ as an inverse $-a$ for $a$. In fact, taking $k=0$, we see that
+  \[
+    (a,0) + (0,a) = (a,a) \sim (0,0)
+  \]
+  because $a+0+0=a+0+0$. More generally, we think of $[(a,b)]$ as the element $a-b$.
+
+  We must show that this is indeed an equivalence relation. Since equality is symmetric, it is evident that $(a,b) \sim (c,d)$ implies $(c,d) \sim (a,b)$. By taking $k=0$, we find $(a,b) \sim (a,b)$ immediately. To show transitivity, let $(a,b) \sim (c,d)$ and $(c,d) \sim (e,f)$. Let $k,\ell \in M$ such that
+  \[
+    a+d+k = b+c+k,\qquad c+f+\ell =d+e+\ell 
+  .\]
+  We must show that there is $r\in M$ with
+  \[
+    a+f+r = b+e+r
+  .\]
+  Indeed, take $r = c+\ell +k$, such that the left hand side becomes $a+f+c+\ell+k $. We know that $c+f+\ell =d+e+\ell $, and we know that $a+d+k = b+c+k$, so
+  \[
+    a+f+c+\ell +k = a+d+e+\ell +k = b+c+e+\ell +k=b+e+r
+  .\]
+  Hence $(a,b)\sim (e,f)$.
+
+  It's likely unclear why we require the existence of the element $k$. If we did not require it, then to prove $\sim $ is an equivalence relation, we would need the cancellation law: $a+c=b+c$ implies $a=b$. However, this need not hold in general monoids, hence the existence of $k$. We will discuss what happens if the cancellation law holds later.
+
+  We must show that the addition operation descends to the quotient; from this the abelian group axioms will follow fairly easily. We must show that if $(a,b),(a',b')$ are representatives of the same equivalence class, then $(a,b) + (c,d) \sim (a',b') + (c,d)$. Indeed, let $k\in M$ such that $a+b'+k = a'+b+k$. We want to show there is $\widetilde{k} \in M$ with
+  \[
+    (a+c,b+d) \sim (a'+c,b'+d) \iff a+c+b'+d+\widetilde{k} = a'+c+b+d+\widetilde{k} 
+  .\]
+  Consider the definition $\widetilde{k} =k$. Since $+$ is commutative and associative, substitute $a+b'+k$ for $a'+b+k$ on the right to obtain
+  \[
+    a+b'+k+c+d = a+b'+k+c+d
+  .\]
+  Hence $[(a,b)]+[(c,d)] = [(a+c,b+d)]$ is a well-defined operation on $M\times M/\tildesim $. It is evident that the definitions $0 = [(0,0)]$ and $-[(a,b)] = [(b,a)]$ yield an abelian group structure for $M\times M/\tildesim $.
+
+  Now we verify universality. Let $i : M \to M\times M/\tildesim $ be defined by $a\mapsto [(a,0)]$, and let $A$ be an abelian group and $j : M \to U(A)$ a map. Define the map $\varphi : M\times M/\tildesim  \to A$ by setting $\varphi [(a,0)]=j(a)$ for all $a\in M$. This fully determines $\varphi $ on $M\times M/\tildesim $, since if $[(a,b)]\in M\times M/\tildesim$, then we have
+  \[
+    \varphi [(a,b)] = \varphi ([(a,0)] + [(0,b)]) = \varphi [(a,0)] + \varphi [(0,b)] = j(a) + j(-b) = j(a) - j(b)
+  .\]
+  Additionally, since $j$ is a map of monoids,
+  \[
+    \varphi ([(a,b)] + [(c,d)]) = \varphi [(a+c,b+d)] = j(a+c) - j(b+d)=j(a)+j(c)-j(b)-j(d) 
+  \]
+  \[
+    =j(a) - j(b) + j(c) - j(d) = j(a-b) + j(c-d) = \varphi [(a,b)] + \varphi [(c,d)]
+  .\]
+  Hence $\varphi $ is a map of abelian groups. Moreover, the definition of $\varphi $ is forced since we require $\varphi \circ i=j$, hence $\varphi $ is unique. Thus $M\times M/\tildesim \cong F(M)$.
+\end{construction}
+
+\begin{remark}[Historical]
+This construction is called the \emph{Grothendieck group} of $M$. Although this construction predates Alexander Grothendieck, his applications of this construction in his proof of the Riemann-Roch theorem laid the groundwork for $K$-theory, leading to the construction aquiring Grothendieck's name. There are other constructions due to Grothendieck (for example, one can encode the data of Grothendieck fibrations $\mathcal{E} \to \mathcal{C} $ into 2-functors $\mathcal{C} ^{\mathrm{op}} \to \Cat $ and vice versa via coends in a construction also carrying his namesake; this is often referred to as \emph{Grothendieck's construction}).
+\end{remark}
+
+\begin{lemma}\label{lma:cancel-grothendieck}
+  Let $M$ be a commutative monoid satisfying the cancellation property. Then the relation $\sim $ on $M\times M$ defined by $(a,b) \sim (c,d)$ if $a+d = b+c$ is an equivalence relation. Moreover, the monoid operation respects this relation, and defines an abelian group structure on $M\times M /\tildesim $. This abelian group structure is isomorphic to $F(M)$.
+\end{lemma}
+\begin{proof}
+  Let $\sim $ be the relation in this lemma, and $\sim _k$ the relation used in the Grothendieck group. We prove that these relations are the same, provided the cancellation law holds. Indeed, let $(a,b) \sim_k (c,d)$. Then $a+d +k=b+c+k$ for some $k\in M$, and by the cancellation law we have $a+d=b+c$. Thus $(a,b)\sim (b,c)$. Now let $(a,b)\sim (c,d)$. Then $a+d=b+c$. Thus for all $k\in M$, we have $a+d+k = b+c+k$, hence $(a,b)\sim _k(c,d)$.
+\end{proof}
+
+\begin{definition}\label{dfn:integers}
+  Recall that $\mathbb{N} $ is a commutative monoid under addition. Define $\mathbb{Z} \coloneqq F(\mathbb{N} )$ as the Grothendieck group of $\mathbb{N} $. We call the set $\mathbb{Z} $ the \emph{integers}.
+\end{definition}
+
+Note that $\mathbb{Z} $ comes with the datum of a map $i : \mathbb{N}  \to \mathbb{Z} $ mapping $n\mapsto [(n,0)]$. Denote $i(n)\in\mathbb{Z} $ by $n$. It follows that we should denote $[(0,a)] = -[(a,0)] = -i(a)$ by $-a$, hence $[(a,b)] = i(a) - i(b)$ by $a-b$. These conventions make sense, so we often follow them. Note that we denote the additive identity by 0.
+
+\begin{proposition}[\cite{tao-1} Prp. 4.1.5]\label{prp:integers-unique}
+  Let $[(a,b)]\in\mathbb{Z} $. Then there is a unique $n\in\mathbb{N} $ such that at least one of $n=[(a,b)]$ and $-n=[(a,b)]$ is true. Moreover, if both of these statements are true, then $n=0$ and $a=b$.
+\end{proposition}
+\begin{proof}
+  Since $a,b\in\mathbb{N} $, we have exactly one of $a>b$, $a<b$, and $a=b$ are true by \cite[Prp.~2.2.13]{tao-1}. We proceed in cases.
+  \begin{itemize}
+    \item Let $a>b$. Then by definition, there is some nonzero $n\in\mathbb{N} $ such that $a=n+b$. We claim $[(a,b)] =n$. Indeed, it suffices to show $(a,b)\sim (n,0)$, which by \cref{lma:cancel-grothendieck,const:grothendieck} is equivalent to
+    \[
+      a+0 = b+n,
+    \]
+    which holds by definition of $n$ and \cref{prp:N-is-cmon}.
+  \item Let $a<b$. Then by definition, there is some nonzero $n\in\mathbb{N} $ such that $a+n=b$. By the same logic as above, $(b,a) \sim (n,0)$. Hence $[(b,a)]=[(n,0)]$, and thus $[(a,b)] = [(0,n)] = -n$.
+  \item Let $a=b$. Then $(a,b) = (a,a) \sim (0,0)$ since $a+0=a+0$. Thus $[(a,b)]=0$.
+  \end{itemize}
+  Now suppose that $n=[(a,b)]=-n$. Then we have $[(a,b)]=-[(a,b)]=[(b,a)]$, hence $(a,b) \sim (b,a)$. It follows that $a+a=b+b$, hence $2a=2b$, and by the cancellation property for multiplication we see that $a=b$. Hence this reduces to the third case above.
+\end{proof}
+
+There is a way of using the commutative semiring structure of $\mathbb{N} $ to define a commutative ring structure on $\mathbb{Z} $.
+
+\begin{proposition}\label{prp:grothendieck-ring}
+  Let $M$ be a commutative semiring. Then $F(M)$ is a commtuative ring with multiplication defined by, for $a,b,c,d\in R$,
+  \[
+    [(a,b)] \cdot [(c,d)] = [(ac+bd, ad+bc)]
+  .\]
+  Moreover, this construction is universal with respect to constructing a commutative ring from a commutative semiring.
+\end{proposition}
+\begin{proof}
+  We first show that multiplication is well-defined. Let $(a,b),(a',b'),(c,d)\in M\times M$. It suffices to show that $(a,b)\sim (a',b')$ implies $(a,b)\cdot (c,d)\sim (a',b')\cdot (c,d)$. By \cref{const:grothendieck}, $(a,b)\sim (a',b')$ if and only if there is $k\in M$ with
+  \[
+    a+b'+k = b+a'+k
+  .\]
+  Moreover, we have
+  \[
+    (a,b)\cdot (c,d) = (ac+bd,ad+bc),\qquad (a',b')\cdot (c,d) = (a'c+b'd,a'd+b'c)
+  .\]
+  Observe that
+  \begin{align*}
+    ac+bd+a'd+b'c + (ck+dk) &= ac+b'c + ck + bd + a'd+dk \\
+                  &=(a+b'+k)c + (b+a'+k)d \\
+                  &=(a'+b+k)c + (b'+a+k)d \\
+                  &=a'c+bc+ck + b'd+ad+dk \\
+                  &=a'c+b'd + ad+bc+(ck+dk) \\
+                  &=(a',b')\cdot (c,d)+(ck+dk)
+  \end{align*}
+  Thus
+  \[
+    (a,b)\cdot (c,d) \sim (a',b')\sim (c,d)
+  .\]
+  Therefore this multiplication operation is well-defined on the level of the quotient, and moreover the ring axioms all descend from the semiring axioms.
+
+  Now we show this construction is universal in the sense of $F\dashv U$, where $U : \mathcal{C} \Ring  \to \mathcal{C} \mathcal{S} \Ring $ the forgetful functor from commutative rings to commutative semirings. Following \cite[CITATION]{ml} and \cref{const:grothendieck}, let $i : M \to UF(M)$ be the map $x\mapsto [(x,0)]$. By \cref{const:grothendieck}, this construction is universal with respect to turning the monoid structure into an abelian group structure, so we need only check that if $j : M \to U(R)$ is a map of semirings with $R$ a ring, then the unique map $\varphi (i(x)) = j(x)$ constructed in \cref{const:grothendieck} also preserves multipliation and 1. Indeed,
+  \[
+    \varphi [1,0] = j(1) = 1
+  \]
+  since $j$ is a map of semirings. Additionally,
+  \begin{align*}
+    \varphi [(a,b)]\cdot \varphi [(c,d)] &= (j(a)-j(b))\cdot (j(c)-j(d)) \\
+                                         &=j(a)j(c) - j(a)j(d) - j(b)j(c) + j(b)j(d) \\
+                                         &=j(ac)-j(ad)-j(bc)+j(bd)\\
+                                         &=\varphi [(ac,0)]-\varphi [(ad,0)] - \varphi [(bc,0)]+ \varphi [(bd,0)] \\
+                                         &=\varphi [(ac,0)] + \varphi [(0,ad)] + \varphi [(0,bc)] + \varphi [(bd,0)] \\
+                                         &=\varphi [(ac+bd,ad+bc)],
+  \end{align*}
+  where the final step uses the fact that $\varphi $ was shown to be a map of abelian groups in \cref{const:grothendieck}.
+\end{proof}
+
+Hence we obtain that $F(\mathbb{N} )=\mathbb{Z} $ is a commutative ring.
+
+\subsection{The integers}\label{sec:integers}
+
+In this section, I complete the remaining requirements of the assignment. The point of the integers is to add negative numbers to the naturals. We do this by forming pairs $(a,b)$ of natural numbers, which we think of as $a-b$. However since we don't have a ``subtraction'' operation yet, we think of the number $a-b$ as a pair of numbers. This also requires modifying our notion of equality. In particular, we will say a pair $(a,b)$ is equal to a pair $(c,d)$ when $a+d=b+c$.
+
+Let's see why this makes sense. Pretend for a second that substraction exists and that we can reasonably talk about the numbers $a-b$ and $c-d$. Using the normal properties of arithmetic that we are used to, if $a-b=c-d$, then
+\begin{align*}
+  &\qquad\;\;\;a-b=c-d \\
+  &\implies  a-b+d = c \\
+  &\implies a+d=b+c
+\end{align*}
+Hence the statement $a+d=b+c$ is equivalent to the statement $a-b=c-d$. For the more advanced reader, note that this definition of equality is precisely the relation we quotiented $\mathbb{N} \times \mathbb{N} $ by in \cref{const:grothendieck}, provided we invoke \cref{lma:cancel-grothendieck} and the cancellation law, which was proven in \cite[Prp.~2.2.6]{tao-1}. In particular, this means that my proof of \cref{prp:integers-unique} suffices as a proof of \cite[Lma.~4.1.5]{tao-1} (trichotomy of the integers), and my \cref{const:grothendieck,prp:grothendieck-ring} suffices as a proof of \cite[Lma.~4.1.3]{tao-1} (addition and multiplication are well-defined). Hence we need only explain the iplications of these problems.
+
+We begin with the implications of the trichotomy of the integers. We define an integer as a pair $(a,b)$ which we think of as $a-b$. However, there should be a \emph{value} of $a-b$. And in particular, this value should be either 0 (if $a=b$), a positive natural number (if $a>b$), or a negative natural number (if $a<b$). The trichotomy of the integers says that if we think of the integer $(n,0)$ as the number $n-0=n$, and if we think of the integer $(0,n)$ as the number $0-n=-n$, then for any integer $(a,b)$, we can \emph{always} find a natural $n\in\mathbb{Z} $ such that
+\[
+  (a,b) = n\qquad \text{or} \qquad (a,b)=-n
+.\]
+More powerfully, we can say that exactly one of the following is always true:
+\begin{enumerate}
+  \item $(a,b)=n$ for a natural $n\geq 1$;
+  \item $(a,b)=-n$ for a natural $n\geq 1$;
+  \item $(a,b)=0=(0,0)$.
+\end{enumerate}
+This agrees with what we think an integer should be: it should be either positive, or negative, or zero. There are no integers that are two or more at the same time, and there are no integers that are none of the above. That is what we imagine an integer to be, so that is how we define it.
+
+TODO: verify completion
+
+\subsection{Fractions}
+
+TODO: Define $\operatorname{Frac} (R)$ for (sufficiently nice?) rings $R$.
+
+\subsection{The rationals}
+
+TODO: complete the assignment, remark on holes
+
+
+
+
+
+\section{The real numbers}
+
+Having established in \cref{sec:ints-rationals} that $\mathbb{Q} $ contains ``holes'', we would like to find a sort of \emph{completion} of $\mathbb{Q} $ which fills those holes. The resulting object will be denoted $\mathbb{R} $, and elements of this set will be called \emph{real numbers}. In this section we provide two constructions of $\mathbb{R} $, and prove their equivalence as complete ordered fields.
+
+\subsection{Enriched category theory}
+
+When thinking about completions, a natural object to consider is the Yoneda embedding of a category $\mathcal{C} \hookrightarrow \Set ^{\mathcal{C} ^{\mathrm{op}} } $. Indeed, there are strictly more functors than there are objects of $\mathcal{C} $, to the point where the functor category is not locally small when $\mathcal{C} $ is not small. Hence we should be able to find a suitable subcategory of $\Set ^{\mathcal{C} ^{\mathrm{op}} } $ which serves as a ``completion'' of $\mathcal{C} $.
+
+Categorically, we can think of the failiure to be complete as a lack of particular (co)limits. Although the Yoneda embedding preserves limits, if $\mathcal{C} $ is not complete then it need not commute with limits that don't exist in $\mathcal{C} $. However, limits in functor categories are computed pointwise, and since $\Set $ is complete and cocomplete, we see that $\Set ^{\mathcal{C} ^{\mathrm{op}} } $ is complete and cocomplete.
+
+However, working with $\Set $ is not quite correct in general. It is much more natural to work with enriched category theory. Fix a cosmos $(\mathcal{V},\otimes ) $ to be our base of enrichment throughout this section. All functor categories are taken to be $\mathcal{V} $-functor categories, and the ``underlying'' 2-functor $\Cat_{\mathcal{V} } \to \Cat $ is denoted $\mathcal{C} \mapsto \mathcal{C} _0$ on $\mathcal{V} $-categories, $F\mapsto F_0$ on $\mathcal{V} $-functors, and $\alpha \mapsto \alpha _0$ on $\mathcal{V} $-natural transformations. To begin, recall the following.
+
+
+\begin{proposition}[$\mathcal{V} $-Yoneda's lemma]\label{prp:V-yoneda}
+  Let $\mathcal{C} $ be a locally small $\mathcal{V} $-category, $c\in \mathcal{C} $ an object, and $F : \mathcal{C}  \to \mathcal{V} $, $G : \mathcal{C} ^{\mathrm{op}}  \to \mathcal{V} $ be $\mathcal{V} $-functors. Then there are isomorphisms
+  \[
+    F(c) \cong \mathcal{V} ^{\mathcal{C} } (\mathcal{C} (c,-),F),\qquad G(c) \cong \mathcal{V} ^{\mathcal{C} ^{\mathrm{op}} } (\mathcal{C} (-,c),G)
+  ,\]
+  both $\mathcal{V} $-natural in $c$. Here $\mathcal{V} ^{\mathcal{C} }$ is the       $\mathcal{V} $-functor category.
+\end{proposition}
+
+We direct the interested reader to \cite{??} for a proof of this result. For now, we investigate properties of the $\mathcal{V} $-Yoneda lemma. The $\mathcal{V} $-Yoneda lemma provides us an embedding $Y : \mathcal{C} \hookrightarrow \mathcal{V} ^{\mathcal{C} ^{\mathrm{op}} } $, which we will refer to as the \emph{$\mathcal{V} $-Yoneda embedding}. However, this induces a dual embedding $Y^\dagger  : \mathcal{C} ^{\mathrm{op}}  \to \mathcal{V} ^{\mathcal{C} } $, which we will refer to as the \emph{$\mathcal{V} $-coYoneda embedding} (not to be confused with the $\mathcal{V} $-coYoneda lemma). Note that $Y^\dagger  $ is \emph{not} the opposite functor $Y^{\mathrm{op}} $, since that would be a map $\mathcal{C} ^{\mathrm{op}} \to \left( \mathcal{V} ^{\mathcal{C} ^{\mathrm{op}} }  \right) ^{\mathrm{op}} $. A natural question is whether we can extend $Y^\dagger $ to $(\mathcal{V} ^{\mathcal{C} ^{\mathrm{op}} } )^{\mathrm{op}} $, and whether that agrees with $Y^{\mathrm{op}} $.
+
+\begin{definition}\label{dfn:isbell-conjugate}
+  Let $\mathcal{A} $ be a small $\mathcal{V} $-category, and let $F : \mathcal{A} ^{\mathrm{op}}  \to \mathcal{V} $ be a $\mathcal{V} $-functor. Define the \emph{Isbell conjugate} of $F$, denoted $F^{\vee } $, as the $\mathcal{V} $-functor $\mathcal{A} \to \mathcal{V}$ given by
+  \[
+    F^{\vee } (a) = \mathcal{V} ^{\mathcal{A} ^{\mathrm{op}} } (F,\mathcal{A} (-,a))
+  .\]
+\end{definition}
+
+\begin{lemma}\label{lma:isbell-adjunction}
+  With notation as in \cref{dfn:isbell-conjugate}, we have a $\mathcal{V} $-adjunction
+  \[
+    \mathcal{V} ^{\mathcal{A} ^{\mathrm{op}} } (F,G^{\vee } ) \cong \mathcal{V} ^{\mathcal{A} } (F^{\vee } ,G)
+  .\]
+\end{lemma}
+\begin{proof}
+  Let $\otimes $ be the tensor product on $\mathcal{V} $, and let $F : \mathcal{A} ^{\mathrm{op}}  \to \mathcal{V} $ and $G : \mathcal{A}  \to \mathcal{V} $. Define the exterior tensor product
+  \[
+    F\boxtimes G : \mathcal{A} ^{\mathrm{op}} \otimes \mathcal{A}  \to \mathcal{V} 
+  \]
+  \[
+    (a,b)\mapsto F(a)\otimes G(b)
+  .\]
+  Here recall that $\otimes $ induces a tensor product of $\mathcal{V} $-categories. Now observe that a $\mathcal{V} $-natural transformation $\alpha : F \Rightarrow G^{\vee } $, that is a collection of maps
+  \[
+    \alpha_a : F(a) \to  \mathcal{V} ^{\mathcal{A}} (G,\mathcal{A} (a,-))
+  \]
+  natural in $a$, transposes under the relevant adjunction to a map
+  \[
+    F\boxtimes G \Rightarrow \mathcal{A} (-,-)
+  .\]
+  Applying duality, we have isomorphisms
+  \[
+    \mathcal{V} ^{\mathcal{A} ^{\mathrm{op}} } (F,G^{\vee } ) \cong \mathcal{V} ^{\mathcal{A} ^{\mathrm{op}} \otimes \mathcal{A} } (F\boxtimes G, \mathcal{A} (-,-)) \cong \mathcal{V} ^{\mathcal{A} } (F^{\vee } ,G)
+  .\]
+\end{proof}
+
+Consider a general $\mathcal{V} $-adjunction $F : \mathcal{C} \rightleftarrows \mathcal{D} : U$. Consider the restriction along the full subcategories spanned by objects $c\in \mathcal{C} $ and $d\in \mathcal{D} $ for which the unit $c\to UF(c)$ and counit $FU(d)\to d$ are isomorphisms. It can be shown that the restrictions of $F$ and $U$ land in these subcategories, hence we can restrict to an adjoint equivalence, hence an equivalence of categories. We call either of these equivalent subcategories the \emph{invariant part} of the adjunction.
+
+\begin{definition}\label{dfn:isbell-completion}
+  Let $\mathcal{A} $ be a small $\mathcal{V} $-category. Then the \emph{Isbell completion} $\Isb(\mathcal{A} )$ of $\mathcal{A} $ is the invariant part of the adjunction of Isbell conjugates
+\[\begin{tikzcd}
+	{\mathcal{V}^{\mathcal{A}^{\mathrm{op}}}} & {\mathcal{V}^{\mathcal{A}}}
+	\arrow[""{name=0, anchor=center, inner sep=0}, "{(-)^{\vee}}", shift left=2, from=1-1, to=1-2]
+	\arrow[""{name=1, anchor=center, inner sep=0}, "{(-)^{\vee}}", shift left=2, from=1-2, to=1-1]
+	\arrow["\dashv"{anchor=center, rotate=-90}, draw=none, from=0, to=1]
+\end{tikzcd}.\]
+\end{definition}
+Hence, $\Isb(\mathcal{A} )$ consists of either all $\mathcal{V} $-functors $F : \mathcal{A} ^{\mathrm{op}}  \to \mathcal{V} $ with the natural map $F\to F^{\vee \vee } $ an isomorphism, or equivalently all $\mathcal{V} $-functors $G : \mathcal{A}  \to \mathcal{V} $ with the natural map $G\to G^{\vee \vee } $ an isomorphism.
+
+\begin{warning}
+  Size considerations play a role here. Note that $\mathcal{A} $ was required to be a small $\mathcal{V} $-category. We can get around this requirement by taking the reflexive completion to be spanned by small $\mathcal{V} $-functors. We will generally not take $\mathcal{A} $ to be small in what follows, and will always assume that functors are small.
+\end{warning}
+
+The paper \cite{??} provides a variety of examples of Isbell completions. We list a number of the interesting ones, but defer the reader to \cite{??} for their proofs. Here we take $\mathcal{V} =\Set $ unless otherwise specified.
+\begin{itemize}
+  \item Let $\varnothing $ be the empty category. Then $\Isb(\varnothing )\cong *$.
+  \item Let $*$ be the terminal category. Then $\Isb(*)\cong *$.
+  \item Let $\mathcal{A} $ be a small discrete category with at least two elements. Then $\Isb(\mathcal{A} )$ is $\mathcal{A} $ with an initial and terminal object adjoined. If $\mathcal{A} $ is large, then $\Isb(\mathcal{A} )\cong \mathcal{A} $.
+  \item Let $G$ be a nontrivial group. If $G \cong \mathbb{Z} /2$, then $\Isb(G)$ is the full subcategory of $G$-sets spanned by the initial, terminal, and representable $G$-sets, and the four element $G$-set $G_r+G_r$ for $G_r$ the representable $G$-set. If $G$ is another group, then $\Isb(G)$ is simply $G$ with initial and terminal objects adjoined.
+  \item View a field $k$ as a 1-object $\Ab $-category. Then $\Isb(k)$ is finite dimensional $k$-vector spaces.
+\end{itemize}
+
+We are mainly interested in poset categories.
+
+
+
+
+
+
+
+\subsection{Cauchy's approach}
+
+\subsection{Equivalence}
+
+In this section, we prove the main theorem of the section.
+
+\begin{theorem}\label{thm:cauchy-isbell-equivalence}
+  Let $\mathbb{R}_I$ be the Isbell completion $\operatorname{Isb} '(\mathbb{Q} )$, and let $\mathbb{R} _C$ be the Cauchy completion $\operatorname{Cauchy}(\mathbb{Q} ) /\tildesim $. Then there is an ordered field isomorphism $\mathbb{R}_I \cong \mathbb{R}_C$ which are compatible with the inclusions of $\mathbb{Q} $.
+\end{theorem}
+
+The fact that the map commutes with inclusions of $\mathbb{Q} $ allows us to pick up a number of corollaries. In particular, this field isomorphism preserves order, the defining property of the Isbell approach.
+
+\subsection{Fractions, revisited}
+
+Continuing our categorical approach to numbers, we can recast the field of fractions $\operatorname{Frac} (R)$ in a more general construction.
+
+\begin{definition}\label{dfn:homotopy-category}
+  Let $\mathcal{C} $ be a category, and $\mathcal{W} $ a collection of morphisms in $\mathcal{C} $, referred to as \emph{weak equivalences}. Then we define the \emph{localization of $\mathcal{C} $ at $\mathcal{W} $}, also simply called the \emph{homotopy category}, and denoted as $\mathcal{C} [\mathcal{W} ^{-1} ]$ or $\Ho \mathcal{C} $, as a category together with a functor $\gamma : \mathcal{C}  \to \Ho \mathcal{C} $ such that the following universal property holds:
+  \begin{enumerate}
+    \item If $w\in \mathcal{W} $, then $\gamma (w)$ is an isomorphism in $\Ho \mathcal{C} $. We say $\gamma $ \emph{inverts weak equivalences}.
+    \item If $\mathcal{D} $ is a category and $F : \mathcal{C}  \to \mathcal{D} $ is a functor which inverts weak equivalences, then $F$ factors through $\gamma $ such that there is a unique dashed arrow
+    \[
+      \begin{tikzcd}[row sep = 2.5em, column sep = 2.5em]
+      \mathcal{C} \ar[" \gamma  "', d] \ar[" F ", r]  & \mathcal{D}  \\
+      \Ho \mathcal{C} \ar[dashed, ur]  & 
+    \end{tikzcd}
+    \]
+  rendering the diagram commutative.
+  \end{enumerate}
+\end{definition}
+
+\begin{proposition}\label{prp:homotopy-category-existence}
+  With notation as in \cref{dfn:homotopy-category}, $\Ho \mathcal{C} $ and $\gamma $ always exist.
+\end{proposition}
+\begin{proof}
+  We construct $\Ho \mathcal{C} $ by taking objects to be the same as $\mathcal{C} $, and morphisms to be finite zig-zags of morphisms in $\mathcal{C} $ where only weak equivalences are permitted to go backwards, modulo the following relations. In what follows, we write a zig-zag
+  \[
+    \begin{tikzcd}[row sep = 2.5em, column sep = 2.5em]
+    c_0 \ar[" f_0 ", r]  & c_1  & c_2 \ar[" w_1 "', l] \ar[" w_2 ", r]  & c_3 \ar[" f_3 ", r]  & c_4
+  \end{tikzcd}
+  \]
+  as a tuple $(f_0, w_1 ^{-1} , w_2, f_3)$, and so on for longer zig-zags.
+  \begin{enumerate}
+    \item We may remove identity morphisms from zig-zags.
+    \item If $w\in \mathcal{W} $ and $(w,w^{-1} )$ or $(w^{-1} ,w)$ appear in a zig-zag, then we may replace those two morphisms with the relevant identity momrphism.
+    \item We may compose any two adjacent morphisms, provided they point the same direction.
+  \end{enumerate}
+  For example, we have
+  \[
+    (f,w^{-1} ,w,g,1,h) = (f,g,1,h) = (f,g,h) = (g\circ f,h) = (h\circ g\circ f)
+  .\]
+  Composition is defined by concatenation of zig-zags:
+  \[
+    (f,g)\circ (h,k) = (f,g,h,k)
+  .\]
+  The identity morphism on $c\in\Ho \mathcal{C} $ is $(1_c)$. The functor $\gamma : \mathcal{C}  \to \Ho \mathcal{C} $ is the identity on objects, and maps morphisms
+  \[
+    f\mapsto (f)
+  .\]
+  Given $w\in \mathcal{W} $ a weak equivalence, we have
+  \[
+    (w^{-1} )\circ \gamma (w) = (w^{-1} )\circ (w) = (w^{-1} , w) = 1
+  ,\]
+  \[
+    \gamma (w)\circ (w^{-1} ) = (w)\circ (w^{-1} ) = (w,w^{-1} ) = 1
+  .\]
+  Hence $\gamma $ inverts weak equivalences. Finally, if $F : \mathcal{C}  \to \mathcal{D} $ inverts weak equivalences, then define $\overline{F} : \Ho \mathcal{C}  \to\mathcal{D} $ by $c\mapsto F(c)$ on objects and $(f)\mapsto F(f)$ on morphisms. It is evident that $\overline{F} \circ \gamma =F$, so it suffices to show $\overline{F} $ is well-defined. This also follows immediately by functoriality of $F$ (hence $\overline{F} $ respects conditions (1,3)), and since $F$ inverts weak equivalences (hence $\overline{F} $ respects (2)). Uniqueness of $\overline{F} $ is manifest.
+\end{proof}
+
+We now recover $\mathbb{Q} $ as a localization. First, observe the following. If $R$ is a ring, then we can define a category $\mathcal{R} $ with 1 object $*\in \mathcal{R} $ such that the elements of $\mathcal{R} (*,*)$ are precisely the elements of $R$, and composition is simply
+\[
+  r\circ s \coloneqq r\cdot s,
+\]
+where the latter operation is ring multiplication. Moreover, the group structure of $R$ implies that $\mathcal{R} (*,*)$ is an abelian group such that composition is bilinear with respect to multiplication. In other words, rings correspond to $\Ab $-categories with 1 object.
+
+\begin{theorem}\label{thm:Q-as-category-localization}
+  Viewing the ring $(\mathbb{Z},+,\cdot ) $ as a category in the above way, let $\mathcal{W} \coloneqq \mathbb{Z} \setminus \left\{ 0 \right\} $. Then $\Ho \mathbb{Z} $ is a ring, and moreover there is an isomorphism of $\Ab $-categories
+  \[
+    \Ho\mathbb{Z} \cong \operatorname{Frac} (\mathbb{Z} )
+  .\]
+\end{theorem}
+
+A ChatGPT prompt says that for $\mathcal{V} $ a cosmos, the same localization process holds in a $\mathcal{V} $-enriched setting. I am unable to locate a suitable reference on the $\mathcal{V} $-category of fractions for a $\mathcal{V} $-category, so this may be false. Regardless, in our special case with $\mathbb{Z} $, it is extremely evident that  $\Ho\mathbb{Z} $ is a ring.
+
+\begin{proof}
+  Recall that the universal property of the field of fractions $\operatorname{Frac} (\mathbb{Z} )$ yields a map $\pi : \mathbb{Z}  \to \operatorname{Frac} (\mathbb{Z} )$ such that ring map $\mathbb{Z} \to R$ which inverts $\mathcal{W} $, there is a unique ring map as indicated by the dashed arrow
+  \[
+    \begin{tikzcd}[row sep = 2.5em, column sep = 2.5em]
+    \mathbb{Z} \ar[" \pi  "', d] \ar[" f ", r]  & R \\
+    \operatorname{Frac} (\mathbb{Z} )\ar[dashed, ur]  & 
+  \end{tikzcd}
+  \]
+  rendering the diagram commutative. The universal property of the homotopy category yields a quotient map $\gamma : \mathbb{Z}  \to \Ho\mathbb{Z} $ such that for any category $\mathcal{C} $ and any functor $F : \mathbb{Z}  \to \mathcal{C} $ inverting weak equivalences, there is a unique functor as indicated by the dashed arrow
+  \[
+    \begin{tikzcd}[row sep = 2.5em, column sep = 2.5em]
+    \mathbb{Z} \ar[" F ", r] \ar[" \gamma  "', d]  & \mathcal{C}  \\
+    \Ho\mathbb{Z} \ar[dashed, ur]  & 
+  \end{tikzcd}
+  \]
+  rendering the diagram commutative. Suppose that if $\mathcal{C} $ is a ring and $F$ is a ring map, then so is the dashed arrow. Then by restricting our universal property to rings, we recover precisely the universal property of $\operatorname{Frac} (\mathbb{Z} )$. Thus we obtain an isomorphism $\operatorname{Frac} (\mathbb{Z} )\cong \Ho\mathbb{Z} $ as rings. It thus suffices to show that the inclusion $\Ring \hookrightarrow \Cat$ is fully faithful\footnote{We omit a technicality here: it is not necessarily the case that $\Ho \mathcal{C} $ is locally small, hence it need not live in $\Cat $. However, there are two approaches to fix this. First, $\mathbb{Z} $ is small enough that it can be shown that $\Ho\mathbb{Z} $ is indeed small. Second, we could simply pass to a higher universe.}.
+
+  First, we show the inclusion is functorial. To make notation clear, if $R$ is a ring, write $\underline{R} $ for the $\Ab $-enriched category. If $f : R \to S$ is a ring map, we define an $\Ab $-functor $\underline{f} : \underline{R}  \to \underline{S} $ by $\underline{f} (*)=*$ on objects, and $\underline{f} (r)=f(r)$ on morphisms. Since $f$ is a ring map, it preserves addition, multiplication, and 1. Since composition is ring multiplication, we see that
+  \[
+    \underline{f} (1) = f(1)=1,\qquad \underline{f} (a+b)=f(a+b)=f(a)+f(b)=\underline{f} (a)+\underline{f}(b),
+  \]
+  \[
+    \underline{f} (a\circ b) = \underline{f} (a\cdot b)=f(a\cdot b)=f(a)f(b)=f(a)\circ f(b)=\underline{f} (a)\circ \underline{f}(b)
+  .\]
+  Thus $\underline{f} $ is an $\Ab $-functor. 
+\end{proof}
+

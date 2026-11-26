@@ -1,0 +1,129 @@
+\documentclass[11pt, letterpaper]{article}
+
+\input{/home/hyperion/.config/LatexHub/preambles/base.tex}
+\usepackage{enumitem}
+\input{/home/hyperion/.config/LatexHub/preambles/tikz.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/diagrams.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/macros-cat-theory.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/macros-algebra.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/homework-formatting-global.tex}
+\theoremstyle{definition}
+\newtheorem*{remark*}{Remark}
+\newtheorem*{notation*}{Notation}
+\newtheorem*{convention*}{Convention}
+\input{/home/hyperion/.config/LatexHub/preambles/refs-basic.tex}
+\crefname{problem}{problem}{problems}
+\Crefname{problem}{Problem}{Problems}
+\usepackage{titlepageBU}
+\title{Assignment 05}
+\courseID{MA511}
+\begin{document}
+\makeproblem
+
+\begin{notation}
+  We write $\lim_{n \to \infty} $ instead of $\mathrm{LIM}_{n\to \infty } $ because first of all they're equivalent, and second of all if I wanted to use a different notation, I would treat real numbers as equivalence classes of Cauchy sequences and write $[\left\{ x_n \right\} _{n\geq 0} ]$. Oh also we often write the sequence $\left\{ x_{n}  \right\}_{n=m} ^{\infty } $ as $\left\{ x_n \right\} _{n\geq m} $ for simplicity; it is understood that $n$ ranges over integers.
+\end{notation}
+
+
+\begin{problem}
+  Let $x,y\in\mathbb{R} $. Prove $x+y\in\mathbb{R} $.
+\end{problem}
+\begin{proof}
+  Let $\left\{ x_n \right\}_{n\geq 0} ,\left\{ y_n \right\}_{n\geq 0} $ be Cauchy, and let
+  \[
+    x = \lim_{n \to \infty} x_n,\qquad y = \lim_{n \to \infty} y_n
+  .\]
+  Define $x+y$ to be the limit of the sequence $\left\{ x_n+y_n \right\}_{n\geq 0} $. It suffices to show this sequence is Cauchy. Let $\varepsilon >0$. Since $\left\{ x_n \right\} _{n\geq 0} $ and $\left\{ y_n \right\} _{n\geq 0} $ are Cauchy, there exist $N_x,N_y \in\mathbb{N} $ such that for all $a,b\geq N_x$ and $c,d\geq N_y$,
+  \[
+    \left| x_a - x_b \right| <\frac{\varepsilon }{2} ,\qquad \left| y_c-y_d \right| <\frac{\varepsilon}{2} 
+  .\]
+  Here note that we have used $\varepsilon /2$ rather than $\varepsilon $. Let $N = \max \left\{ N_x,N_y \right\} $, which exists since $\left\{ N_x,N_y \right\} $ is finite. It now follows from the above and from the triangle inequality that if $n,m\geq N$,
+  \[
+    \left| (x_n+y_n) - (x_m + y_m) \right| = \left| (x_n - x_m) + (y_n - y_m) \right| \leq \left| x_n - x_m \right| + \left| y_n - y_m \right| < \frac{\varepsilon }{2} + \frac{\varepsilon }{2} =\varepsilon 
+  .\]
+  Thus, $\left\{ x_n+y_n \right\} _{n\geq 0} $ is Cauchy.
+\end{proof}
+
+\begin{problem}
+  Let $x,x',y\in\mathbb{R} $ such that $x=x'$. Show that $x+y=x'+y$.
+\end{problem}
+\begin{proof}
+  Let $\left\{ x_n \right\} _{n\geq 0} $ (resp. $\left\{ y_n \right\} _{n\geq 0} $, $\left\{ x'_n \right\} _{n\geq 0} $) converge to $x$ (resp. $y,x'$). Hence
+  \[
+    \left| (x_n+y_n) - (x'_n + y_n) \right| = \left| x_n - x'_n \right| \xrightarrow{n\to \infty }0
+  \]
+  since $x=x'$.
+\end{proof}
+
+\begin{problem}
+  Let $x,x',y\in\mathbb{R} $. Show that $xy\in\mathbb{R} $ and that if $x=x'$, then $xy=x'y$.
+\end{problem}
+\begin{proof}
+  We showed at some point in class that all Cauchy sequences are bounded, so let $\left\{ x_n \right\} _{n\geq 0} $ and $\left\{ y_n \right\} _{n\geq 0} $, and let $M_x,M_y$ be such that
+  \[
+    \left| x_n \right| <M_x,\qquad \left| y_n \right| <M_y,\qquad \forall n \geq 0
+  .\]
+  Let $M = \max \left\{ M_x,M_y \right\} $. Let $\varepsilon >0 $. Since $\left\{ x_n \right\} _{n\geq 0} ,\left\{ y_n \right\} _{n\geq 0} $ are Cauchy, there exists $N\geq 0$ such that $n,m\geq N$ implies
+  \[
+    \left| x_n-x_m \right| <\frac{\varepsilon }{2M} ,\qquad \left| y_n-y_m \right| <\frac{\varepsilon }{2M} 
+  .\]
+  Then
+  \begin{align*}
+    \left| x_ny_n - x_my_m \right| &= \left| x_ny_n - x_ny_m + x_ny_m - x_my_m \right| \\
+                                   &\leq \left| x_n \right| \left| y_n-y_m \right| + \left| y_m \right| \left| x_n-x_m \right| \\
+                                   &< M\frac{\varepsilon }{2M} + M\frac{\varepsilon }{2M} \\
+                                   &=\varepsilon 
+  \end{align*}
+  Hence $\left\{ x_ny_n \right\} _{n\geq 0} $ is Cauchy, hence it defines a real number $xy$.
+
+  Now let $x = \left\{ x_n \right\} _{n\geq 0} $ and $x' = \left\{ x'_{n}  \right\} _{n\geq 0} $ with $x=x'$. Let $\varepsilon >0$. By definition of equivalence of Cauchy sequences, there is $N\geq 0$ such that $n\geq N$ implies
+  \[
+    \left| x_n-x_n' \right| <\frac{\varepsilon }{M} 
+  .\]
+  Here we choose $M$ sufficiently large such that $\left\{ x'_n \right\} _{n\geq 0} $ is also bounded by $M$ in the same way as $\left\{ x_n \right\} _{n\geq 0} $ and $\left\{ y_n \right\} _{n\geq 0} $. We obtain
+  \[
+    \left| x_ny_n - x'_ny_n \right| = \left| y_n \right| \left| x_n-x'_n \right| <M \frac{\varepsilon }{M} =\varepsilon 
+  .\]
+  Thus $\lim_{n \to \infty} x_ny_n = \lim_{n \to \infty} x'_ny_n$.
+\end{proof}
+\begin{problem}
+  Let $x\in\mathbb{R} $ be nonzero. Then $\lim_{n \to \infty} a_n=x$ for some Cauchy sequence $\left\{ a_n \right\} _{n\geq 0} $ which is bounded away from 0.
+\end{problem}
+\begin{proof}
+  Let \(\left\{ b_n \right\}_{n\geq 0}\) be a Cauchy sequence of rationals converging to \(x\). Since \(x\neq 0\), take \(\varepsilon=|x|/2>0\). Since $\left\{ b_n \right\} _{n\geq 0} $ is Cauchy, there exists \(N\in\mathbb N\) such that for all \(n\geq N\),
+\[
+|b_n-x|<\frac{|x|}{2}.
+\]
+By the reverse triangle inequality,
+\[
+|b_n|\geq |x|-|b_n-x|>\frac{|x|}{2}.
+\]
+
+Now define
+\[
+a_n=\begin{cases}
+b_N,&n<N,\\
+b_n,&n\geq N.
+\end{cases}
+\]
+
+Since \(\left\{ a_n \right\} _{n\geq 0} \) differs from \(\left\{ b_n \right\} _{n\geq 0} \) in only finitely many terms, it is Cauchy and converges to \(x\). Moreover,
+\[
+|a_n|>\frac{|x|}{2}>0
+\]
+
+for every \(n\geq 0\). Thus \(\left\{ a_n \right\} _{n\geq 0} \) is bounded away from zero.
+\end{proof}
+
+\begin{problem}
+  Show that $\lim_{n \to \infty} 1/n=0$.
+\end{problem}
+\begin{proof}
+  Let $\varepsilon >0$. Then by the Archimedian property, there is $N>0$ real such that $N\varepsilon>1$, hence $\varepsilon >1/N$. Then for all $n\geq N$,
+  \[
+    \left| \frac{1}{n} -0 \right| =\frac{1}{n} \leq \frac{1}{N} < \varepsilon 
+  .\]
+\end{proof}
+
+
+\end{document}

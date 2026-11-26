@@ -1,0 +1,271 @@
+\chapter{Sequences and series}
+\section{Limits of sequences}
+
+
+
+
+\subsection{Topology}
+
+Convergence of sequences can be defined more generally in a \emph{topological space}. We develop some of the basic theory before discussing convergence, and some of its applications.
+
+\begin{definition}\label{dfn:topological-space}
+  A \emph{topological space} is a pair $(X,\mathcal{T} )$ where $X$ is a set and $\mathcal{T} $ is a family of subsets of $X$, referred to as the \emph{topology} on $X$, such that the following axioms hold.
+  \begin{enumerate}
+    \item $\varnothing ,X\in \mathcal{T} $.
+    \item $\mathcal{T} $ is closed under unions: if $\left\{ U_i \right\} _{i\in I} \subseteq \mathcal{T} $, then
+    \[
+      \bigcup_{i\in I} U_i\in \mathcal{T} 
+    .\]
+  \item $\mathcal{T} $ is closed under finite intersections: if $\left\{ U_i \right\}_{i=1}^n\subseteq  \mathcal{T} $, then
+  \[
+    \bigcap_{i=1}^n U_i \in \mathcal{T} 
+  .\]
+  \end{enumerate}
+\end{definition}
+
+Elements of the topology are known as \emph{open sets}. Inuitively, we think of an open set as a set that does not contain its boundary. Interestingly enough, these three basic axioms are enouogh to ensure that open sets behave largely the way we would expect, given our intuition from spaces like $\mathbb{R} ^n$.
+
+\begin{example}
+  If $X$ is a set, then there are at least two possible topologies on $X$. The \emph{indiscrete} or \emph{trivial} topology is the topology where the only open sets are $\varnothing $ and $X$, and the \emph{discrete} topology is the topology where every subset of $X$ is open. It is easy to directly verify the axioms of a topological space for these two topologies.
+\end{example}
+
+Most interesting topologies are cooked up using a \emph{basis}. In the same way that a basis of a vector space $V$ can be thought of as \emph{generating} $V$ via linear combinations, a basis of a topological space can be thought of as \emph{generating} the topology via unions.
+
+\begin{definition}\label{dfn:basis-topology}
+  Let $(X,\mathcal{T} )$ be a topological space. A \emph{basis} for the topology $\mathcal{T} $ is a subset $\mathcal{B} \subseteq \mathcal{T} $ of open sets such that if $U\subseteq X$ is open and $x\in U$ is a point, then there is some $B\in \mathcal{B} $ such that $x\in B \subseteq U$.
+\end{definition}
+
+\begin{lemma}\label{lma:basis-property}
+  Let $(X,\mathcal{T} )$ be a topological space with basis $\mathcal{B} $. Then the following are true.
+  \begin{enumerate}
+    \item For all $x\in X$, there is some $B\in \mathcal{B} $ such that $x\in B$. Equivalently, $\bigcup_{B\in \mathcal{B} } B=X$.
+    \item For all $B_1,B_2\in \mathcal{B} $ and for all $x\in B_1 \cap B_{2} $, there is some $B_3\in \mathcal{B} $ such that $x\in B_3 \subseteq B_1 \cap B_2$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  (1) Since $X$ is open, for all $x\in X$ there is $B\in \mathcal{B} $ with $x\in B \subseteq X$.
+
+  (2) Since $\mathcal{B} $ consists entirely of open sets, any $B_1,B_2\in \mathcal{B} $ are open. Since finite intersections of open sets are open, $B_1 \cap B_2$ is open. By definition of a basis, for any $x\in B_1 \cap B_2$, we can find some $B_3\in \mathcal{B} $ such that $x\in B_3 \subseteq B_1 \cap B_2$.
+\end{proof}
+
+\begin{proposition}\label{prp:basis-generate-topology}
+  Let $X$ be a set.
+  \begin{enumerate}
+    \item If $\mathcal{T} $ is a topology on $X$ and $\mathcal{B} $ is a basis for $\mathcal{T} $, then every open set $U$ in the given topology can be written as a union of basis elements:
+    \[
+      \exists \left\{ B_i \right\}_{i\in I} \subseteq \mathcal{B} \qquad \text{ such that } \qquad U = \bigcup_{i\in I} B_i
+    .\]
+  \item If $\mathcal{B} $ is a collection of subsets of $X$ such that the two properties of \cref{lma:basis-property} are satisfied, then the collection of all possible unions of basis elements forms a topology
+  \[
+    \mathcal{T} = \left\{ \bigcup_{i\in I} B_i \mid \left\{ B_i \right\}_{i\in I} \subseteq \mathcal{B}  \right\} 
+  .\]
+  Moreover, $\mathcal{B} $ is a basis for this topology.
+  \end{enumerate}
+\end{proposition}
+\begin{proof}
+  (1) Let $U\subseteq X$ be open. For all $x\in U$, there exists some $B_x\in \mathcal{B} $ such that $x\in B_x \subseteq U$. Consider the set
+  \[
+    B \coloneqq \bigcup_{x\in U} B_x
+  .\]
+  For all $x\in U$, we have $x\in B_x \subseteq B$, hence $x\in B$. Conversely, if $x\in B$, then $x\in B_y$ for some $y\in U$. Since $B_y \subseteq U$, we have $x\in B_y \subseteq U$, hence $x\in U$. Thus $B\subseteq U$, proving that $B=U$. Therefore $U$ can be realized as a union of elements of the basis.
+
+  (2) Let $\mathcal{B} $ satisfy the claimed properties, and let the topology $\mathcal{T} $ be as defined in the proposition statement. Let $U\subseteq X$ be open, and let $x\in U$. It suffices to find some $B\in \mathcal{B} $ with $x\in B \subseteq U$. By definition of the topology, $U=\bigcup_{i\in I} B_i$ for some collection $\left\{ B_i \right\} _{i\in I} \subseteq \mathcal{B} $ of basis elements. Hence $x\in \bigcup_{i\in I} B_i$, meaning $x\in B_i\in \mathcal{B}$ for some $i$.
+\end{proof}
+
+Thus any set satisfying the properties of \cref{lma:basis-property} generates a topology. This is the main way of cooking up interesting topologies.
+
+\begin{example}\label{ex:real-topology}
+  Define a topology on $\mathbb{R} ^n$ as follows. Let $\varepsilon >0$ be a real number, and let $x\in\mathbb{R} ^n$ be a point. Define the \emph{open $\varepsilon $-ball centered at $x$}, denoted $B_{\varepsilon } (x)$, to be the set
+  \[
+    B_{\varepsilon } (x) \coloneqq \left\{ y\in\mathbb{R} ^n \mid \left| x-y \right| <\varepsilon  \right\} 
+  .\]
+  Hence, $B_{\varepsilon } (x)$ consists of all points $y\in\mathbb{R} ^n$ which are a distance less than $\varepsilon $ away from $x$. Define the basis to consist of all such $\varepsilon $-balls:
+  \[
+    \mathcal{B} =\left\{ B_{\varepsilon } (x) \mid \varepsilon >0\text{ and } x\in\mathbb{R} ^n \right\} 
+  .\]
+  We show that this satisfies the properties of \cref{lma:basis-property}. First, note that for any $x\in\mathbb{R} ^n$, we have $x\in B_{1} (x) \in \mathcal{B} $, hence property (1) is satisfied. For property (2), let $x_1,x_2\in\mathbb{R} ^n$ and $\varepsilon _1,\varepsilon _2 >0$ be reals, and let
+  \[
+    y\in B_{\varepsilon _1} (x_1) \cap B_{\varepsilon _2} (x_2)
+  .\]
+  Let
+  \[
+    \delta \coloneqq \min \left\{ \varepsilon _1 - \left| x_1-y \right| , \varepsilon _2 - \left| x_2-y \right|  \right\} 
+  .\]
+  Note that $\delta >0$ necessarily, since both arguments are greater than 0. Let $z\in B_\delta (y)$. We show that $z\in B_{\varepsilon _1} (x_1) \cap B_{\varepsilon _2} (x_2)$. By the triangle inequality,
+  \begin{align*}
+    \left| z-x_1 \right| &= \left| z-y+y-x_1 \right| \\
+                         &\leq \left| z-y \right| + \left| y-x_1 \right| \\
+                         &<\delta + \left| x_1-y \right| \\
+                         &\leq \varepsilon _1 - \left| x_1-y \right| +\left| x_1-y \right| \\
+                         &=\varepsilon _1,
+  \end{align*}
+  and the same for $x_2,\varepsilon _2$. Hence $z\in B_{\varepsilon _1} (x_1)\cap B_{\varepsilon _2} (x_2)$, yielding
+  \[
+    y\in B_{\delta }(y) \subseteq B_{\varepsilon _1}(x_1) \cap B_{\varepsilon _2} (x_2)
+  .\]
+  Therefore, $\mathcal{B} $ generates a topology for which it is a basis. This topology on $\mathbb{R} ^n$ is called the \emph{standard topology}.
+\end{example}
+
+Note that the topology on $\mathbb{R} ^n$ is controlled by a distance function $d(x,y) = \left| x-y \right| $. Also note that the only critical properties of this function that we used are $d(x,y) \geq 0$ and the triangle inequality
+\[
+  d(x,y) \leq d(x,z) + d(z,y)\qquad \forall z\in\mathbb{R} ^n
+.\]
+This suggests a more general definition.
+
+\begin{definition}\label{dfn:metric-space}
+  A \emph{metric space} is a pair $(X,d)$ where $X$ is a set and $d$ is a function $d : X\times X \to \mathbb{R} $ such that the following hold.
+  \begin{enumerate}
+    \item For any $x\in X$, we have $d(x,x)=0$.
+    \item For any $x,y\in X$, if $x\neq y$, then $d(x,y)>0$.
+    \item For any $x,y\in X$, we have $d(x,y)=d(y,x)$.
+    \item For any $x,y,z\in X$, we have $d(x,z) = d(x,y) + d(y,z)$.
+  \end{enumerate}
+  We call $d$ the \emph{distance function} or \emph{metric}.
+\end{definition}
+
+Observe that we have required a few properties in addition to the triangle inequality and $d(x,y)\geq 0$. All of these properties are consistent with what we think a distance function should be, hence this is still a good definition.
+
+\begin{proposition}\label{prp:metric-topology}
+  All metric spaces have a topology, defined in the same way as \cref{ex:real-topology}: it is generated by a basis consisting of all $\varepsilon $-balls
+  \[
+    B_{\varepsilon } (x) = \left\{ y\in X\mid d(x,y)<\varepsilon  \right\} 
+  .\]
+  We call this the \emph{metric topology}.
+\end{proposition}
+\begin{proof}
+  The proof is the exact same as \cref{ex:real-topology}.
+\end{proof}
+
+At this point, we will nail down some terminology.
+
+\begin{terminology}
+  Let $(X,\mathcal{T} )$ be a topological space. We will typically refer to $X$ as the topological space, and leave the $\mathcal{T} $ implicit. If $U\subseteq X$ is open and $x\in U$, we will say $U$ is an \emph{open neighborhood} of $x$. If there is a function $d : X\times X \to X$ such that $(X,d)$ is a metric space, then we will refer to $X$ as the metric space, and leave $d$ implicit. If $X$ is a topological space such that its topology is the metric topology of some metric, as defined in \cref{prp:metric-topology}, then we say $X$ is a \emph{metrizable} topological space.
+\end{terminology}
+
+\begin{example}
+  Given any normed vector space $(V,\left| - \right| )$, defining $d(x,y) = \left| x-y \right| $ yields a metric space. Hence normed vector spaces form metric spaces in a natural way. A nice example is the $\ell ^p$ spaces. Let $\mathbb{R} ^{\mathbb{N} } $ be the set of all sequences $\left\{ x_n \right\}_{n\geq 0} $ in $\mathbb{R} $. This is a vector space with addition and scalar multiplication defined by
+  \[
+    \left\{ x_n \right\}_{n\geq 0} +  \left\{ y_n \right\} _{n\geq 0} = \left\{ x_n+y_n \right\} _{n\geq 0} ,\qquad c\left\{ x_n \right\} _{n\geq 0} =\left\{ cx_n \right\} _{n\geq 0} 
+  .\]
+  Define the $p$-norm $\left\| - \right\|_p$ by
+  \[
+    \left\| \left\{ x_n \right\}_{n\geq 0}  \right\|_p = \left(\sum_{n\geq 0} x_n^p\right)^{1/p} 
+  .\]
+  Note that not all sequences have finite $p$-norm. For example, if $\left\{ x_n \right\}_{n\geq 0} $ is unbounded, then it will never have a finite $p$-norm. Hence we define $\ell ^p$ to be the subspace of $\mathbb{R} ^{\mathbb{N} } $ given by all sequences with finite $p$-norm. Some work can prove that $(\ell ^p,\left\| - \right\| _p)$ is indeed a normed vector space. Once we develop integration, we can produce a similar construction on function spaces, known as the $L^p$ spaces.
+\end{example}
+
+
+We will now discuss convergence of series in arbitrary topological spaces. The trick is to replace the metric with open sets when discussing ``closeness''.
+
+\begin{definition}\label{dfn:limit-of-sequence-spaces}
+  Let $\left\{ x_n \right\}_{n\geq 0}$ be a sequence in a topological space $X$. A \emph{limit} for the sequence is a point $x\in X$ such that for any open neighborhood $U$ of $x$, there is some $N\geq 0$ such that for all $n\geq N$, we have $x_n\in U$. We often use any of the three notations
+  \[
+    x_n \to x,\qquad x_n\xrightarrow{n\to \infty }x,\qquad \lim_{n \to \infty} x_n=x
+  \]
+  to denote that $x$ is a limit for $\left\{ x_n \right\}_{n\geq 0} $.
+\end{definition}
+
+This definition makes a lot of sense if we think about open sets in $\mathbb{R} ^n$. Since $\mathbb{R} ^n$ is generated by open balls, if we think of the open set $U$ as being an open ball $B_{\varepsilon } (x)$, then the datum of the relation $x_n\in U$ is precisely $\left| x_n-x \right| <\varepsilon $, hence recovering the usual definition of convergence. The question then is whether we can indeed replace $U$ with $B_{\varepsilon } (x)$ when discussing convergence. We answer this question in two steps.
+
+\begin{proposition}\label{prp:convergence-basis}
+  Let $X$ be a topological space with basis $\mathcal{B} $, and let $\left\{ x_n \right\}_{n\geq 0} $ be a sequence in $X$. Then $\left\{ x_n \right\}_{n\geq 0} $ converges to a point $x\in X$ if and only if for all open neighborhoods $x\in B \in \mathcal{B} $, there is some $N\geq 0$ such that for all $n\geq N$, we have $x_n\in B$.
+\end{proposition}
+\begin{proof}
+  ($\implies $) Let $x_n \to x$, and let $x\in B \in \mathcal{B} $. Then since $B$ is open, by \cref{dfn:limit-of-sequence-spaces}, there is $N\geq 0$ such that $n\geq N$ implies $x_n\in B$.
+
+  ($\impliedby $) Let $\left\{ x_n \right\}_{n\geq 0} $ satisfy the given properties. Let $U$ be an open neighborhood of $x$. By \cref{prp:basis-generate-topology}, we see that $U$ can be written as a union of basis elements
+  \[
+    U=  \bigcup_{i\in I} B_i,\qquad \left\{ B_i \right\}_{i\in I} \subseteq \mathcal{B} 
+  .\]
+  Since $x\in U$, we see that $x\in B_i$ for some $i\in I$. Since $B_i\in \mathcal{B} $, there is $N\geq 0$ such that for all $n\geq 0$, we have $x_n\in B_i$. Since $B_i \subseteq U$, we have $x_n\in U$. Hence $N\geq 0$ implies $x_n\in U$, and by \cref{dfn:limit-of-sequence-spaces} we have $x_n\to x$.
+\end{proof}
+
+This shows that it suffices to work in a basis when discussing convergence, provided a basis exists. However, we would particularly like to consider the sets $B_{\varepsilon } (x)\subseteq \mathbb{R} ^n$, however \cref{prp:convergence-basis} requires us to consider \emph{all} basis sets containing $x$, including balls not centered at $x$. This leads us to the notion of a \emph{basis at a point}. The basis of $\mathbb{R} ^n$ is very interesting in the sense that it is \emph{translation invariant}, which we now discuss.
+
+\begin{definition}\label{dfn:basis-at-a-point}
+  Let $x\in X$ be a point in a topological space. A \emph{basis at the point $x$} is a collection $\mathcal{B} _x$ of open sets such that the following hold:
+  \begin{enumerate}
+    \item All elements $B\in \mathcal{B} _x$ are open neighborhoods of $x$;
+    \item If $N\subseteq X$ is an open neighborhood of $x$, then we can find some $B\in \mathcal{B} _x$ such that $x\in B \subseteq N$.
+  \end{enumerate}
+\end{definition}
+
+Given a basis at every point, it is easy to cook up a basis for the whole space, thus justifying the terminology.
+
+\begin{proposition}\label{prp:basis-point-to-basis-space}
+  Let $X$ be a topological space, and let $\left\{ \mathcal{B}_x \right\}_{x\in X} $ be a collection of bases at each point $x\in X$. Then there is a basis
+  \[
+    \mathcal{B} = \bigcup_{x\in X} \mathcal{B} _x
+  \]
+  for the topology. We call this the \emph{induced basis}. Conversely, if $\mathcal{B} $ is a basis, then the set
+  \[
+    \mathcal{B} _x = \left\{ B\in \mathcal{B} \mid x\in B \right\} 
+  \]
+  is a basis at $x$. We say this is the \emph{trivial presentation by points}.
+\end{proposition}
+\begin{proof}
+  ($\implies $) Let $x\in X$ and let $U$ be an open neighborhood of $x$. Then since $\mathcal{B} _x \subseteq \mathcal{B} $ is a basis at $x$, there is $B\in \mathcal{B} _x$ with $x\in B \subseteq U$. By \cref{dfn:basis-topology}, we are done.
+
+  ($\impliedby $) Let $\mathcal{B} $ be a basis, and $\mathcal{B} _x$ as defined. Let $U\subseteq X$ be an open neighborhood of some point $x\in X$. Then by \cref{dfn:basis-topology}, we can find $B\in \mathcal{B} $ with $x\in B \subseteq U$. Since $B$ is an open neighborhood of $x$, we have $B\in \mathcal{B} _x$.
+\end{proof}
+
+\begin{warning}
+  Let $\left\{ \mathcal{B} _x \right\}_{x\in X} $ be a collection of bases at a point, and let $\mathcal{B} =\bigcup_{x\in X} \mathcal{B} _x$ be the induced basis. It is \emph{not necessarily true} that the basis at $x$ given by the trivial presentation of $\mathcal{B} $ by points is equal to $\mathcal{B} _x$. For example, let $X=\mathbb{R} ^n$, and let
+  \[
+    \mathcal{B}_x \coloneqq \left\{ B_{\varepsilon } (x) \mid \varepsilon >0 \right\} 
+  .\]
+  Then
+  \[
+    \mathcal{B} = \left\{ B_{\varepsilon } (x) \mid \varepsilon >0\text{ and } x\in\mathbb{R} ^n \right\} 
+  \]
+  is the standard basis for $\mathbb{R} ^n$. However, the induced basis at $x$ from $\mathcal{B} $ is just all open balls containing $x$, \emph{not} all open balls \emph{centered} at $x$. Thus it will be useful to distinguish between a collection of bases at a point, and their induced basis.
+\end{warning}
+
+\begin{definition}\label{dfn:basis-of-points}
+  Let $X$ be a topological space. A \emph{basis of points} $\mathcal{B} _*$ is a collection $\mathcal{B} _* = \left\{ \mathcal{B} _x \right\}_{x\in X} $, where $\mathcal{B} _x$ is a basis at the point $x$. We write $\mathcal{B}_*^i$ for the induced basis, as defined in \cref{prp:basis-point-to-basis-space}. If $\mathcal{B} $ is a basis which is induced by a basis of points $\mathcal{B} _*$, then we say $\mathcal{B} _*$ is a \emph{presentation of $\mathcal{B} $ by points}.
+\end{definition}
+
+Evidently every basis has at least one presentation by points, namely the trivial presentation by points. This is sufficient for us to simplify the notion of convergence.
+
+\begin{proposition}\label{prp:convergence-at-points}
+  Let $X$ be a topological space with basis of points $\mathcal{B} _*$. Let $\left\{ x_n \right\} _{n\geq 0} $ be a sequence in $X$. Then $\left\{ x_n \right\} _{n\geq 0} $ converges to some $x\in X$ if and only if for all $B\in \mathcal{B} _x$, there exists $N\geq 0$ such that $n\geq N$ implies $x_n\in B$.
+\end{proposition}
+\begin{proof}
+  ($\implies $) If $x_n\to x$, then since all $B\in \mathcal{B} _x$ are open, this statement is immediate.
+
+  ($\impliedby $) Let $U\subseteq X$ be an open neighborhood of $x$. Then by \cref{dfn:basis-at-a-point}, we can find some $B\in \mathcal{B} _x$ with $x\in B \subseteq U$. Since $N\geq 0$ exists for $B\subseteq U$, it exists for $U$, hence $x_n\to x$.
+\end{proof}
+
+\begin{corollary}\label{cor:convergence-metric-spaces}
+  Let $(X,d)$ be a metric space with the metric topology. Then $\left\{ x_n \right\}_{n\geq 0} $ converges to $x\in X$ if and only if for all $\varepsilon >0$, there exists $N\geq 0$ such that $n\geq N$ implies $d(x_n,x)<\varepsilon $.
+\end{corollary}
+\begin{proof}
+  It suffices to show that
+  \[
+    \mathcal{B} _x = \left\{ B_{\varepsilon } (x) \mid \varepsilon >0 \right\} 
+  \]
+  yields a presentation of the metric basis by points. But this is immediate: the metric topology is generated by
+  \[
+    \mathcal{B} =\left\{ B_{\varepsilon } (x) \mid \varepsilon >0\text{ and } x\in X \right\} ,
+  \]
+  which is evidently the union over the $\mathcal{B}_x$'s.
+\end{proof}
+
+
+In particular, we see that the usual definition for convergence in $\mathbb{R} $ is recovered. There is one more important fact to establish about convergence of sequences in topological spaces. Pathological spaces exist where a sequence can converge to multiple points at once. However, a somewhat weak condition known as the \emph{Hausdorff condition} implies that this cannot happen.
+
+\begin{definition}\label{dfn:hausdorff}
+  A topological space $X$ is \emph{Hausdorff} if for all $x,y\in X$ with $x\neq y$, there exist open neighborhoods $x\in U$ and $y\in V$ which are disjoint, i.e. $U \cap V=\varnothing $.
+\end{definition}
+
+\begin{proposition}\label{prp:hausdorff-convergence}
+  Let $X$ be a Hausdorff topological space, and let $\left\{ x_n \right\}_{n\geq 0} $ be a sequence in $X$. Then $\left\{ x_n \right\} _{n\geq 0} $ converges to at most one point in $X$.
+\end{proposition}
+\begin{proof}
+  Suppose otherwise. Then there are at least two points $x,y\in X$ such that $x_n \to x$ and $x_{n} \to y$. Since $X$ is Hausdorff, there exist disjoint open neighborhoods $x\in U$ and $y\in V$. We will show these are not disjoint, a contradiction.
+
+  Since $x_n\to x$ and $x\in U$, there exists $N\geq 0$ such that $n\geq N$ implies $x_n\in U$. Since $x_n\to y$ and $y\in V$, there exists $M\geq 0$ such that $m\geq M$ implies $x_m\in V$. Let $N' = \max (M,N)$. Then for all $n\geq N'$, we have $x_n\in U$ and $x_n\in V$, hence $x_n\in U \cap V$.
+\end{proof}
+
+
+\section{Series}

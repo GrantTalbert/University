@@ -1,0 +1,500 @@
+\lecture{4}{Wed 21 Oct 2026 19:27}{The operator product expansion}
+\section{Associativity and operator product expansions \cite{frenkel-ben-zvi}}
+
+\subsection{Goddard's uniqueness theorem}
+
+This theorem explains how restrictive uniqueness really is.
+
+\begin{theorem}\label{thm:goddard}
+  Let $V$ be a vertex algebra, and let $A(z)$ be a field on $V$. Suppose there is some $a\in V$ such that
+  \[
+    A(z)|0\rangle = Y(a,z)|0\rangle
+  ,\]
+  and $A(z)$ is local with all $Y(b\in V,z)$. Then $A(z) = Y(a,z)$.
+\end{theorem}
+\begin{proof}
+  The proof for this statement is very simple, considering how strong the statement is. Take $b\in V$. Since $Y(b,z)$, $Y(a,z)$, and $A(z)$ are mutually local, we obtain that for sufficiently large $N$,
+  \[
+    (z-w)^NA(z)Y(b,w)|0\rangle = (z-w)^NY(b,w)A(z)|0\rangle,
+  \]
+  \[
+  =(z-w)^N Y(b,w)Y(a,w)|0\rangle = (z-w)^NY(a,w)Y(b,w)|0\rangle
+  .\]
+  By the vacuum axiom, at $w=0$ we have $Y(b,w)|0\rangle|_{w=0} =b$, hence
+  \[
+    z^NA(z)Y(b,w)|0\rangle = z^NA(z)b = z^NY(a,z)b = z^NY(a,z)Y(b,z)|0\rangle
+  .\]
+  In particular, since $N\geq 0$, we have
+  \[
+    A(z)b = Y(a,z)b
+  \]
+  for all $b\in V$. Thus these fields act on all vectors identically, hence they are identical.
+\end{proof}
+
+\begin{lemma}\label{lma:fields-as-exponentials}
+  For all $a\in V$,
+  \[
+    Y(a,z)|0\rangle = e^{zT} a
+  .\]
+\end{lemma}
+\begin{proof}
+  By the vacuum axiom, $a_{(m)}|0\rangle=0$ for all $m\geq 0$, and $a_{(-1)} |0\rangle=a$. Hence
+  \[
+    Y(a,z)|0\rangle = \sum_{n\in\mathbb{Z} } a_{(n)} z^{-n-1} = \sum_{n\geq 0} a_{(-n-1)} z^n
+  .\]
+  We must prove that
+  \[
+    a_{(-n-1)} |0\rangle = \frac{1}{n!} T^na
+  .\]
+  By the translation axiom,
+  \[
+    \partial _zY(a,z)|0\rangle = [T,Y(a,z)]|0\rangle = TY(a,z)|0\rangle
+  \]
+  since $T$ kills the vacuum. We also compute that
+  \[
+    \partial _z Y(a,z)|0\rangle = \sum_{n\geq 0} a_{(-n-1)} \partial _z z^n |0\rangle= \sum_{n\geq 0} na_{(-n-1)} z^{n-1} |0\rangle
+  ,\]
+  \[
+    TY(a,z)|0\rangle = \sum_{n\geq 0} Ta_{(-n)} z^{n-1} |0\rangle
+  .\]
+  Equating coefficients on each term, we see that $na_{(-n-1)}|0\rangle =Ta_{(-n)} |0\rangle$. Since $a_{(-1)} |0\rangle =a$, we have
+  \[
+    a_{(-2)} |0\rangle = Ta_{(-1)} |0\rangle = T^1a,
+  \]
+  \[
+    a_{(-3)} |0\rangle = \frac{1}{2} Ta_{(-2)} |0\rangle = \frac{1}{2} T(Ta) = \frac{1}{2!} T^2a
+  .\]
+  Inductively, if $a_{(-n-1)} |0\rangle = \frac{1}{n!} T^na$, then
+  \[
+    a_{(-n-2)} |0\rangle = \frac{1}{n+1} Ta_{(-n-1)} |0\rangle = \frac{1}{n+1} T\left( \frac{1}{n!} T^na \right) =\frac{1}{(n+1)!} T^{n+1} a
+  .\]
+\end{proof}
+
+\begin{corollary}\label{cor:fields-exponentials-iff}
+  We have $\partial _zA(z)|0\rangle = TA(z)|0\rangle$ and $A(z)|0\rangle|_{z=0} =a$ if and only if $A(z)|0\rangle = e^{zT} a$.
+\end{corollary}
+\begin{proof}
+  Indeed, examining the proof of \cref{lma:fields-as-exponentials} reveals that given that $T$ is part of a vertex algebra structure, these were the only hypotheses required. The converse direction follows easily.
+\end{proof}
+
+
+In view of this lemma, the hypothesis of \cref{thm:goddard} can be rephramed as the statement that $A(z)|0\rangle = e^{zT} a$. In other words, $A(z)$ satisfies a differential equation determined by $T$, subject to the initial condition that $A(z)|0\rangle$ is $a$ at $z=0$. Hence Goddard's theorem says that $Y(a,z)$ is the \emph{unique} local field satisfying this differential equation and initial condition. This relationship between vectors in $V$ and fields is known as the \emph{state-field correspondence} in CFT.
+
+\begin{corollary}\label{cor:fields-translation-partial}
+  For all $a\in V$,
+  \[
+    Y(Ta,z) = \partial _zY(a,z)
+  .\]
+\end{corollary}
+\begin{proof}
+  We have
+  \[
+    \partial _z^2Y(a,z)|0\rangle = \partial _z[T,Y(a,z)]|0\rangle = \partial _z TY(a,z)|0\rangle = T \partial _z Y(a,z)|0\rangle
+  \]
+  since $T$ is an endomorphism on $V$, and $\partial _z$ only acts on $z$. Taking $A(z) = \partial _zY(a,z)$, we see that $\partial _zA(z)|0\rangle = TA(z)|0\rangle$. Additionally,
+  \[
+    \partial _zY(a,z)|0\rangle|_{z=0} =[T,Y(a,z)]|0\rangle|_{z=0} =TY(a,z)|0\rangle|_{z=0} =Ta
+  .\]
+  Hence by \cref{cor:fields-exponentials-iff}, we have
+  \[
+    A(z)|0\rangle = e^{zT} Ta
+  .\]
+  By \cref{lma:fields-as-exponentials},
+  \[
+    Y(Ta,z)|0\rangle = e^{zT} Ta
+  .\]
+  Thus $Y(Ta,z)|0\rangle = A(z)|0\rangle$. Since $A(z)$ is clearly local with all local fields, by \cref{thm:goddard} we obtain $A(z) = Y(Ta,z)$.
+\end{proof}
+
+Note that we now have
+\[
+  Y(Ta,z) = \partial _zY(a,z) = [T,Y(a,z)]
+.\]
+
+\subsection{Associativity}
+
+Recall that we can view locality as a sort of generalization of commutativity for ordinary algebras. If $A$ is an algebra, then there is a map $Y : A \to \End(A) $ given by $Y(x)y=xy$. Associativity can then be written as
+\[
+  Y(x)Y(y)z=Y(Y(x)y)z
+\]
+for any $x,y,z\in A$. We can formulate an analogous property for vertex algebras.
+\begin{theorem}\label{thm:associativity-va}
+  Any vertex algebra $V$ satisfies the following associativity property: for all $A,B,C\in V$, the three expressoins
+  \[
+    Y(A,z)Y(B,w)C\in V((z))((w))
+  \]
+  \[
+    Y(B,w)Y(A,z)C\in V((w))((z))
+  \]
+  \[
+    Y(Y(A,z-w)B,w)C\in V ((w))((z-w))
+  \]
+  are the expansions of the same element of $V[[z,w]][z^{-1} ,w^{-1} ,(z-w)^{-1} ]$.
+\end{theorem}
+
+Here note that
+\[
+  Y(Y(A,z-w)B,w) = \sum_{n\in\mathbb{Z} } Y(A_{(n)} B,w)(z-w)^{-n-1} 
+.\]
+The proof is based on two lemmas.
+
+\begin{lemma}\label{lma:conjugation-va}
+  For all $A\in V$,
+  \[
+    e^{wT} Y(A,z)e^{-Tw} =Y(A,z+w),
+  \]
+  where we understand negative powers of $z+w$ in positive powers of $w/z$, hence we consider the expansion in $\mathbb{C} ((w))((z))$.
+\end{lemma}
+\begin{proof}
+  Use the notation $\mathrm{ad} B = [B,-]$. Then since $[T,Y(A,z)]=\partial _zY(a,z)$, and recalling the Hadamard lemma $e^XBe^{-X} =e^{\mathrm{ad} X} B$,
+  \[
+    e^{wT} Y(A,z)e^{-Tw} =\sum_{n=0}^{\infty} \frac{1}{n!}\mathrm{ad} (wT)^nY(a,z) = \sum_{n=0}^{\infty} \frac{w^n}{n!} \partial _z^n Y(a,z)
+  .\]
+  There is a version of the Taylor series for formal power series: for any $f\in R[[z^{\pm 1} ]]$, we have the identity in $R[[z^{\pm 1} ,w^{\pm 1} ]]$:
+  \[
+    \sum_{n=0}^{\infty} \frac{w^n}{n!} \partial _z^nf(z) = f(z+w)
+  .\]
+  This proves our statement.
+\end{proof}
+
+Note that $T$ commutes with formal variables, hence we use $zT$ and $Tz$ interchangeably in the exponents.
+
+\begin{proposition}\label{prp:skew-symmetry-va}
+  For all $A,B\in V$, the identity
+  \[
+    Y(A,z)B = e^{zT} Y(B,-z)A
+  \]
+  holds in $V((z))$.
+\end{proposition}
+\begin{proof}
+  If $\phi (z)$ is a field on $V$, then $e^{zT} \phi (z)$ is a well-defined element of $\End V[[z^{\pm 1} ]]$, so the statement of our lemma makes sense. By locality,
+  \[
+    (z-w)^NY(A,z)Y(B,w)|0\rangle = (z-w)^NY(B,w)Y(A,z)|0\rangle
+  \]
+  for $N$ sufficiently large. By \cref{lma:fields-as-exponentials}, we have
+  \[
+    (z-w)^NY(A,z)e^{wT} B = (z-w)^NY(B,z)e^{zT} A
+  .\]
+  Applying \cref{lma:conjugation-va}, we have
+  \[
+    (z-w)^N Y(B,z)e^{zT} A = (z-w)^N e^{zT} e^{-zT} Y(B,z)e^{zT} A = (z-w)^N e^{zT} Y(B,w-z)A
+  .\]
+  Hence
+  \[
+    (z-w)^N Y(A,z)e^{wT} B = (z-w)^N e^{zT} Y(B,w-z)A
+  .\]
+  Choose $N$ large enough that the right hand side contains no negative powers of $w-z$. Then this is an identity in $V((z))[[w]]$, so we can set $w=0$ to obtain
+  \[
+    z^N Y(A,z)e^{0} B = z^N e^{zT} Y(B,-z)A
+  .\]
+  Divide out by $z^N$ and recognize $e^0=1$ to obtain
+  \[
+    Y(A,z)B = e^{zT} Y(B,-z)A
+  .\]
+  This concludes the proof.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:associativity-va}]
+  By \cref{prp:skew-symmetry-va}, we have
+  \[
+    Y(A,z)Y(B,w)C = Y(A,z)e^{wT} Y(C,-w)B=e^{Tw} \left( e^{-Tw} Y(A,z)e^{wT}  \right) Y(C,-w)B
+  .\]
+  Note that since $e^{\pm wT} $ has only positive powers of $w$, and since $Y(A,z)e^{wT} Y(C,-w)B\in V((z))((w))$, the last equality makes sense. Applying \cref{lma:conjugation-va} to the right hand side, we obtain
+  \[
+    Y(A,z)Y(B,w)C = e^{Tw} Y(A,z-w)Y(C,-w)B,
+  \]
+  where we understand this in $V((z))((w))$. Thus these are the expansions of the same element in $V((z))((w))$ and $V((z-w))((w))$, respectively.
+
+  Now consider
+  \[
+    Y(Y(A,z-w)B,w)C = \sum_{n\in\mathbb{Z} } (z-w)^{-n-1} Y(A_{(n)} B,w)C
+  \]
+  as a formal power series in $z-w$ and $w$. By \cref{prp:skew-symmetry-va},
+  \[
+    Y(A_{(n)} B,w)C = e^{wT} Y(C,-w)A_{(n)} B
+  .\]
+  Hence
+  \[
+    Y(Y(A,z-w)B,w)C = \sum_{n\in\mathbb{Z} } (z-w)^{-n-1} e^{wT} Y(C,-w)A_{(n)} B = e^{wT} Y(C,-w)Y(A,z-w)B
+  \]
+  as a formal power series in $z-w$ and $w$. By locality, the right hand side is an expansion in $\mathbb{C} ((w))((z-w))$ of some element of $V[[z,w]][z^{-1} ,w^{-1} ,(z-w)^{-1} ]$. Thus the left hand side has the same properties. Note that this is nearly $Y(A,z)Y(B,w)C$, but our $Y(C,-w)$ and $Y(A,z-w)$ are flipped. By applying locality, we can get equality. Hence by locality, these are expansions of the same element. Here recall that fields are local iff they are expansions of the same element of $R[z^{-1} ,w^{-1} ,(z-w)^{-1} ]$ with uniformally bounded diagonal pole.
+\end{proof}
+
+\subsection{Operator product expansion}
+
+Consider $Y(A,z)Y(B,w)C$. By locality, this is the expansion in $V((z))((w))$ of some element of $V[[z,w]][z^{-1} ,w^{-1} ,(z-w)^{-1} ]$. Denote this element by $f_{A,B,C} $. By \cref{thm:associativity-va}, the expansion of $f_{A,B,C} $ in $V((w))((z-w))$ is $Y(Y(A,z-w)B,w)C$. The embedding
+\[
+  V[[z,w]][z^{-1} ,w^{-1} ,(z-w)^{-1} ] \to V((w))((z-w))
+\]
+sends $z\mapsto w+(z-w)$ and $z^{-1} \mapsto (w+(z-w))^{-1} $. Hence it is this procedure that produces $Y(Y(A,z-w)B,w)C$ from $f_{A,B,C} $. Abusing notation, write
+\[
+  Y(Y(A,z-w)B,C) = Y(A,z)Y(B,w)C
+.\]
+Expanding the right hand side, we have
+\[
+  Y(A,z)Y(B,w)C = \sum_{n\in\mathbb{Z} } \frac{Y(A_{(n)} B,w)}{(z-w)^{n+1} } C,
+\]
+where the LHS is understood in the appropriate sense as above. This is called the \emph{operator product expansion} (OPE). The physical importance of this is that two fields $Y(A,z),Y(B,w)$ at nearby points can be expanded in terms of other fields $Y(A_{(n)} B,w)$ and the small parameter $z-w$.
+
+
+In this section we show how to derive the OPE using commutation relations, and then explain the formulas in the Reconstruction theoerm.
+
+\begin{proposition}\label{prp:commutator-expansion}
+  Let $\phi (z),\psi (w)$ be fields on a vector space $V$. TFAE.
+  \begin{enumerate}
+    \item There are fields $\gamma _i$ for $0\leq i\leq N-1$ such that
+    \[
+      [\phi (z),\psi (w)]=\sum_{j=0}^{N-1} \frac{1}{j!} \gamma _j(w)\partial _w^j\delta (z-w)
+    .\]
+  \item $\phi (z)\psi (w)$ (resp $\psi (w)\phi (z)$) equals
+  \[
+    \sum_{j=0}^{N-1} \frac{\gamma _j(w)}{(z-w)^{j+1} } + :\phi (z)\psi (w):
+  \] where $1/(z-w)$ is expanded in positive powers of $w/z$ (resp $z/w$).
+\item $\phi (z)\psi (w)$ converges for $\left| z \right| >\left| w \right| $ to the expression in (2), and $\psi (w)\phi (z)$ converges to the same expression when $\left| w \right| >\left| z \right| $.
+  \end{enumerate}
+\end{proposition}
+\begin{proof}
+  ($2 \iff 3$) is clear.
+
+  ($1\implies 2$) Given a formal power series $f(z) = \sum_{n\in\mathbb{Z} } f_nz^n$, write $f_+(z)$ and $f_-(z)$ for the subsequences expanded in nonnegative and negative $n$, respectively. Note that we \emph{always take the positive and negative parts WRT $z$}. Expand
+  \[
+    [\phi (z),\psi (w)]_{-} =[\phi _+(z),\psi (w)]_{-} + [\phi _{-} (z),\psi (w)]_{-} 
+  .\]
+  The first term vanishes because $\phi _{+} $ contains only nonnegative powers of $z$, but we are taking the part of the commutator with negative powers of $z$, but $\phi _+$ has none. Hence
+  \[
+    [\phi (z),\psi (w)]_{-} =[\phi _{-} (z),\psi (w)]_{-} 
+  .\]
+  In fact, we can use the same logic to simply say
+  \[
+    [\phi _-(z),\psi (w)] = [\phi (z),\psi (w)]_{-} 
+  .\]
+  We have the same statement for $(-)_{+} $. In particular, since we have (1), we obtain
+  \[
+    [\phi _{-} (z),\psi (w)] =[\phi (z),\psi (w)]_{-} = \left( \sum_{j=0}^{N-1} \frac{1}{j!} \gamma _j(w)\partial _w^j\delta (z-w) \right) _{-} 
+  \]
+  and similarly for $(-)_{+} $. However, since $: \phi (z)\psi (w) : = \psi (w)\phi(z)_{-} +\phi (z)_{+} \psi (w)$ while $\phi (z)\psi (w) = \phi _{+} (z)\psi (w) + \phi _{-} (z)\psi (w)$, we have
+  \[
+    [\phi _{-} (z),\psi (w)] = \phi (z)\psi (w) - : \phi (z) \psi (w) :
+  .\]
+  Move $(-)_{-}$ into the sum:
+  \[
+    [\phi _{-} (z),\psi (w)] = \left( \sum_{j=0}^{N-1} \frac{1}{j!} \gamma _j(w)\partial _w^j \delta (z-w) \right) _{-} = \sum_{j=0}^{N-1} \frac{1}{j!} \gamma _{j} (w) \partial _w^j \delta (z-w)_{-} 
+  \]
+  since it only acts on $z$ components. Of course, $1/j! \partial _w^j \delta (z-w)_{-}$ is the expansion of $1/(z-w)^{j+1} $ in $\mathbb{C} ((z))((w))$, we have
+  \[
+    =\sum_{j=0}^{N-1} \frac{\gamma _j(w)}{(z-w)^{j+1} }
+  .\]
+  Since $[\phi _{-} (z),\psi (w)] = \phi (z)\psi (w) - : \phi (z)\psi (w) :$, we have
+  \[
+    \phi (z)\psi (w) = [\phi _{-} (z),\psi (w) ] + : \phi (z)\psi (w) : = \sum_{j=0}^{N-1} \frac{\gamma _j(w)}{(z-w)^{j+1} } + : \phi (z)\psi (w) :
+  .\]
+  The same logic proves the other direction.
+  
+
+  ($2\implies 1$) Assuming (2), rewriting as the delta function we have
+  \[
+    \phi (z)\psi (w) = \sum_{j=0}^{N-1} \frac{\gamma _j(w)}{j!}\partial _w^j\delta (z-w)_- + :\phi (z)\psi (w) :,
+  \]
+  \[
+    \psi (w)\phi (z) = \sum_{j=0}^{N-1} \iota _{w,z}\frac{\gamma _j(w)}{j!}\partial _w^j\delta (z-w)_+ + \phi (z)\psi (w)
+  .\]
+  Subtracting thesse, the normally ordered terms cancel, and $\delta _+ + \delta _{-} =\delta $ proves the statement.
+\end{proof}
+
+By interchanging the roles of $z$ and $w$, we can also expand in $z$ to obtain
+\[
+  [\phi (z),\psi (w)]  = \sum_{j=0}^{N-1} \frac{\widetilde{\gamma } _j(z)}{j!} \partial _z^j\delta (z-w)
+.\]
+We then write
+\[
+  \psi (w)\phi (z) = \sum_{j=0}^{N-1} \frac{\widetilde{\gamma } _j(z)}{(w-z)^{j+1} } + : \psi (w)\phi (z) :
+.\]
+Although this is equal, the individual summands are not in general (i.e. $\widetilde{\gamma } _j \neq \gamma _j$ in general, and $: \phi (z)\psi (w) : \neq : \psi (w) \phi (z) :$). Hence if we want to check locality, it really suffices to show any of these equivalent statements; in particular we can prove the fields $\gamma _j$ exist. In this case, we obtain formulas for the OPE, by taking $\phi =Y(A,z)$ and $\psi =Y(B,w)$.
+
+We can now explain the formula for the vertex operators in the reconstruction \cref{thm:reconstruction-preliminary}. Let $A,B\in V$. By locality, there are fields $\gamma _j$ satisfying
+\[
+  [Y(A,z),Y(B,w)] = \sum_{j=0}^{N-1} \frac{1}{j!} \gamma _j(w) \partial _w^j\delta (z-w)
+.\]
+By \cref{prp:commutator-expansion}, we have
+\[
+  Y(A,z)Y(B,w) = \sum_{j=0}^{N-1} \frac{\gamma _j(w)}{(z-w)^{j+1} } + : Y(A,z)Y(B,w) :
+.\]
+This is understood in positive powers of $w/z$, so we can identify $Y(A,z)Y(B,w)C\in V((z))((w))$ with its expansion
+\[
+  \left( \sum_{j=0}^{N-1} \frac{\gamma _j(w)}{(z-w)^{j+1} } + :Y(A,z)Y(B,w) : \right) C\in V[[z,w]][z^{-1} ,w^{-1} ,(z-w)^{-1} ]
+.\]
+Commuting derivatives with the normally ordered product, Taylor's formula givse
+\[
+  : Y(A,z) Y(B,w) : = \sum_{m\geq 0} \frac{(z-w)^m}{m!} : \partial _w^m Y(A,w)Y(B,w) :
+.\]
+Hence in $V((w))((z-w))$, we obtain
+\[
+  Y(A,z)Y(B,w)C=\left( \sum_{j=0}^{N-1} \frac{\gamma _j(w)}{(z-w)^{j+1} } + \sum_{m\geq 0} \frac{(z-w)^m}{m!}: \partial _w^m Y(A,w)Y(B,w) : \right) C
+.\]
+The coefficient of $(z-w)^k$ in this expression must be equal to the corresponding term of the OPE
+\[
+  Y(A,z)Y(B,w)C = \sum_{n\in\mathbb{Z} } \frac{Y(A_{(n)} B,w)}{(z-w)^{n+1} } C
+.\]
+First looking at $k\geq 0$, this yields
+\[
+  Y(A_{(n)} B,z)=\frac{1}{(-n-1)!} : \partial _z^{-n-1} Y(A,z)Y(B,z) :,\qquad n<0
+.\]
+Here note we have renamed $w$ with $z$ and renamed $k$ to $-n-1$. Since $Y(B,z)|0\rangle = e^{zT} B$ by \cref{lma:fields-as-exponentials}, we obtain that $B_{(-n-1)} |0\rangle = \frac{1}{n!} T^nB$. Applying $Y(Ta,z)=\partial _zY(a,z)$,
+\[
+  Y(B_{(-n-1)} |0\rangle,z)=\frac{1}{n!} Y(T^nB,z) = \frac{1}{n!} \partial _z^n Y(B,z)
+.\]
+We can now prove
+\begin{corollary}\label{cor:explaining-reconstruction}
+  For any $A^1, \ldots , A^k\in V$, and any $n_1, \ldots , n_k < 0$, we have
+  \[
+    Y(A^1_{(n_1)} A^2_{(n_2)} \cdots A^k_{(n_k)} |0\rangle,z)=\frac{1}{(-n_{1}-1)!} \cdots \frac{1}{(-n_k-1)!} : \partial ^{-n_1-1}_zY(A^1,z) \cdots \partial _z^{-n_k-1} Y(A^k,z) :
+  .\]
+\end{corollary}
+\begin{proof}
+  We have
+  \[
+    Y(A_{(n)} B,z) - \frac{1}{(-n-1)!} : \partial _z^{-n-1} Y(A,z)Y(B,z) :
+  .\]
+  Induction yields
+  \[
+    Y(A^1_{(n_1)} \cdots A^k_{(n_k)}|0\rangle ,z) = \left( \prod_{1\leq i< k} \frac{1}{(-n_i-1)!}  \right) : \partial _z^{-n_1-1} Y(A^1,z) \cdots \partial _z^{-n_{k-1} -1} Y(A ^{k-1} ,z)Y(A^k_{(n_k)}|0\rangle ,z) :
+  .\]
+  Rewriting $Y(A_{(-n-1)}|0\rangle,z)=\frac{1}{n!} \partial _z^nY(A,z)$,
+  \[
+    Y(A^1_{(n_1)} \cdots A^k_{(n_k)} |0\rangle,z) = \left( \prod_{stuff} stuff \right) : \partial _z^{-n_1-1} Y(A^1 ,z) \cdots Y(A^k_{(n_k)}|0\rangle,z): 
+  \]
+  \[
+    =\left( \prod_{1\leq i<k} \frac{1}{(-n_i-1)!} \right) : \partial _z^{-n_1-1} Y(A^1_{(n_1)} ,z)\cdots \frac{1}{(-n_k-1)!} Y(A^k,z) :
+  .\]
+  This is the required formula.
+\end{proof}
+
+Under the assumptions of \cref{thm:reconstruction-preliminary}, this gives us the required formula.
+
+We haven't looked at the $k<0$ case. Comparing the $(z-w)^k$ coefficients on $k<0$, we have
+\[
+  \gamma _j(w) = Y(A_{(j)} B,w),\qquad j=-k-1\geq 0
+.\]
+Thus we can rewrite
+\[
+  Y(A,z)Y(B,w) = \sum_{n\geq 0} \frac{Y(A_{(n)} B,w)}{(z-w)^{n+1} } + : Y(A,z)Y(B,w) :
+.\]
+This apparently makse sense in $\End V[[z^{\pm 1} ,w^{\pm 1} ]]$ if we expand $(z-w)^{-1} $ in positive powers of $w/z$.
+
+\Cref{prp:commutator-expansion} implies
+\[
+  [Y(A,z),Y(B,w)] = \sum_{n\geq 0} \frac{1}{n!} Y(A_{(n)} B,w)\partial _w^n \delta (z-w)
+.\]
+Using the identity
+\[
+  \frac{1}{n!} \delta _w^n \delta (z-w) = \sum_{m\in\mathbb{Z} } \binom{m}{n} z^{-m-1} w^{m-n} ,
+\]
+and expanding both sides as formal power series,
+\[
+  \sum_{m,n\in\mathbb{Z} } [A_{(n)} ,B_{(m)} ]z^{-n-1} w^{-m-1} = \sum_{n\geq 0} \sum_{m\in\mathbb{Z} } \frac{1}{n!} (A_{(n)} B)_{(m)} w^{-m-1} \sum_{\ell \in\mathbb{Z} } \binom{\ell }{n} z^{-\ell -1} w^{\ell -n} 
+\]
+we can do a ton of rearranging and extract
+\[
+  [A_{(m)} ,B_{(k)} ] = \sum_{n\geq 0} \binom{m}{n} (A_{(n)} B)_{m+k-n} 
+.\]
+Since this formula contains only $n\geq 0$, we see in particular that only the parts that are singular on the diagonal contribute to the commutator. I feel like we could have seen this in another way. Thus we often write
+\[
+  Y(A,z)Y(B,w)=\sum_{n\geq 0} \frac{Y(A_{(n)} B,w)}{(z-w)^{-n-1} } +\mathrm{reg} 
+.\]
+This emphasizes the singular terms in the OPE.
+
+This formula also shows that the Fourier coefficients of to fields is a linear combination of other fields (in particular, $A_{(n)} B$).
+\begin{proposition}\label{prp:fourier-va}
+  Let $V$ be a vertex algebra. Then then span in $\End(V) $ of all Fourier coefficients of all vertex operators in $V$ is a Lie algebra.
+\end{proposition}
+\begin{proof}
+  Indeed, the commutator is in the span of other Fourier coefficients.
+\end{proof}
+
+\begin{corollary}\label{cor:residue-va-fourier}
+  For any $A\in V$, the residue $A_{(0)} = \int Y(A,z)\dd z$ of $Y(A,z)$ is an infinitesimal automorphism of $V$; that is,
+  \[
+    [A_{(0)} ,Y(B,w)] = Y(A_{(0)} B,w)
+  .\]
+\end{corollary}
+\begin{proof}
+  \[
+    [A_{(0)} ,Y(B,w)] = \sum_{k\in\mathbb{Z} } [A_{(0)},B_{(k)} ]w^{-k-1} 
+  .\]
+  We compute
+  \[
+    [A_{(0)} ,B_{(k)} ]=\sum_{n\geq 0} \binom{0}{n} (A_{(n)} B)_{(0+k-n)} 
+  .\]
+  This binomial coefficient is 1 when $n=0$ and vanishing otherwise, thus we recover
+  \[
+    =(A_{(0)} B)_{(k)} 
+  .\]
+\end{proof}
+
+\begin{remark}
+  These commtuator relations on $[A_{(m)} ,B_{(k)} ]$ imply the commutator relations for $[Y(A,z),Y(B,w)]$ which themselves imply locality. Hence these relations are equivalent to the locality axiom for vertex algebras.
+\end{remark}
+
+
+We can ALSO derive this from Cauchy's formula for contour integrals. TODO
+
+\subsection{Examples of OPE}
+
+Let's work with the Heisenberg algebra $\pi $. Let us compute the OPE for $A=B=b_{-1} $. Recall
+\[
+  b(z)b(w)=\frac{1}{(z-w)^2}  + : b(z)b(w) :
+.\]
+Taylor expanding $z$ in $w$,
+\[
+  b(z)b(w) = \frac{1}{(z-w)^2} + \sum_{m\geq 0} : \partial _w^m b(w) b(w) : (z-w)^m
+.\]
+Now using the OPE,
+\[
+  \sum_{n\in\mathbb{Z} } \frac{Y(b_nb_{-1}|0\rangle ,w)}{(z-w)^{n+1} } = \frac{Y(b_1b_{-1} |0\rangle,w)}{(z-w)^{2} } + \sum_{n\leq -1} Y(b_n,b_{-1}|0\rangle,w)(z-w)^{-n-1} ,
+\]
+where we use the fact that $b_nb_{-1} =b_{-1} b_n$ when $n \neq 1$, and $b_n$ kills the vacuum for $n \geq 0$. Using $b_1b_{-1} |0\rangle = |0\rangle$ and writing $Y(b_nb_{-1} |0\rangle,w)$ using the formula,
+\[
+  =\frac{1}{(z-w)^2} + \sum_{m\geq 0} \frac{1}{m!} : \partial _w^mb(w)b(w) : (z-w)^m
+.\]
+Note that this agrees with the expansion we found for $b(z)b(w)$. Now the commutation relation
+\[
+  [b_m,b_k ] = \sum_{n\geq 0} \binom{m}{n} (b_nb_{-1})_{(m+k-n)} = m\delta _{m,-k} ,
+\]
+as expected, where we use the fact that $b_k =(b_{-1} |0\rangle)_{(k)} $.
+
+
+Let's look at Kac-Moody $V_k(\mathfrak{g} )$ with $A=J^a_{-1} v_k$ and $B=J_{-1} ^bv_k$. Here recall that $J^a$ is an ordered basis, and $J^a_n = J^a \otimes t^n \in L \mathfrak{g} $. Then $V_k(\mathfrak{g} )$ is the enveloping algebra of $\mathfrak{g} $ tensored with $t^{-1} \mathbb{C} [t^{-1} ]$. The commutation relations are
+\[
+  [J_n^a, J_m^b] = [J^a,J^b]_{n+m} +n(J^a,J^b)\delta _{n,-m} k
+\]
+and the vertex operator
+\[
+  Y(J^a_{-1} v_k,z) = J^a(z) = \sum_{n\in\mathbb{Z} } J^a_n z^{-n-1} 
+.\]
+Hence
+\[
+  [J^a(z),J^b(w)] = [J^a,J^b](w)\delta (z-w) + (J^a,J^b)k \partial _w\delta (z-w)
+.\]
+Applying \ref{prp:commutator-expansion}, we find
+\[
+  J^a(z)J^b(w) = \frac{k(J^a,J^b)}{(z-w)^2} + \frac{[J^a,J^b](w)}{(z-w)} + : J^a(z)J^b(w) :
+.\]
+Now computing the OPE for $J^a(z)J^b(z)$,
+\[
+  \sum_{n\in\mathbb{Z} } \frac{Y(J^a_nJ^b_{-1} v_k,w)}{(z-w)^{n+1} } =\frac{Y(J_1^aJ_{-1} ^bv_k,w)}{(z-w)^2} + \frac{Y(J_0^aJ_{-1}^bv_k,w)}{z-w} + \sum_{n\leq -1} Y(J_n^aJ_{-1} ^bv_k,w)(z-w)^{-n-1} 
+.\]
+Here we recall that nonnegative modese annihilate the vacuum. We can compute
+\[
+  J^a_1J^b_{-1} v_k = [J^a_{1} ,J^b_{-1} ]v_k = \left( [J^a,J^b]_0 + k(J^a,J^b) \right) v_k=k(J^a,J^b)v_k
+.\]
+This is a constant times $v_k$ whose field is the identity, so we get
+\[
+  \frac{k(J^a,J^b)}{(z-w)^2} 
+\]
+as the corresponding term. The same idea proves that $Y(J_0^aJ_{-1} ^b,w)$ gives us $[J^a,J^b](w)(z-w)^{-1} $.    Finally, computing the $n\leq -1$ sum
+\[
+  \sum_{n\leq -1} : \partial _z^m J^a(w)J^b(w) : (z-w)^{m} 
+\]
+is simply the Taylor expansion of the last term $: J^a(z) J^b(w) :$ in our original computation. Thus the OPE recovers the relations. One similarly recovers the commutation relations.
+
+

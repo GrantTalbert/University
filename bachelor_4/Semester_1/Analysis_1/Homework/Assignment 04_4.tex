@@ -1,0 +1,150 @@
+\documentclass[11pt, letterpaper]{article}
+
+
+\input{/home/hyperion/.config/LatexHub/preambles/base.tex}
+\usepackage{enumitem}
+\input{/home/hyperion/.config/LatexHub/preambles/tikz.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/diagrams.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/macros-cat-theory.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/macros-algebra.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/homework-formatting-global.tex}
+\theoremstyle{definition}
+\newtheorem*{remark*}{Remark}
+\newtheorem*{notation*}{Notation}
+\newtheorem*{convention*}{Convention}
+\input{/home/hyperion/.config/LatexHub/preambles/refs-basic.tex}
+\crefname{problem}{problem}{problems}
+\Crefname{problem}{Problem}{Problems}
+\usepackage{titlepageBU}
+\title{Assignment 03}
+\courseID{MA511}
+\begin{document}
+\makeproblem
+
+\begin{notation*}
+	I dislike the notation $a\text{---} b$ for integers, so I instead write $a\text{---} b$ as $[a,b]$. This is reasonable: a common notation for equivalence classes is $[-]$, and since $\mathbb{Z} =\mathbb{N} ^2 / \tildesim $ for an appropriate $\sim $, we can write an integer as $[(a,b)]$. Since both delimiters are unnecessary, my notation is very reasonable. However, I prefer to write an integer as a single letter $n$, where if $n=[a,b]$, then $n=a-b$. I will always do this where possible, and will only pass to the notation $[a,b]$ when required. Additionally, we denote all rational numbers by $p/q = \frac{p}{q} $ for $p,q\in\mathbb{Z} $ and $q$ nonzero. Since we do not invoke multiplicative inverses in this problem set, there is no possibility of confusion.
+\end{notation*}
+\begin{convention*}
+	We take all rings to be unital, and all ring maps to be unital. Note tha Proposition 1 of the class 10 notes establishes precicsely that $\mathbb{Z} $ is a commutative ring. Any references to the ring axioms in the context of $\mathbb{Z} $, or the ring structure of $\mathbb{Z} $, should be understood as references to this proposition.
+\end{convention*}
+
+
+
+\begin{problem}
+	Let $a,b,c\in\mathbb{Z} $.
+	\begin{enumerate}
+		\item If $a>b$ and $c$ is positive, then $ac>bc$.
+		\item If $a>b$, then $-a<-b$.
+		\item If $a>b$ and $b>c$, then $a>c$.
+	\end{enumerate}
+\end{problem}
+\begin{proof}
+	(1) Since $c$ is positive, we have $c\in\mathbb{N} $ and $c\neq 0$. Since $a>b$, by definition there is some nonzero $n\in\mathbb{N} $ such that $a=b+n$. Thus
+	\[
+		ca = c(b+n) = cb + cn
+	,\]
+	where distributivity follows by the ring axioms. Since $c,n\in\mathbb{N} $, we have $cn\in\mathbb{N} $ since $\mathbb{N} $ is closed under multiplication. Since $c,n\neq 0$, we have $cn\neq 0$ since $\mathbb{N} $ has no zero divisors (I don't recall where this was proven, so alternatively use $\mathbb{N} \subseteq \mathbb{Z} $ and apply $\mathbb{Z} $ not having 0 divisors, which is class 12 Proposition 1). Hence there is some $cn\in\mathbb{N} $ and $cn\neq 0$ such that $ca = cb + cn$. By definition, $ca > cb$.
+
+	(2) Let $a>b$. Then there is some nonzero $n\in\mathbb{N} $ with $a=b+n$. By exercise 4.1.3 of the class 11 notes, we have $(-1)k=-k$ for all $k\in\mathbb{Z} $. Thus,
+	\[
+		-a = (-1)a = (-1)(b+n) = -b - n
+	,\]
+	where distributivity follows by the ring axioms. Since $-n$ is the additive inverse of $n$, and since associativity of addition follwos by the ring axioms, we have
+	\[
+		-a + n = -b + (-n + n) = -b
+	.\]
+	Since $n\in\mathbb{N} $ is nonzero, we have $-a<-b$ by definition of $<$.
+
+	Now let $a>b>c$. By definition, there are nonzero $n,m\in\mathbb{N} $ such that $a=b+n$ and $b=c+m$. Thus $a=b+n = c+(m+n)$. Since $\mathbb{N}$ is closed under addition, $n+m\in\mathbb{N} $. I don't know if we've shown $n,m$ nonzero implies $n+m$ is nonzero, so suppose for contradiction that $n+m=0$. Then since $\mathbb{N} \subseteq \mathbb{Z}$, we have $n=-m$. Since $m>0$, by part (2) we have $-m < (-1)\cdot 0$. We have $(-1)\cdot 0=0$ by \cref{lma:2-1}, which does not rely on this proof. Thus $-m<0$, however $-m=n>0$, a contradiction by trichotomy of $\mathbb{Z} $ (proven in one of the class notes, I don't remember which). Therefore, $n+m$ is nonzero, hence we have $a=c+(m+n)$ for a nonzero natural $m+n\in\mathbb{N} $. Therefore, $a>c$ by definition of $>$.
+\end{proof}
+
+
+
+\begin{problem}[Exercise 4.1.9]\label{prob:2}
+	Let $n\in\mathbb{Z} $. Show $n^2\in\mathbb{N} $.
+\end{problem}
+\begin{lemma}\label{lma:2-1}
+	Let $R$ be a ring. Then for all $x\in R$, we have $0x=0$.
+\end{lemma}
+\begin{proof}
+	Since $0$ is an additive identity, $0+0=0$. Hence we can substitute this into the expression $0x$ to obtain
+	\[
+		0x=(0+0)x
+	.\]
+	By right distributivity, we obtain
+	\[
+		(0+0)x=0x+0x
+	.\]
+	Hence, $0x = 0x + 0x$. Since rings are abelian groups, there exists $-0x\in R$ such that $0x + (-0x) = 0$. By adding $-0x$ to both sides and applying associativity of addition to the right hand side, we have
+	\[
+		0x + (- 0x) = (0x + 0x) + (-0x) = 0x + (0x + (-0x)) = 0x + 0
+	.\]
+	Since $0$ is an additive identity, we have $0x + 0 = 0x$. Thus,
+	\[
+		0x + (-0x) = 0x
+	.\]
+	Using $0x + (-0x) = 0$ again on the left, we obtain
+	\[
+		0 = 0x
+	.\]
+\end{proof}
+
+\noindent\textbf{Question.} May I freely assume reasonable facts from other classes that are reasonable for someone in MA511 to have taken, and I am confident do not rely on currently undiscussed foundational results from MA511? (For example, I would not assume the implicit function thereom on $\mathbb{R} ^n$ on account of $\mathbb{R} ^n$ being a manifold and that the theorem holds on manifolds; it is both unreasonable to have knowledge in differential geometry, and this result relies on the result holding in $\mathbb{R} ^n$, which would be circular. However \cref{lma:2-1} is more reasonable since this is a standard and fairly simple proof in the later parts of MA541 which some students have likely taken, and it relies only on the ring axioms, which we have established for $\mathbb{Z} $.)
+
+\begin{proof}[Proof of \cref{prob:2}]
+	By Lemma 2 in the class 10 notes, we have exactly one of $n=0$, $n>0$, and $n<0$. We proceed in cases.
+	\begin{enumerate}
+		\item If $n=0$, then since $\mathbb{Z} $ is a commutative ring, we have $0^2=0\cdot 0=0$ by \cref{lma:2-1}.
+		\item If $n>0$, then $n\in\mathbb{N} $. Since the inclusion $\mathbb{N} \subseteq \mathbb{Z} $ preserves multiplication (shown by Tao in the discussing preceeding the definition of negation in $\mathbb{Z} $), then $n^2$ can be computed in both $\mathbb{N} $ and $\mathbb{Z} $. Since $\mathbb{N} $ is closed under multiplication, we obtain $n^2\in\mathbb{N} $.
+		\item If $n<0$, then $n=-m$ for some $m\in\mathbb{N} $. Since $-m = (-1)m$, we obtain
+		\[
+			n^2 = (-1\cdot m)^2 = (-1)m(-1)m = (-1)^2m^2
+		\]
+		by commutativity of multiplication in $\mathbb{Z} $. Since $m\in\mathbb{N} $, by case (2) we have $m^2\in\mathbb{N} $. Since $\mathbb{N} $ is closed under multiplication, it suffices to show $(-1)^2\in\mathbb{N} $. Indeed, writing $-1=[0,1]$, by the definition of multiplication
+		\[
+			[0,1]\cdot [0,1] = [0\cdot 0 + 1\cdot 1, 0\cdot 1 + 1\cdot 0] = [0 + 1, 0 + 0] = [1,0] = 1\in\mathbb{N} 
+		.\]
+	\end{enumerate}
+\end{proof}
+
+\begin{problem}[Exercise 4.2.6]\label{prob:3}
+	Show that if $x,y,z\in\mathbb{Q} $ with $x<y$ and $z<0$, then $xz>yz$.
+\end{problem}
+\begin{lemma}\label{lma:3-1}
+	Let $R$ be a ring, and for all $r\in R$, let $-r$ be the additive inverse of $r$. Then $(-1)r=-r$.
+\end{lemma}
+\begin{proof}
+	Since 1 is a unit, $r=1r$. By the distributive property,
+	\[
+		1r + (-1)r = (1 + (-1))r = 0r =0
+	,\]
+	where the final step follows by \cref{lma:2-1} and the penultimate step follows since $-1$ is the additive inverse of $1$. Since rings are abelian groups, we also have $(-1)r + 1r = 0$. Thus, it suffices to show the standard fact that additive inverses are unique in rings.
+
+	Let $a,b$ be additive inverses to $r$. Then we have $r+a = 0 = r+b$. Since $r+a = a+r = 0$, by associativity of addition we thus have
+	\[
+		a = 0+a = (a+r) + a = a+(r+a) = a+(r+b) = (a+r)+b = 0+b = b
+	.\]
+	Thus, $a=b$. The statement is proven.
+\end{proof}
+\begin{lemma}\label{lma:3-2}
+	Let $x,y\in\mathbb{Q} $ with $x<y$. Then $-x>-y$.
+\end{lemma}
+\begin{proof}
+	By definition of $x<y$, we have $y-x$ is a positive rational number. Thus
+	\[
+		((-x) - (-y)) = (-x + y) = y-x
+	\]
+	is a positive rational number. Therefore, $-x > -y$.
+\end{proof}
+
+
+\begin{proof}[Proof of \cref{prob:3}]
+	Since $z$ is negative, we can write $z=-p/q$ for positive $p,q\in\mathbb{N} $. Thus $k\coloneqq p/q$ is a positive rational number. Note that by Proposition 3 (e) of the class 12 notes, multiplication by positive rationals preserves order, hence
+	\[
+		xk < yk
+	.\]
+	Since negation is defined by $-k = (-p) / q=z$, we have $xz = x(-k)$ and the same for $y$. Note that class 12 Proposition 2 establishes that with this definition, $\mathbb{Q} $ is a commutative ring. Hence by \cref{lma:3-1}, we have $xz = -(xk)$ and $yz=-(yk)$ by commuting multiplication with $-1$. It thus suffices to establish that negation reverses order. By \cref{lma:3-2}, we are done.
+\end{proof}
+
+
+\end{document}

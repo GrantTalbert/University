@@ -1,0 +1,586 @@
+\lecture{7}{Sun 08 Nov 2026 17:20}{Kac-Moody stress-energy tensor via Wick; Lattice VA}
+
+We now repeat the computation of $T(z)T(w)$ for affine Kac-Moody vertex algebras of non-critical level, using the non-commutative Wick's theorem.
+
+The book by Frenkel and Ben-Zvi does not have a good resource on this computation for affine Kac-Moody. Kac has a book \emph{Vertex algebras for beginners} which derives the equation for fields in vector superspaces
+\[
+  A_{(m)} (z)(B_{(n)}(w)C(z)) = \sum_{j=0}^{m}\binom{m}{j}  \left( A_{(j)} (z)B(z) \right)_{(m+n-j)} c(z)+ p(A,B) B(z)_{(n)} \left( A_{(m)} (z)C(z) \right) 
+,\]
+where $p(A,B)$ is the parity operator. Compare this with the equation we computed earlier from the OPE:
+\[
+  [A_{(m)} ,B_{(k)} ] = \sum_{n\geq 0} \binom{m}{n} \left( A_{(n)} B \right) _{m+k-n} 
+.\]
+There is an incredibly useful reformulation in terms of \emph{$\lambda $-brackets}.
+
+\begin{definition}\label{dfn:j-product}
+  Let $a(z),b(w)$ be fields. We define the \emph{$j$-product} on $j\geq 0$:
+  \[
+    a(w)_{(j)} b(w) = a_{(j)} b \coloneqq \mathrm{Res}_{z} (z-w)^j[a(z),b(w)]
+  .\]
+\end{definition}
+\begin{definition}\label{dfn:lambda-bracket}
+  Let $a(z),b(z)$ be fields on some (possibly graded) vector space $V$. Then define
+  \[
+    [a_{\lambda } b] \coloneqq \sum_{n=0}^{\infty} \frac{\lambda ^n}{n!}  a_{(n)}b
+  .\]
+  We call this formal series the \emph{$\lambda $-bracket}.
+\end{definition}
+With this formalism, we can rewrite Kac's equation as
+\[
+  [A(z)_{\lambda } B(z)_{(n)} C(z)] = p(A,B)B(z)_{(n)} [A(z)_{\lambda } C(z)] + \sum_{k=0}^{\infty} \frac{\lambda ^k}{k!} [A(z)_{\lambda } B(z)]_{(n+k)} C(z)
+.\]
+In the case $n=-1$, there is a very nice reduction of this formula:
+\[
+  [A(z)_{\lambda } : B(z)C(z) : ] = : [A(z)_{\lambda } B(z)]C(Z) : + p(A,B) : B(z)[A(z)_{\lambda } C(z)] + \int_{0}^{\lambda } [[A(z)_{\lambda } B(z)]_{\mu } C(z)]\dd \mu 
+.\]
+Essentially, the $\lambda $-bracket is a derivation for the normal ordered product, up to a correction term given by a formal integral. We note that the integral yields a formal series by termwise integration, which can be done since the $\mu $-bracket is a polynomial in $\mu $.
+
+Allow us to motivate all of this. The idea of the $\lambda $-bracket is to detect the singular parts of the OPE. For example, I would like
+\[
+  [Y(a,z)_{\lambda } Y(b,z)] = \sum_{n\geq 0} \frac{\lambda ^n}{n!} Y(a_{(n)} b,z)
+.\]
+Note that this requires
+\[
+  Y(a,z)_{\lambda } Y(b,z)] = Y([a_{\lambda } b],z),
+\]
+where I have defined the $\lambda $-bracket of states in the obvious way $\sum_{n} \frac{\lambda ^n}{n!} a_{(n)} b$, utilizing our state-field correspondence. Expanding both of these:
+\[
+  Y([a_{\lambda } b],z) = \sum_{n\geq 0} \frac{\lambda ^n}{n!} Y(a_{(n)} b,z),
+\]
+\[
+  [Y(a,z)_{\lambda } Y(b,z)] = \sum_{n\geq 0} \frac{\lambda ^n}{n!} a_{(n)} Y(b,z)
+.\]
+Hence I require $a_{(n)} Y(b,z) = Y(a_{(n)} b,z)$ for $n\geq 0$. The $j$-product of fields guarentees this, hence why we use this definition. We now prove this.
+
+Recall the identity
+\[
+  [a_{(m)} ,b_{(k)} ] = \sum_{j\geq 0} \binom{m}{j} \left( a_{(j)} b \right) _{m+k-j} 
+.\]
+Hence we can writee
+\[
+  [a_{(m)} ,Y(b,w)]=\sum_{k\in\mathbb{Z} } [a_{(m)} ,b_{(k)} ]w^{-k-1} = \sum_{k\in\mathbb{Z} } \sum_{j=0}^{m} \binom{m}{j} \left( a_{(j)} b \right) _{m+k-j} w^{-k-1} 
+.\]
+Substitute $\ell =m+k-j$ such that $k=\ell +j-m$. Then
+\[
+  = \sum_{j=0}^{m} \sum_{\ell \in\mathbb{Z} } \binom{m}{j} \left( a_{(j)} b \right) _{(\ell )} w^{m-j-\ell -1} = \sum_{j=0}^{m} \binom{m}{j} w^{m-j} \sum_{\ell \in\mathbb{Z} } \left( a_{(j)} b \right) _{(\ell )} w^{-\ell -1}
+\]
+\[
+   = \sum_{j=0}^{m} \binom{m}{j} w^{m-j} Y(a_{(j)} b,w)
+.\]
+This identity is critical in our proof. Now using the definition of the $j$-product, we obtain
+\[
+  a_{(n)} Y(b,w) = \mathrm{Res}_{z=0} (z-w)^n [Y(a,z),Y(b,w)]
+.\]
+Expand $(z-w)^n$ using the binomial theorem:
+\[
+  (z-w)^n = \sum_{m=0}^{n} \binom{n}{m} z^{m} (-w)^{n-m} 
+.\]
+Taking the residue selects the $z^{-1} $ term. Since $Y(a,z) = \sum_{m} a_{(m)} z^{-m-1} $, we see that
+\[
+  \mathrm{Res}_{z=0} \left( \sum_{m=0}^{n} (-1)^{n-m} w^{n-m} [z^mY(a,z),Y(b,w)] \right) = \sum_{m=0}^{n} \binom{n}{m} (-1)^{n-m} w^{n-m} [a_{(m)} ,Y(b,w)]
+.\]
+Now computing the commutator with our previous formula:
+\[
+= \sum_{m=0}^{n} \sum_{j=0}^{m} \binom{n}{m} \binom{m}{j} (-1)^{n-m} w^{n-m} Y(a_{(j)} b,w)w^{m-j} = \sum_{m=0}^{n} \sum_{j=0}^{m}\binom{n}{m} \binom{m}{j} (-1)^{n-m} w^{n-j} Y(a_{(j)}b,w)
+.\]
+Commute the sums:
+\[
+  = \sum_{j=0}^{n} \sum_{m=j}^{n} \binom{n}{m} \binom{m}{j} (-1)^{n-m} w^{n-j} Y(a_{(j)} b,w)
+.\]
+There is allegedly an identity
+\[
+  \binom{n}{m} \binom{m}{j} =\binom{n}{j} \binom{n-j}{m-j} 
+.\]
+Applying this yields
+\[
+  \sum_{m=j}^{n} \binom{n}{m} \binom{m}{j} (-1)^{n-m} = \sum_{m=j}^{n} \binom{n}{j} \binom{n-j}{m-j} (-1)^{n-m} = \binom{n}{j} \sum_{m=j}^{n} \binom{n-j}{m-j} (-1)^{n-m} 
+.\]
+By the binomial theorem,
+\[
+  \binom{n}{j} \sum_{m=j}^{n} \binom{n-j}{m-j} (-1)^{n-m} = \binom{n}{j} (1-1)^{n-j} =\delta _{n,j} ,
+\]
+where we define $0^0=1$. Hence our residue expression reduces to
+\[
+  = \sum_{j=0}^{n} \delta _{n,j} w^{n-j} Y(a_{(j)} b,w) = Y(a_{(n)} b,w)
+.\]
+Hence our definition is a good one.
+
+The relevance of this is as follows. First of all, there is a symmetric monoidal functor from $\mathbb{Z} $-graded vector spaces to supervector spaces by simply combining all odd degree components into $V_1$, and even degree components into $V_0$. Critically, the sign rule is invariant under this transformation. Hence we can use this formula for Kac-Moody. I actually think the parity is irrelevant here but whatever.
+
+Let $\mathfrak{g} $ be a Lie algebra, and recall the vertex algebra $V_k(\mathfrak{g} )$ defined as follows: if $\left\{ J^a \right\}_{1\leq a \leq \dim \mathfrak{g} } $ is a basis, and $J^a_n = t^n \otimes J^a \in L \mathfrak{g} $, then $V_k(\mathfrak{g} )$ has a basis of monomials
+\[
+ J_{n_1} ^{a_1} \cdots J_{n_m} ^{a_m} v_k,
+\]
+for the vacuum $v_k$ the image of $1\otimes 1$ in the enveloping algebra of the loop algebra. The commutator is
+\[
+  [J^a_n,J^b_m] = [J^a,J^b]_{n+m} + n(J^a,J^b)\delta _{n,-m} K
+\]
+for $K$ central, and acting by multiplication by $k$. The fields are defined by
+\[
+  Y(J^a_{-1} v_k,z) = J^a(z) = \sum_{n\in\mathbb{Z} } J^a_n z^{-n-1} ,
+\]
+and extended to higher $n$ via the reconstruction theorem. The Segal-Sugarawa vector is
+\[
+  S = \frac{1}{2} \sum_{a=1}^{\dim \mathfrak{g} } J_{a,-1} J^{a}_{-1} v_k,
+\]
+where $J_a$ is the dual basis to $J^a$ wrt $(-,-)$ (i.e. $(J^a,J_b) = \delta _{ab} $). We claim that $S / (k + h^{\vee } )$ is conformal, where $h^{\vee } $ is the dual Coxeter number of $\mathfrak{g} $, which is a number that exists and is allegedly important. Since $\left\{ J_a,J^a \right\} $ is a spanning set, by the reconstruction theorem we obtain
+\[
+  Y(S,z) = S(z) = \frac{1}{2} \sum_{a=1}^{\dim \mathfrak{g} } : J_a(z)J^a(z) :
+.\]
+
+Note that with this definition, $T(z) = Y(S,z) / (k+h^{\vee } )$. Computing $T(z)T(w)$ directly is quite difficult, but using the $\lambda $-bracket we can simplify the computation.
+
+We can start with a simpler computation: the $\lambda $-bracket
+\[
+  [J^{x}(z)_{\lambda } S(z)] =  \sum_{n=0}^{\infty} \frac{\lambda ^n}{n!} J^{x}_n S(z) = \frac{1}{2} \sum_{n=0}^{\infty} \sum_{a=1}^{\dim \mathfrak{g} } \frac{\lambda ^n}{n!} J^{x} _n : J_a(z) J^a(z) : = \frac{1}{2} \sum_{a=1}^{\dim \mathfrak{g} } [J^{x}(z)_{\lambda } : J_a(z)J^a(z) : ]
+.\]
+Applying Wick, we compute
+\[
+  [J^{x} (z)_{\lambda } : J_a(z)J^a(z) : ]= : [J^{x}(z)_{\lambda } J_a(z) ] J^a(z) : + : J_a(z) [J^{x}(z)_{\lambda } J^a(z) ] : + \int_{0}^{\lambda } [[J^{x} (z)_{\lambda } J_a(z)]_{\mu } J^a(z) \,\mathrm{d} \mu 
+.\]
+We can use the OPE to compute these $\lambda $-brackets. Recall the brackets
+\[
+  [J^a_n,J^b_m] = [J^a,J^b]_{n+m} + n(J^a,J^b)\delta _{n,-m} k
+.\]
+Hence the OPE for $J^a(z)J^b(z)$ looks like (since nonnegative modes annihilate the vacuum)
+\[
+  J^a(z)J^b(w) = Y(J^a_{-1} v_k,z)Y(J^b_{-1} v_k,w) = \sum_{n\in\mathbb{Z} } \frac{Y(J^a_n J^b_{-1} v_k,w)}{(z-w)^{n+1} } \sim \frac{Y(J^a_1J^b_{-1} v_k,w)}{(z-w)^2} + \frac{Y(J^a_0J^b_{-1} v_k,w)}{z-w} 
+.\]
+Using the commutators, we compute
+\[
+  J_1^aJ_{-1} ^bv_k = [J_1^a,J_{-1} ^b]v_k = \left( [J^a,J^b]_0 + k(J^a,J^b) \right) v_k = k(J^a,J^b)v_k
+\]
+since the 0th mode annihilates the vacuum. We also compute
+\[
+  J^a_0 J^b_{-1} v_k = [J^a_0,J^b_{-1} ]v_k = [J^a,J^b]_{-1}v_k
+.\]
+Hence
+\[
+  J^a(z)J^b(w) \sim \frac{Y(k(J^a,J^b)v_k,w)}{(z-w)^2} + \frac{Y([J^a,J^b]_{-1},w)}{z-w} =\frac{k(J^a,J^b)}{(z-w)^2} + \frac{[J^a,J^b](w)}{z-w} .
+\]
+Since these fields are local, only the singular parts survive the commutator, hence
+\[
+  [J^a(z),J^b(w)] = k(J^a,J^b)\partial_w\delta (z-w) + [J^a,J^b](w)\delta (z-w)
+.\]
+We use this to compute the $\lambda $-bracket. Recall earlier that we showed
+\[
+  [Y(a,z)_{\lambda } Y(b,z)] = \sum_{n\geq 0} \frac{\lambda ^n}{n!} Y(a_{(n)} b,z)
+.\]
+This yields
+\[
+  [J^a_{\lambda } ,J^b] = [Y(J^a_{-1}v_k ,z)_{\lambda } Y(J^b_{-1}v_k ,z)] = \sum_{n\geq 0} \frac{\lambda ^n}{n!} Y(J^a_nJ^b_{-1} v_k,z)
+.\]
+But there are only two nonzero singular terms of the OPE, so this equals
+\[
+  = [J^a,J^b](z) + \lambda k(J^a,J^b)
+.\]
+
+This computes one of the brackets for Wick's theorem. We now need to compute the brackets $[J^a_{\lambda } J_b]$. Since $(J^a,J_b)=\delta _{ab} $, we have
+\[
+  J_b = \sum_{c} g_{bc} J^c,\qquad g^{ac} =(J^a,J^c)  ,
+\]
+and $g_{ac} $ the components of the inverse matrix to $g^{ac} $. We now compute
+\[
+  [J^a_{\lambda } J_b] = \sum_{c} g_{bc}[J^a_{\lambda } J^c] = \sum_{c} g_{bc} \left( [J^a,J^c](z) + \lambda k(J^a,J^c) \right)
+\]
+\[
+  = \left[ J^a, \sum_{c} g_{bc} J^c \right](z) + \lambda k \left( J^a, \sum_{c} g_{bc} J^c \right) = [J^a,J_b](z) + \lambda k(J^a,J_b) = [J^a,J_b](z) + \lambda k \delta _{ab} 
+.\]
+
+We now return to our expression with Wick's formula. We were trying to compute $[J^{x} (z)_{\lambda } : J_a(z)J^a(z) : ]$ using the expansion
+\[
+  : [J^{x}(z)_{\lambda } J_a(z) ] J^a(z) : + : J_a(z) [J^{x}(z)_{\lambda } J^a(z) ] : + \int_{0}^{\lambda } [[J^{x} (z)_{\lambda } J_a(z)]_{\mu } J^a(z) \,\mathrm{d} \mu 
+.\]
+The first term is now
+\[
+  : \left( [J^x,J_a](z) + \lambda k \delta _{xa}  \right) J^a(z) : = : [J^x,J_a](z)J^a(z) : + \lambda k\delta _{xa} J^a(z)
+.\]
+The second term is
+\[
+  : J_a(z) [J^x,J^a](z) : + J_a(z)\lambda k(J^x,J^a)
+.\]
+The third term is
+\[
+  \int_{0}^{\lambda } [[J^x(z)_{\lambda } J_a(z)]_{\mu } J^a(z)] \,\mathrm{d} \mu = \int_{0}^{\lambda } [[J^x,J_a]_\mu J^a] + [\lambda k\delta _{xa}\!_{\mu }J^a] \,\mathrm{d} \mu 
+.\]
+This second $\mu $-bracket is going to vanish because the product $\lambda k\delta _{xa} J^a$ is defined by the commutator $[\lambda k\delta _{xa} ,J^a]$ and since the left entry is a constant, it's central. Now we have shown that for basis elements $J^b,J^c$ that
+\[
+  [J^b_{\mu } J^c] = [J^b,J^c](z) + \mu k(J^b,J^c)
+.\]
+Although $[J^x,J_a]$ need not be a basis element, we can write it as a linear combination of basis elements $\sum_{n_i} J^{n_i} $ to obtain
+\[
+  [[J^x,J_a]_{\mu } J^a] = \sum_{n_i} [J^{n_i}_\mu J^a] = \sum_{n_i} [J^{n_i} ,J^a](z) + \mu k(J^{n_i} ,J^a) = [[J^x,J_a],J^a](z) + \mu k([J^x,J_a],J^a)
+.\]
+This computes the integral as
+\[
+  \int_{0}^{\lambda } [[J^x,J_a],J^a](z) + \mu k([J^x,J_a],J^a) \,\mathrm{d} \mu 
+\]
+\[
+  =\lambda [[J^x,J_a],J^a](z) + \frac{\lambda ^2k}{2} ([J^x,J_a],J^a)
+.\]
+We therefore have
+\[
+.\]
+\begin{align*}
+  [ J^x(z)_{\lambda } : J_a(z)J^a(z) : ] &= : [J^x,J_a](z)J^a(z) : + \lambda k\delta _{xa} J^a(z) + : J_a(z) [J^x,J^a](z) : \\
+                                         &+ J_a(z)\lambda k(J^x,J^a) + \lambda [[J^x,J_a],J^a](z) + \frac{\lambda ^2k}{2} ([J^x,J_a],J^a)
+\end{align*}
+Recall that
+\[
+  S(z) = \frac{1}{2} \sum_{a} : J_a(z)J^a(z) :,
+\]
+hence
+\[
+  [J_{\lambda } ^xS] = \frac{1}{2} \sum_{a} [J_\lambda ^x : J_a(z)J^a(z) :]
+.\]
+Thus we need to sum over $a$. A lot of stuff will now cancel nicely. First, consider the two normally ordered experssions
+\[
+  \frac{1}{2} \sum_{a} : [J^x,J_a](z)J^a(z) : + : J_a(z)[J^x,J^a](z) :
+.\]
+This entire sum will vanish. To see how, recall that $\left\{ J_a \right\} $ is a basis of $\mathfrak{g} $, hence we can find coefficients $c_{ab} \in\mathbb{C} $ such that
+\[
+  [J^x,J_a] = \sum_{b} c_{ab} J_b
+.\]
+We can compute these coefficients using the fact that $\left\{ J^a \right\} $ is the dual basis:
+\[
+  ([J^x,J_a],J^b) = \sum_{n} c_{an} (J_n,J^b) = \sum_{n} c_{an} \delta _{nb} =c_{ab} 
+.\]
+This works for any $y\in \mathfrak{g} $, not just $[J^x,J_a]$. Now since the bilinear form is invariant,
+\[
+  ([J^x,J_a],J^b) = - ([J_a,J^x],J^b) = -(J_a,[J^x,J^b]) =  c_{ab} 
+.\]
+Writing $[J^x,J^a]$ in terms of the dual basis, we have
+\[
+  [J^x,J^a] = \sum_{b} (J_b,[J^x,J^a])J^b = -\sum_{b} c_{ab} J^b
+.\]
+Thus
+\[
+  [J^x,J_a] = \sum_{b} c_{ab} J_b,
+\]
+\[
+  [J^x,J^a] = -\sum_{b} c_{ba} J^b
+.\]
+Substitute this into the normally ordered product:
+\[
+  \frac{1}{2} \sum_{a}\left( : \sum_{b} c_{ab} J_b(z)J^a(z) : - : \sum_{b} c_{ba} J_a(z)J^b(z) : \right) 
+\]
+\[
+  = \frac{1}{2} \left( \sum_{a,b} c_{ab} : J_b(z)J^a(z) : - \sum_{a,b} c_{ab} : J_b(z) J^a(z) : \right) =0
+.\]
+
+Now consider the $k\lambda $ terms:
+\[
+  \frac{1}{2} \sum_{a} \lambda k \delta _{xa} J^a(z) + J_a(z) \lambda k (J^x,J^a) 
+.\]
+Of course, this simply reduces to
+\[
+  =\frac{\lambda k}{2} \left( J^x(z) + \sum_{a} (J^x,J^a)J_a(z) \right) = \frac{\lambda k}{2} \left( J^x(z) + J^x(z) \right) =\lambda kJ^x(z)
+.\]
+
+Now consider the $\lambda ^2$ term. Since $(-,-)$ is invariant, bilinear, and symmetric, we compute
+\[
+  \sum_{a} ([J^x,J_a],J^a) = \sum_{a} (J^x,[J_a,J^a]) = \left( J^x, \sum_{a} [J_a,J^a] \right) 
+.\]
+Now note that we can write
+\[
+  J_a = \sum_{b} g_{ab} J^b,\qquad g^{ab} =(J^a,J^b)
+\]
+as before. Since the form is symmetric, we have $g_{ab} =g_{ba} $, hence
+\begin{align*}
+  \sum_{a} [J_a,J^a] &=\sum_{a,b} g_{ab} [J^b,J^a] \\
+                     &=\sum_{a,b} g_{ba} [J^b,J^a] \\
+                     &=-\sum_{a,b} g_{ba} [J^a,J^b] \\
+                     &=-\sum_{b} [J_b,J^b] \\
+                     &=-\sum_{a} [J_a,J^a]
+\end{align*}
+Hence $\sum_{a} [J_a,J^a]=0$, meaning the $\lambda ^2$ term contributes nothing.
+
+The final term is the remaining $\lambda $ term. This term is
+\[
+  \frac{1}{2} \sum_{a} \lambda [[J^x,J_a],J^a](z)
+.\]
+This is a finite sum. Recall that by $[[J^x,J_a],J^a](z)$, we mean the field $Y([[J^x,J_a],J^a]_{-1} v_k,z)$. Since the state-field correspondence is linear, we can apply this identity that ChatGPT found:
+\[
+  \sum_{a} [[J^x,J_a],J^a] = 2 h^{\vee } J^x
+.\]
+Therefore the contribution of this term is $\lambda h^{\vee } J^x$. Putting it all together,
+\[
+  [J^x_{\lambda } S] = \lambda kJ^x(z) + \lambda h^{\vee } J^x(z) = (k+h^{\vee } )\lambda J^x(z)
+.\]
+Finally, since $T(z) = S(z) / (k+h^{\vee } )$, we obtain that
+\[
+  [J^x_\lambda T] = \lambda J^x(z)
+.\]
+
+Because we are using $T$ for the stress-energy tensor, we will let $\mathbf{T} $ denote the translation operator $[\mathbf{T} ,Y(a,z)] = \partial _z Y(a,z)$. Recall that
+\[
+  Y(a,z)b = e^{z \mathbf{T} } Y(b,-z)a
+.\]
+This will show that the $\lambda $-bracket is skew-symmetric in a sense. Observe that
+\[
+  e^{\lambda z} Y(a,z)b = \left( \sum_{j\geq 0} \frac{\lambda ^j z^j}{j!}  \right) \left( \sum_{n\in\mathbb{Z} } a_{(n)} b z^{-n-1}  \right) 
+.\]
+Observe that the residue of this expression is precisely
+\[
+  \mathrm{Res}_z \left( e^{\lambda z} Y(a,z)b \right) = \sum_{n\geq 0}\frac{\lambda ^n}{n!}  a_{(n)} b = [a_{\lambda } b],
+\]
+where we have used the $\lambda $-bracket for states (via the state-field correspondence). Now write
+\[
+  e^{\lambda z} Y(a,z)b = e^{\lambda z} e^{z \mathbf{T} } Y(b,-z)a = e^{(\lambda + \mathbf{T} )z} Y(b,-z)a
+.\]
+Taking residues and substituting $w=-z$,
+\[
+  [a_{\lambda }b]\mathrm{Res}_z e^{(\lambda +\mathbf{T} )z} Y(b,-z)a = - \mathrm{Res}_w e^{-(\lambda +\mathbf{T} )w} Y(b,w)a = -[b_{-\lambda -\mathbf{T} } a]
+.\]
+Now we take the state-field correspondence to obtain
+\[
+  [Y(a,z)_{\lambda } Y(b,z)] = -[Y(b,z)_{-\lambda - \partial _z} Y(a,z)]
+.\]
+We can now compute
+\[
+  [T_{\lambda } J^x] = -[J^x _{-\lambda -\partial _z} T] = -(-\lambda -\partial _z)J^x(z) = (\lambda + \partial _z)J^x(z)
+.\]
+Note that by linearity of the $\lambda $-bracket, this applies for all vectors. In particular, we also have $[T_{\lambda } J_x]=(\lambda +\partial _z)J_x(z)$.
+
+We now compute $[T_{\lambda } T]$. By definition, we have
+\[
+  [T_{\lambda } T] = \frac{1}{2(k+h^{\vee } )} \sum_{a=1}^{\dim \mathfrak{g} } [T_{\lambda } : J_a(z)J^a(z) : ]
+.\]
+By Wick's theorem,
+\[
+  = \frac{1}{2(k+h^{\vee } )} \sum_{a=1}^{\dim \mathfrak{g} } \left( : J_a(z) [T_{\lambda } J^a] : + : [T_{\lambda } J_a]J^a(z) : + \int_{0}^{\lambda } [[T_{\lambda } J_a]_{\mu } J^a] \,\mathrm{d} \mu  \right) 
+.\]
+We compute the first two terms of the sum:
+\[
+  \frac{1}{2(k+h^{\vee } )} \sum_{a=1}^{\dim \mathfrak{g} } : J_a(z)[T_{\lambda } J^a] : + : [T_{\lambda } J_a]J^a(z) : 
+\]
+\[
+  = \frac{1}{2(k+h^{\vee } )} \sum_{a=1}^{\dim \mathfrak{g} } \left(: J_a(z)(\lambda +\partial _z)J^a(z) : + : (\lambda + \partial _z)J_a(z)J^a(z) :\right)
+\]
+\[
+  =\frac{1}{2(k+h^{\vee } )} \sum_{a=1}^{\dim \mathfrak{g} } \lambda :J_a(z)J^a(z): + \lambda :J_a(z)J^a(z) : + : \partial_z J_a(z)J^a(z) : + : J_a(z) \partial _z J^a(z) :
+\]
+\[
+  = 2\lambda T(z) + \frac{1}{2(k+h^{\vee } )} \sum_{a=1}^{\dim \mathfrak{g} } : \partial _z J_a(z)J^a(z) : + : J_a(z) \partial _z J^a(z) : 
+\]
+\[
+  = 2\lambda T(z) + \frac{1}{2(k+h^{\vee } )} \sum_{a=1}^{\dim \mathfrak{g} } \partial _z : J_a(z)J^a(z)=2\lambda T(z) + \partial _z T(z)
+.\]
+As we've seen earlier, this computes the first two singular terms of the OPE. We now compute the integral. The bracket is
+\[
+  [[T_{\lambda } J_a]_{\mu } J^a] = [((\lambda +\partial _z)J_a)_{\mu } J^a]
+.\]
+
+We now identify one final property of $\lambda $-brackets. If $a(z),b(z)$ are fields, then
+\[
+  [(\partial_za)_{\lambda } b] = \sum_{n} \frac{\lambda ^n}{n!} (\partial _za)_{(n)} b
+.\]
+We have
+\[
+  \partial _za(z) = \sum_{n\in\mathbb{Z} } a_{(n)} \partial _z z^{-n-1} =\sum_{n\in\mathbb{Z} } (-n-1) a_{(n)} z^{-n-2} = \sum_{m=n+1} (-m)a_{m-1} z^{-m-1} 
+.\]
+Hence
+\[
+  [(\partial _za)_{\lambda } b] = \sum_{n} \frac{\lambda ^n}{n!} (-n)a_{(n-1)} b = \sum_{n} \frac{-\lambda ^n}{(n-1)!} a_{(n-1)} b = -\lambda [a_{\lambda } b]
+.\]
+Applying this here, we have
+\[
+  [((\lambda + \partial _z)J_a)_{\mu } J^a] = [\lambda J_{a \mu } J^a] + [\partial _z J_{a\mu } J^a]  = \lambda [J_{a\mu } J^a] - \mu [J_{a\mu } J^a]=(\lambda -\mu )[J_{a\mu } J^a]
+.\]
+Hence our integral term is
+\[
+  \frac{1}{2(k+h^{\vee } )} \int_{0}^{\lambda } (\lambda -\mu )\sum_{a} [J_{a\mu } J^a] \,\mathrm{d} \mu 
+.\]
+Earlier we computed
+\[
+  [J^a_{\lambda } J^b] = [J^a,J^b](z) + \lambda k (J^a,J^b) 
+.\]
+We would like to apply this here. Write
+\[
+  [J_{a\mu } J^a] = \sum_{b} g_{ab} [J^b_{\mu } J^a]= \sum_{b} g_{ab} \left( [J^b,J^a](z) + \mu k(J^b,J^a) \right) = \left[ \sum_{b} g_{ab} J^b,J^a \right] + \mu k \left( \sum_{b} g_{ab} J^b,J^a \right) 
+\]
+\[
+  =[J_a,J^a](z) + \mu k(J_a,J^a) = [J_a,J^a](z) + \mu k
+.\]
+Hence
+\[
+  \sum_{a} [J_{a\mu } J^a] = \sum_{a}\left([J_a,J^a](z) + \mu k\right) =\dim \mathfrak{g} \mu k,
+\]
+since we have seen previously that
+\[
+  \sum_{a} [J_a,J^a]=0
+.\]
+Thus
+\[
+  \frac{1}{2(k+h^{\vee } )} \int_{0}^{\lambda } (\lambda -\mu )\dim \mathfrak{g} \mu k \,\mathrm{d} \mu = \frac{1}{2(k+h^{\vee } )} \left.\left( \frac{\lambda k\mu ^2 \dim \mathfrak{g} }{2} - \frac{ k \mu ^3 \dim \mathfrak{g} }{3}  \right)\right|_{\mu =\lambda }  
+\]
+\[
+  =\frac{k \dim \mathfrak{g} }{2(k+h^{\vee } )} \left( \frac{\lambda ^3}{2} - \frac{\lambda ^3}{3}  \right) = \frac{\lambda ^3}{6} \frac{k \dim \mathfrak{g} }{2(k+h^{\vee } )} = \frac{k \dim \mathfrak{g} }{12(k+h^{\vee } )} \lambda ^3
+.\]
+Therefore
+\[
+  [T_{\lambda } T] = \partial _zT(z)+ 2\lambda T(z) + \frac{k \dim \mathfrak{g} }{12(k+h^{\vee } )} \lambda ^3 = \partial _zT(z) + 2\lambda T(z) + \frac{\lambda ^3}{3!}\frac{c}{2},
+\]
+where
+\[
+  c = \frac{k \dim \mathfrak{g} }{k+h^{\vee } } 
+.\]
+As seen earlier, this gives us exactly the singular OPE:
+\[
+  T(z)T(w) \sim \frac{\partial _wT(w)}{z-w} + \frac{2T(w)}{(z-w)^2} + \frac{c/2}{(z-w)^4} 
+.\]
+This is exactly the expansion we need for $T(z)$ to be a conformal field, hence $S / (k+h^{\vee } )$ is a conformal vector. 
+
+\subsection{Lattice VA}
+
+We now finally discuss the lattice vertex algebras.
+
+\begin{definition}\label{dfn:module-for-va}
+  Let $V$ be a vertex algebra. A \emph{$V$-module} is a vector space $M$ and an operation $Y_M : V \to \End M[[z^{\pm 1} ]]$ which assigns to each $A\in V$ a field
+  \[
+    Y_M(A,z) = \sum_{n\in\mathbb{Z} } A_{(n)} z^{-n-1} 
+  \]
+  on $M$ subject to the following axioms:
+  \begin{itemize}
+    \item $Y_M(|0\rangle,z) = \mathrm{id}_M$.
+    \item The three expansions $Y_M(A,z)Y_M(B,w)C$, $Y_M(B,w)Y_M(A,z)C$, and $Y_M(Y(A,z-w)B,w)C$ are expansions of the same thing.
+  \end{itemize}
+\end{definition}
+
+There is an evident notion of a graded module. One can show the expected things: all the fields are local, and $Y(TA,z)=\partial _zY(A,z)$.
+
+Let's start with an example of a lattice. In the Heisenberg algebra, the vacuum was killed by $b_0$. However, it is also natural to consider states $|\alpha \rangle,\alpha \in\mathbb{C} $ where the annihilation operator $b_0$ acts by an eigenvalue
+\[
+  b_0|\alpha \rangle = \alpha |\alpha \rangle
+.\]
+So we can consider the Fock module $\pi _{\lambda } $ for some $\lambda \in\mathbb{C} $, which is generated by a vector $|\lambda \rangle$ when viewed as a representation of $\pi $. We have actions
+\[
+  b_n|\lambda \rangle =0,\qquad n>0
+\]
+\[
+  b_0|\lambda \rangle = \lambda |\lambda \rangle
+,\]
+and the creation operators once again act freely on $|\lambda \rangle$ and the usual Heisenberg commutation relations hold (i.e. $b_n$ with $n>0$ acts by the derivation $\partial / \partial b_{-n} $). We obtain a Virasoro action on $\pi _{\lambda } $ in the same way as $\pi $, with
+\[
+  L_n = \frac{1}{2} \sum_{m\in\mathbb{Z} } : b_m b_{n-m} :,\qquad n\in\mathbb{Z} 
+\]
+and central charge $1$.
+
+It doesn't make a ton of sense to consider all the $\pi _{\lambda } $'s independently, so we often consider a direct sum over some $\mathbb{Z} $-indexed collection of $\lambda $'s. One choice is
+\[
+  V_{\sqrt{N} \mathbb{Z} } \coloneqq  \bigoplus_{m\in\mathbb{Z} } \pi _{m\sqrt{N} } 
+\]
+for a fixed positive integer $N$. This would inherit a conformal structure vai the vertex subalgebra $\pi _0 = \pi $. However, just taking the direct sum doesn't introduce any relations, so as a vertex algebra this would be kind of pointless. Hence, for every new state $|\lambda \rangle$, we introduce a new field $V_{\lambda } (z)=Y(|\lambda \rangle,z)$ which provides interaction terms between $\lambda $-states.
+
+Using the conformal structure, we can find $\left| |\lambda \rangle \right| =\lambda ^2/2$ and $T|\lambda \rangle = \lambda b_{-1} |\lambda \rangle$. By computing the OPE, we obtain
+\[
+  b(z)V_{\lambda } (z)=\frac{Y(b_0|\lambda \rangle,w)}{z-w} + : b(z)V_{\lambda } (w) : = \frac{\lambda V_{\lambda } (z)}{z-w} + : b(z)V_{\lambda } (w) :
+.\]
+This allows us to derive
+\[
+  [b_n,V_{\lambda } (z)] = \lambda z^{n} V_\lambda (z)
+.\]
+Through some work, an explicit formula for these fields can be found:
+\[
+  V_{\lambda } (z) = S_{\lambda } z^{\lambda b_0} \exp \left( -\lambda \sum_{n<0} \frac{b_n}{n} z^{-n}  \right) \exp \left(-\lambda \sum_{n>0} \frac{b_n}{n} z^{-n} \right),\qquad S_{\lambda }|\nu \rangle = c_{\lambda ,\nu } |\nu +\lambda \rangle
+.\]
+This ends up being a graded vertex superalgebra with $\pi _{m\sqrt{N} }$ having parity $m^2N\pmod{2}$. We can take $\lambda \in \frac{\sqrt{N} }{2} \mathbb{Z} $ and find that $\omega _{\lambda } $ is also conformal in this vertex algebra.
+
+There is a lot of interesting stuff here. For example, consider the free fermionic vertex superalgebra.
+
+\begin{definition}\label{dfn:clifford-algebra}
+  Let $V$ be a vector space, and $Q$ a quadratic form (meaning $Q(\lambda x)=\lambda ^2Q(x)$, i.e. $Q$ is a homogeneous polynomialof degree 2). The \emph{Clifford algebra} $\mathcal{C} l(V,Q)$ is the freest associative algebra containing $V$ modulo $x^2 = Q(x)$. Explicitly,
+  \[
+    \mathcal{C} l(V,Q) \cong T(V) / \left\langle x^2 - Q(x)1 \right\rangle 
+  \]
+  for $T(V)$ the tensor algebra.
+\end{definition}
+Let $\mathcal{C} l$ be the Clifford algebra of the vector space $\mathbb{C} ((t)) \oplus \mathbb{C} ((t))\dd t$ with inner product given by the residue pairing. Here recall that we define the quadratic form $Q(x) = \left\langle x,x \right\rangle $, and the Clifford algebra is the free associative algebra on $\mathbb{C} ((t))\oplus \mathbb{C} ((t))\dd t$ where $x^2 = Q(x)$. This has generators $\psi _n = t^n$ and $\psi ^*_n = t^{n-1} \dd t$ for any $n\in\mathbb{Z} $, and they satisfy the relations (here $[A,B]_+ = AB + BA$)
+\[
+  [\psi _n,\psi _m]_+ = [\psi _n^*,\psi _m^*]_+ = 0,\qquad [\psi _n,\psi _m^*]_+ = \delta _{n,-m}
+.\]
+Let $\Lambda $ be the \emph{fermionic Fock representation} of the Clifford algebra $\mathcal{C} l$, generated by a vector $|0\rangle$, where
+\[
+  \psi _n|0\rangle = 0,\, \forall n\geq 0,\qquad \psi _n^*|0\rangle = 0,\,n>0
+.\]
+Hence
+\[
+  \Lambda \cong \Lambda ^{\bullet} \left\langle \psi _n \right\rangle_{n<0} \otimes _{\mathbb{C} } \Lambda ^{\bullet} \left\langle \psi _n^* \right\rangle _{n\leq 0}|0\rangle,
+\]
+for $\Lambda ^{\bullet} $ the complex exterior algebra. Hence we have a basis of monomials
+\[
+  \psi _{n_1} \cdots \psi _{n_k} \psi _{m_1} ^* \cdots \psi _{m_l} ^*|0\rangle
+.\]
+This is a superspace by taking the parity to be $k+\ell \pmod{2}$. The anti-commutation relations make this fermionic: thinking of $\psi _{n} $ as a creation operator with $n<0$, we note that
+\[
+  \psi _n^2|0\rangle = \frac{1}{2} [\psi _n,\psi _n]_{+} |0\rangle = 0|0\rangle = 0
+.\]
+Hence no two fermions can occupy the same state at once, meaning Pauli's exclusion principle holds. One can prove the same with the $\psi ^*$'s.
+
+This forms a $\mathbb{Z} _{+} $-graded vertex superalgebra with
+\begin{enumerate}
+  \item vacuum $|0\rangle$;
+  \item Translation $T|0\rangle = 0$ and
+  \[
+    [T,\psi _n] = -n\psi _{n-1} ,\qquad [T,\psi _n^*] = -(n-1)\psi ^*_{n-1} 
+  .\]
+\item Vertex operators $Y(|0\rangle,z)=\mathrm{id} $,
+\[
+  Y(\psi _{-1} |0\rangle,z) = \psi (z) \coloneqq \sum_{n\in\mathbb{Z} } \psi _n z^{-n-1} ,\qquad Y(\psi _{0} ^*|0\rangle,z) = \psi ^*(z) \coloneqq \sum_{n\in\mathbb{Z} } \psi _n^* z^{-n} ,
+\]
+\[
+  Y(\psi _{n_1} \cdots \psi _{n_k} \psi _{m_1} ^* \cdots \psi _{m_l} ^*|0\rangle,z) 
+\]
+\[
+  = \prod_{i=1}^{k} \frac{1}{(-n_i-1)!} \prod_{j=1}^{l} \frac{1}{(-m_j)!} : \partial _z ^{-n_1-1} \psi (z) \cdots \partial_z ^{-n_k-1} \psi (z) \psi _z ^{-m_1} \psi ^*(z) \cdots \psi _z ^{-m_l} \psi ^*(z) :
+.\]
+\item $\mathbb{Z} _+$-gradation:
+\[
+  \left| \psi _{n_1} \cdots \psi _{n_k} \psi _{m_1} ^* \cdots \psi _{m_l} ^*|0\rangle \right| =-\sum_{i=1}^{k} n_i - \sum_{j=1}^{l} m_j
+.\]
+\end{enumerate}
+This conformal field theory is often called the $bc$-system, and the fields $\psi (z),\psi ^*(z)$ are often denoted $b(z)$ and $c(z)$. Interestingly, if we use the $\mathbb{Z} _+$-gradation on $V_{\mathbb{Z} } $ determined by $Y(\omega _{-1/2} ,z)$ rather than $\omega _0$, we obtain an isomorphism of vertex superalgebras $\Lambda \cong V_{\mathbb{Z} } $. 
+
+
+
+More generally, we can study lattice vertex algebras. Recall
+
+\begin{definition}\label{dfn:int-lattice}
+  A \emph{lattice} $L$ is a free abelian group. A lattice is \emph{integral} if it has a symmetric bilinear form $(-,-) : L\otimes _{\mathbb{Z} } L \to \mathbb{Z} $.
+\end{definition}
+
+Note that $\sqrt{N} \mathbb{Z} $ is a lattice. More generally, let $L$ be a lattice of finite rank together with a symmetric bilinear form $(-,-): L\otimes _{\mathbb{Z} } L \to \mathbb{Z} $ such that $(\lambda ,\lambda )>0$ for $\lambda \neq 0$. Set $\mathfrak{h} =L\otimes _{\mathbb{Z} } \mathbb{C} $; there is an induced bilinear form on $\mathfrak{h} $ defined by
+\[
+  (\lambda \otimes z,\mu \otimes w)_{\mathfrak{h} } =zw(\lambda ,\mu )
+.\]
+Let $\widehat{\mathfrak{h} } $ be the central extension
+\[
+  \begin{tikzcd}[row sep = 2.5em, column sep = 2.5em]
+  0 \ar[r] & \mathbb{C} \mathbf{1}  \ar[r] & \widehat{\mathfrak{h} }  \ar[r] & \mathfrak{h} ((t)) \ar[r] & 0
+\end{tikzcd}.
+\]
+The central extension has bracket
+\[
+  [A\otimes f(t),B\otimes g(t)] = -(A,B)\mathrm{Res} (fg'\dd t)\mathbf{1} 
+.\]
+This is called the \emph{Heisenberg algebra} associated to $\mathfrak{h} $ with form $(-,-)$. We can then define the Weyl algebra $\mathcal{H} _L$ as the (possibly completed) enveloping algebra modulo $\mathbf{1} =1$, which has generators $h_n = h \otimes t^n$ for any $h\in \mathfrak{h} $, $n\in\mathbb{Z} $ and relations
+\[
+  [h_n,g_m] = n(h,g)\delta _{n,-m} 
+.\]
+For any $\lambda \in \mathfrak{h} $, we then have a Fock representation $\pi _{\lambda } $ of $\mathcal{H} _{L} $ generated by $|\lambda \rangle$ in the way we expect:
+\[
+  h_{n>0} |\lambda \rangle = 0,\qquad h_0|\lambda \rangle = (\lambda,h) |\lambda \rangle
+.\]
+The Fock representation $\pi_0$ carries the expected Vertex algebra structure:
+\[
+  Y(h_{-1} |0 \rangle,z) = h(z) = \sum_{n\in\mathbb{Z} } h_n z^{-n-1} ,\qquad h\in \mathfrak{h} 
+.\]
+However, not all $\pi _{\lambda } $'s have a natural vertex algebra structure like this, so we form the graded vertex superalgebra
+\[
+  V_L \coloneqq \bigoplus_{\lambda \in L} \pi _{\lambda} 
+.\]
+Here we write $\pi _{\lambda } =\pi _{\lambda \otimes 1} $. Define a $\mathbb{Z} $-gradation
+\[
+  \left| h_n \right| =-n,\qquad \left| |\lambda \rangle \right| =\frac{(\lambda ,\lambda )}{2} 
+.\]
+Since $(-,-)$ is positive-definite, this gradation takes only nonnegative values. 

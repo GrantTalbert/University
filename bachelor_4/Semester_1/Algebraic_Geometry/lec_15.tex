@@ -1,0 +1,112 @@
+\lecture{15}{Thu 12 Nov 2026 11:05}{Morphisms of projective space}
+
+
+Recall the more productive way of defining $\mathcal{O}_{\mathbb{P}_k^n} $: the regular functions on $U\subseteq \mathbb{P} _k^n$ are maps $U\to k$ which are locally $f= g/h$, with $g,h\in k[x_0, \ldots , x_n] $ homogeneous of the same degree, and $h$ nonvanishing everywhere on $U$. A priori this seems different to the gluing definition, but by homogeneizing on each $U_i$, we can recover the gluing definition of $\mathcal{O}_{\mathbb{P} _k^n} $.
+
+So like for example,
+\[
+  f(x_0,x_1,x_2) = \frac{x_1 + x_2^2}{x_1^3 + x_2^2} 
+.\]
+The issues are that the numerator and denominator are not homogeneous AND not of the same degree. So we homogeneize: on $U_0$ for example, we have $x_0 =1$ up to rescaling, so this is equal to
+\[
+  f = \frac{x_0x_1+ x_2^2}{x_1^3 + x_2x_0^2} 
+.\]
+This homogeneizes it. We then make the numerator and denominator the same degree:
+\[
+  f = \frac{x_0 \left( x_0x_1 + x_2^2 \right) }{x_1^3 + x_2x_0^2} 
+.\]
+
+\begin{proposition}\label{prp:h} 
+If $X \subseteq \mathbb{P} ^n$ is a projective variety, and $f_0, \ldots , f_m \in S_d(X)$ a are elements of the homogeneous coordinate ring $S(X)$ of degree $d$, then $f : X \to \mathbb{P} ^m$ given by
+\[
+  f = [f_0, \ldots , f_m],\qquad x\mapsto [f_0(x), \ldots , f_m(x)]
+\]
+is a morphism.
+\end{proposition}
+
+For example, let $A\in \operatorname{GL} _{n+1} (k)$; we can then define an automorphism $\mathbb{P} ^{n} \to \mathbb{P} ^{n} $ by $x\mapsto Ax$. Indeed, entries of this map are homogeneous polynomials of degree 1:
+\[
+  (Ax)^i = \sum_{j} a_{ij} x^j
+.\]
+Hence each component is a homogeneous polynomial, meaning this is a morphism. Invertibility of $A$ implies it is an automorphism. It can be shown with additional tools that these are the \emph{only} automorphisms of projective space.
+
+\begin{example}[Projection from a point (special case of projection away from a subspace)]
+  Let $\pi_0 : \mathbb{P} ^n \to \mathbb{P} ^{n-1} $ be the projection $[x_0, \ldots , x_n] \mapsto [x_1, \ldots , x_n]$. This is evidently a projection, but is only defined for points $x\in \mathbb{P} ^{n} $ where $x_1, \ldots , x_n \neq 0$. Hence this is defined away from the point $[1,0, \ldots , 0]$. Intuitively, the hyperplane $H \subseteq \mathbb{P} ^n$ consisting of points $[0, x_1, \ldots , x_n]$ is just a copy of $\mathbb{P} ^{n-1}\cong H $. Pick a point $a\neq x\in \mathbb{P} ^n$, and draw a straight line from $[1,0, \ldots ,0]$ to $x$. We claim this intersects $H$ at a unique point, which turns out to be $\pi _0(x)$.
+
+  A line in projective space is a projective line $\mathbb{P} ^1$, so we are looking for a copy of $\mathbb{P} ^1$ going through $a\coloneqq [1,0, \ldots , 0]$ and $x$. Of course, this is parameterized as
+  \[
+    [s,t] = sa + tx = s[1, 0, \ldots ,0] + t[x_0, \ldots , x_n]
+  .\]
+  When $[s,t] = [1,0]$, then we recover $a$, and when $[s,t] = [0,1]$, we get $x$, so this makes sense. Now compute the intersection $\left\{ [s,t] \right\} \cap H$: the hyperplane $H$ requires $x_0 =0$, so we must set $s + tx_0=0$ since this is the first component of $sa+tx$. It follows that
+  \[
+    s + tx_0 = 0 \implies s=0 \implies t=1
+  .\]
+  Thus we obtain that the only point of intersection is
+  \[
+    [0, tx_1, \ldots , tx_n] = [0, x_1, \ldots , x_n] = \pi _0(x)
+  \]
+  by rescaling.
+\end{example}
+
+\begin{remark}
+  The choice of hyperplane here is arbitrary, and by acting some $A\in \operatorname{GL} _{n+1} (k)$ on $H$, we can obtain any hyperplane in $\mathbb{P} ^n$, meaning we can do this to any hyperplane. Being able to reduce the dimension using projections like this is very useful. For example, operations like this show that all projective curves (in the sense of algebraic curves) can be embedded into $\mathbb{P} ^3$.
+\end{remark}
+
+
+\begin{warning} 
+If $X \subseteq \mathbb{P} ^n$, $Y\subseteq \mathbb{P} ^m$ are projective varieties, then \emph{not} every morphism $X \to Y$ can be written as a tuple $(f_1, \ldots , f_m)$ of homogeneous polynomials.
+\end{warning}
+
+The issue has to do with the relations we impose on the homogeneous coordinate rings. However, for just normal projective space, the homogeneous coordinate rings are free graded $k$-algebras (on elements $x_i$ of degree 1), so we \emph{can} say something.
+
+\begin{exercise}[Gathmann 7.8]
+  Every morphism $f : \mathbb{P} ^n \to \mathbb{P} ^m$ can be written as a tuple $f = [f_0, \ldots , f_m]$ of homogeneous polynomials $f_i\in k[x_1, \ldots , x_n]_d$ of the same degree $d$.
+\end{exercise}
+
+Let's work through the simplest case of a map $f : \mathbb{P} ^1 \to \mathbb{P} ^1$. We will show $f=[f_0,f_1]$. Think of the codomain $\mathbb{P} ^1 = U_0 \cup U_1$ as being glued from affine patches, and define
+\[
+  V_i \coloneqq f^{-1} (U_i),\qquad i=0,1
+.\]
+We see that $V_0,V_1$ cover the domain $\mathbb{P} ^1$. If $V_0$ is empty, then everything is being sent to the point $[0,1]\in\mathbb{P} ^1$ at infinity, since this is the only point not in $U_0$, hence $f$ is the constant map $f=[0,1]$, hence it is clearly of this form. The same logic applies to $V_1$, so let's assume $V_0,V_1 \neq \varnothing $. Since $V_0 \neq \varnothing $, we can choose some affine distinguished open $D(h) \subseteq V_0$ for some homogeneous $h$. Restricting along $D(h)$ yields a map $D(h) \to U_0$. But these are affine varieties, and since $D(h)$ is a distinguished open, we can write $f = p / q$ as a quotient of polynomials. More precisely, we write $f = [1, p/q]$ on this open. But since $D(h) \subseteq \mathbb{P} ^1$, we can homogeneize: write $p,q$ as homogeneous polynomials of the same degree $d$, and cancel any common factors. Thus WLOG we may assume $p,q$ have no common factors.
+
+Consider the map $\widetilde{f} : \mathbb{P} ^1 \to \mathbb{P} ^1$ mapping $x\mapsto [p(x),q(x)]$. Since $p,q$ have no common factors, they cannot simultaneously vanish, hence this is a morphism. We argue $\widetilde{f} =f$.
+
+Recall that if $f,g : X \to Y$ are morphisms of prevarieties and $Y$ is a variety, then the locus where they agree (also called the equalizer) $\mathrm{Eq} (f,g) = \left\{ x \mid f(x)=g(x) \right\} $ is closed. Going back to projective space, we have that on $D(f)\subseteq f^{-1} (U_0)$, it follows that $q$ is nonzero, so
+\[
+  \widetilde{f}|_{D(f)}  = [1, p/q ] = f|_{D(f)} 
+.\]
+Hence $\widetilde{f} =f$ on $D(f)$. The domain $\mathbb{P} ^1$ is irreducible and $D(f)$ is open, so it must be dense. Hence $\overline{D(f)} =\mathbb{P} ^1$. Since $\widetilde{f} $ and $f$ agree on $D(f)$, they will agree on the closure, hence $\widetilde{f} =f$ everywhere. With extra bookkeeping, this argument generalizes to higher dimensions.
+
+\begin{remark}
+  The HUB system at BU sucks and is expensive.
+\end{remark}
+
+\begin{claim}
+  Projective varieties are varieties.
+\end{claim}
+  Projective varieties are prevarities, so it suffices to show a projective variety $X \subseteq \mathbb{P} ^n$ is separated. We must show the diagonal $\Delta _{X} \subseteq X\times X$ is closed. Recall that if $Y$ is a variety and $X \subseteq Y$ is closed, then $X$ is a variety. Since all projective varieties sit inside of projective space, it suffices to check $\mathbb{P} ^n$ is a variety.
+
+  On pset 5, we checked that $\mathbb{P} ^1$ is a variety. There is a strategy: writing $\mathbb{P} ^1 = U_0 \cup U_1$, we find that $\mathbb{P} ^1$ is covered by the four patches $\mathcal{U} =\left\{ U_0 \times U_0, U_0\times U_1,U_1\times U_0,U_1\times U_1 \right\}$. Since this is a finite cover, it suffices to show that for each element $U\in \mathcal{U} $ of the open cover, the intersection $U \cap \Delta _{\mathbb{P} ^1} $ is closed. To do this, you have to write down some equations. But for when $\mathbb{P} ^n$ has large $n$, writing down all the equations is more tedious, but it can be done.
+
+  There is a better strategy, however. Embed $\mathbb{P} ^n \times \mathbb{P} ^m$ into a higher dimensional projective space, and show that the image is closed. The diagonal can then be shown to be closed. This is known as the Segre embedding. Write the coordinate for $\mathbb{P} ^n$ as $[x_0, \ldots , x_n]$, and the coordinates for $\mathbb{P} ^m$ as $[y_0, \ldots ,y_m]$, and define
+  \[
+    N \coloneqq (n+1)(m=1) - 1
+  .\]
+  Coordinatize $\mathbb{P} ^N$ by tuples $[z_{ij} ]$ for $i=0, \ldots , n$ and $j=0, \ldots ,m$. Reorderings of variables are linear automorphisms of projective space, so the order of the $z_{ij} $'s doesn't matter. Define $f : \mathbb{P} ^n\times \mathbb{P} ^m \to \mathbb{P} ^N$ by mapping
+  \[
+    ([x_0, \ldots , x_n],[y_0, \ldots , y_n]) \mapsto [z_{ij} =x_iy_j]
+  .\]
+  This is well-defined: if I scale $x \to \lambda x$ and $y \to \mu y$, the image rescales as $z \to \lambda \mu z$:
+  \[
+    f(\lambda x,\mu y) = \lambda \mu f(x,y)
+  .\]
+  Additionally, we have to worry about zeroes. We must have at least one $x_i$ and $y_j$ nonzero at all points in projective space, so we always get at least one $z_{ij} =x_iy_j$ nonzero. In particular, $f$ is well-defined set theoretically.
+
+  \begin{proposition}\label{prp:owo}
+    With notation as above, the following holds.
+    \begin{enumerate}
+      \item $X = f(\mathbb{P} ^n \times \mathbb{P} ^m)$ is a projective variety $X = V_p(z_{ij} z_{k\ell } -z_{i\ell } z_{jk} )$.
+      \item $f : \mathbb{P} ^n \times \mathbb{P} ^m \to X$ is an isomorphism. In particular, products of projective space are projective varieties via the Segre embedding.
+    \end{enumerate}
+  \end{proposition}
+This will take time to prove, so we will do this next week.

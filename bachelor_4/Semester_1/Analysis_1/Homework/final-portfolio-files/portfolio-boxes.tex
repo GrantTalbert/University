@@ -1,0 +1,34 @@
+% Load after the portfolio's theorem declarations and refs-basic.tex.
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+\definecolor{PortfolioPine}{HTML}{365B4C}
+\definecolor{PortfolioUmber}{HTML}{8B5037}
+
+\newtcolorbox{portfoliobox}[1]{
+  enhanced, breakable,
+  colback=#1!4!white, colframe=#1!45!white,
+  boxrule=0.4pt, arc=1.2mm,
+  borderline west={2pt}{0pt}{#1},
+  boxsep=0pt, left=11pt, right=10pt, top=8pt, bottom=8pt,
+  before skip=10pt plus 2pt, after skip=10pt plus 2pt
+}
+
+% The portfolio defines "exercise". Use the heading "Problem" for its
+% required applications, on the same section counter as the other results.
+\declaretheorem[name=Problem,style=definition,sibling=definition]{portfolioproblem}
+\crefname{portfolioproblem}{problem}{problems}
+\Crefname{portfolioproblem}{Problem}{Problems}
+
+% The inner theorem owns the number, optional title, and reference type.
+\newcommand{\DeclarePortfolioBox}[3]{%
+  \NewDocumentEnvironment{#1}{o}
+    {\begin{portfoliobox}{#3}%
+     \IfNoValueTF{##1}{\begin{#2}}{\begin{#2}[##1]}}
+    {\end{#2}\end{portfoliobox}}%
+}
+\DeclarePortfolioBox{requiredtheorem}{theorem}{PortfolioPine}
+\DeclarePortfolioBox{requiredlemma}{lemma}{PortfolioPine}
+\DeclarePortfolioBox{requiredproposition}{proposition}{PortfolioPine}
+\DeclarePortfolioBox{requiredcorollary}{corollary}{PortfolioPine}
+\DeclarePortfolioBox{requiredproblem}{portfolioproblem}{PortfolioUmber}

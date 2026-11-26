@@ -1,0 +1,141 @@
+\chapter{Continuity}
+\section{Continuous functions on $\mathbb{R} $}
+
+\subsection{Subsets of the real line}
+
+The main result here is Heine-Borel. In this section I can prove sequential compactness iff compactness in metric spaces, verify $\mathbb{R} $ is a metric space, then use Heine-Borel to analyze closed and compact sets.
+
+
+\subsection{Topology, revisited}
+
+In this section, the word \emph{space} will be reserved for a topological space. We will develop the notion of continuity of maps between spaces, and will establish some basic constructions in the category $\Top $ of spaces. We will conclude with a discussion of $G$-invariant bases of points, which will be useful when discussing differentiation.
+
+
+
+
+
+
+
+
+
+
+
+
+
+\begin{definition}\label{dfn:topological-group}
+  A \emph{topological group} is a group $G$ together with a topology on $G$ such that addition $+: G\times G \to G$ and inversion $i : G \to G$ are continuous.
+\end{definition}
+
+Topological groups are important for variety of reasons. We will be interested in using the group structure to cook up topologies on that group which are invariant in a particular sense. To see what we meal, we will start by defining continuous $G$-actions.
+
+\begin{definition}\label{dfn:G-action}
+  Let $X$ be a topological space and $G$ a group. A \emph{continuous $G$-action} on $X$ is a collection of continuous maps $T_g : X \to X$ for all $g\in G$ such that the following axioms are satisfied.
+  \begin{enumerate}
+    \item If $e\in G$ is the identity, then $T_e=1$ is the identity map.
+    \item If $g,h\in G$, then $T_g \circ T_h = T_{gh} $.
+  \end{enumerate}
+  If $X$ is a topological space which comes with a $G$-action for some group $G$, then we will call $X$ a \emph{$G$-space}.
+\end{definition}
+
+\begin{remark}
+  This definition works fine if $G$ is not topological, and we will exploit this fact later. If $G$ is a topological group and the map $G\times X \to X$ given by $(g,x)\mapsto T_gx$ is continuous, then it can be proven that the $G$-action is equivalent to a continuous map $T : G \to C^0(X,X)$, where continuous maps are given the compact-open topology. 
+\end{remark}
+
+\begin{example}
+  Let $G$ be a topological group. Then Cayley's theorem yields a continuous $G$-action of $G$ on itself by $T_gh = gh$. The axioms of \cref{dfn:G-action} are evidently satisfied, so it suffices to show this action is continuous. Indeed, we may view $T_g$ as the composite
+  \[
+    \begin{tikzcd}[row sep = 2.5em, column sep = 2.5em]
+    G \ar[hook, r]  & \left\{ h \right\} \times G \ar[hook, r]  & G\times G \ar[" \mu  ", r]  & G,
+  \end{tikzcd}
+  \]
+  where $\mu $ is multiplication, and the hooked arrows are the evident inclusion maps. Since inclusions are continuous by \cref{TODO} and multiplication is continuous by hypothesis (since $G$ is a topological group), we see that this is a composite of continuous maps, hence continuous.
+\end{example}
+
+We will be using $G$-actions to control the behavior of bases (of points) of spaces. We begin by introducing some terminology and notation. Let $X$ be a $G$-space, and let $U\subseteq X$. For all $g\in G$, define the set
+\[
+  T_gU  \coloneqq \left\{ T_gx\mid x\in U \right\} 
+.\]
+Similarly, if $\mathcal{U} $ is a family of subsets of $X$, define
+\[
+  T_g\mathcal{U} \coloneqq \left\{ T_gU \subseteq X \mid U\in \mathcal{U}  \right\} 
+.\]
+
+\begin{definition}\label{dfn:G-space}
+  Let $X$ be a $G$-space. A \emph{$G$-invariant basis} $\mathcal{B} $ of $X$ is a basis for the topology such that for all $g\in G$, we have $T_g\mathcal{B} =\mathcal{B} $. If $\mathcal{B} _*$ is a basis of points for the topology, then we say $\mathcal{B} _*$ is a \emph{$G$-equivariant basis of points} if for all $x\in X$ and all $g\in G$, we have
+  \[
+    T_g\mathcal{B} _x = \mathcal{B} _{T_gx} 
+  .\]
+\end{definition}
+
+\begin{definition}\label{dfn:G-basis}
+  Let $X$ be a $G$-space. A \emph{$G$-basis} of $X$ is a set $\mathcal{B} ^G$ of open sets such that the set
+  \[
+    \bigcup_{g\in G} T_g\mathcal{B}^G = \left\{ T_gG \mid g\in G\text{ and } B\in \mathcal{B} ^G \right\} 
+  \]
+  is a basis for the topology on $X$. Similarly, a \emph{$G$-basis of points} is a collection $\mathcal{B} _*^G$ of bases at each point $x\in X$ such that
+  \[
+    \mathcal{B} _x \coloneqq \bigcup_{g\in G} T_g\mathcal{B}_{T_{g^{-1} } x}^G = \left\{ T_gB \mid B\in \mathcal{B}_{T_{g^{-1} } x}^G\text{ and } g\in G \right\} 
+  \]
+  yields a basis of points $\mathcal{B} _* = \left\{ \mathcal{B} _x \right\}_{x\in X} $.
+\end{definition}
+
+Note that we use similar terminology for $G$-bases and $G$-invariant/equivariant bases, however these are very different things. A $G$-basis generates the topology under both $G$-actions and unions, whereas a $G$-invariant/equivariant basis is simply a normal basis that plays nicely with the $G$-action. Our main two theorems are as follows.
+
+\begin{theorem}\label{thm:G-basis-construction}
+  Let $X$ be a set and $G$ a group. Let $\mathcal{B} ^G$ be a collection of subsets of $X$. Define
+  \[
+    \mathcal{B} \coloneqq \bigcup_{g\in G} T_g\mathcal{B}^G
+  .\]
+  Then $\mathcal{B} $ is a basis (and $\mathcal{B} ^G$ is thus a $G$-basis) \emph{if and only if} the following two properties are satisfied:
+  \begin{enumerate}
+    \item For all $x\in X$, there is some $B\in \mathcal{B} ^G$ such that $\operatorname{Orb}_G(x) \cap B \neq \varnothing $. Here
+    \[
+      \operatorname{Orb} _G(x) = \left\{ T_gx \mid g\in G \right\} 
+    \]
+    is the \emph{orbit} of $x$.
+  \item For every $U,V\in \mathcal{B} ^G$, $g\in G$, and $x\in U \cap T_gV$, there exists $W\in \mathcal{B} ^G$ and $h\in G$ such that
+  \[
+    x\in T_hW \subseteq U \cap T_gV
+  .\]
+  \end{enumerate}
+\end{theorem}
+\begin{proof}
+  ($\implies $) Let $\mathcal{B} $ be a basis.
+
+  (1) By \cref{lma:basis-property}, for all $x\in X$, there is some $B\in \mathcal{B} $ with $x\in B$. But $B = T_g \widetilde{B} $ for some $g\in G$ and $\widetilde{B} \in \mathcal{B} ^G$. Since $x\in T_g \widetilde{B} $, we have
+  \[
+    T_{g^{-1} } x \in T_{g^{-1} } T_g \widetilde{B} = \widetilde{B} 
+  .\]
+  But since $T_{g^{-1} } x\in \operatorname{Orb}_G(x)$, we have $\operatorname{Orb} _G(x) \cap \widetilde{B} \neq \varnothing $. Thus (1) is satisfied.
+
+  (2) Let $U,V\in \mathcal{B} ^G$, $g\in G$, and $x\in U \cap T_gV$. Note that since $T_e=1$, we have $T_e\mathcal{B} ^G = \mathcal{B} ^G \subseteq \mathcal{B} $, hence $U\in \mathcal{B} $. Thus $U,T_gV\in \mathcal{B} $, and since $\mathcal{B} $ is a basis, by \cref{lma:basis-property} we can find $W'\in \mathcal{B} $ with
+  \[
+    x\in W' \subseteq U \cap T_gV
+  .\]
+  But $W'\in \mathcal{B} $ if and only if $W' = T_hW$ for some $h\in G$ and $W\in \mathcal{B} ^G$, so (2) is proven.
+
+  ($\impliedby $) Let $\mathcal{B} ^G$ satisfy the given properties. We use \cref{prp:basis-generate-topology} part (2) to prove $\mathcal{B} $ is a basis. First we show $\mathcal{B} $ covers $X$. If $x\in X$, then there is some $B\in \mathcal{B} ^G$ with $\operatorname{Orb}_G(x) \cap B \neq \varnothing $. Hence we can find some $g\in G$ such that $T_gx\in B$. It follows that $x\in T_{g^{-1} } B$ by the same logic applied previously, hence $x\in T_{g^{-1} } B\in \mathcal{B} $.
+
+  Now let $U,V\in \mathcal{B} $ and $x\in U \cap V$. We must find some $W\in \mathcal{B} $ with $x\in W \subseteq U \cap V$. Indeed, we can write $U = T_gU'$ for some $g\in G$ and $U'\in \mathcal{B} ^G$, hence we have
+  \[
+    T_{g^{-1} } x\in T_{g^{-1} } (T_gU' \cap V) = T_{g^{-1} } T_gU' \cap T_{g^{-1} } V,
+  \]
+  where the final equality is a simple consequence of unraveling definitions. Using $T_{g^{-1} } T_g=1$, we have
+  \[
+    T_{g^{-1} x} \in U' \cap T_{g^{-1} } V,
+  \]
+  and by property (2) we can find $h\in G$ and $W\in \mathcal{B} ^G$ with
+  \[
+    T_{g^{-1} } x\in T_hW \subseteq U' \cap T_{g^{-1} } V
+  .\]
+  Translating again yields
+  \[
+    x\in T_{gh} W \subseteq T_gU' \cap V = U \cap V
+  .\]
+  Since $gh\in G$, we have $T_{gh} W\in \mathcal{B} $, so $\mathcal{B} $ is a basis.
+\end{proof}
+
+\begin{theorem}\label{thm:G-basis-of-points-construction}
+  Let $X$ be a set and $G$ be a group acting on $X$. Let $\mathcal{B} _*^G = \left\{ \mathcal{B} _x^G \right\}_{x\in X} $ be a collection of families of subsets of $X$ such that for all $B\in \mathcal{B} _x^G$, we have $x\in B$. Then $\mathcal{B} _*^G$ is a $G$-basis of points for $X$ \emph{if and only if} 
+\end{theorem}
+

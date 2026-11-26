@@ -1,0 +1,49 @@
+\lecture{7}{Thu 15 Oct 2026 10:19}{$\Delta $-homology}
+
+\begin{proposition}\label{prp:chains-on-path-components}
+  Let $X$ be a space, $R$ a ring, and $\pi _0(X) = \left\{ X_\alpha  \right\}_{\alpha \in A} $ its path components. Then
+  \[
+    H_{\bullet} (X;R) \cong \bigoplus_{\alpha \in A} H_{\bullet} (X_\alpha ;R)
+  .\]
+\end{proposition}
+\begin{proof}
+  A singular simplex is path-connected, hence so is its image. Hence $\sigma : \Delta ^n \to X$ always factors through a unique path component $\sigma : \Delta ^n \to X_\alpha $, hence we can write
+  \[
+    C_{\bullet} (X;R) \cong \bigoplus_{\alpha \in A} C_{\bullet} (X_\alpha ;R)
+  \]
+  as graded $R$-modules. Universality decomposes $\partial $ into $\bigoplus_{\alpha } \partial _\alpha$ in an evident way. Functoriality of homology concludes.
+\end{proof}
+\begin{proposition}\label{prp:chains-colimits}
+  Let $X$ be a space, $R$ a ring, and $F : \mathcal{J}  \to \Top $ a functor. Then
+  \[
+    C_{\bullet} (\colim F;R) \cong \colim C_{\bullet} (F;R)
+  .\]
+\end{proposition}
+\begin{proof}
+  The singular set is left-adjoint. The unnormalized Moore complex is left-adjoint.
+\end{proof}
+
+\begin{proposition}\label{prp:nonempty-path-connected}
+  If $X$ is nonempty and path-connected, then $H_0(X;R)\cong R$.
+\end{proposition}
+\begin{proof}
+  Since $\Delta ^0\cong *$ is a point, $C_0(X;R) \cong R[X]$ is the free $R$-module on the points of $X$. Let $x,y\in X$. Then there is some $\sigma : \Delta ^1 \to X$ which is a path from $x$ to $y$, since $x$ is path-connected, hence $\partial \sigma =y-x$. Thus we have
+  \[
+    \Im \partial \cong \left\langle y-x\mid x,y\in X \right\rangle
+  .\]
+  This identifies all points in $X$ to the same point, so we see that the 0th homology is simply $R[X]$ modulo all points in $X$ being identified to a single point, which we call $*$. Hence
+  \[
+    H_{\bullet} (X;R) \cong R[*] \cong R
+  .\]
+\end{proof}
+\begin{corollary}\label{cor:chains-on-point}
+  For all $n\geq 0$, if $*$ is a point, then $H_n(*;R)\cong 0$. Additionally, $H_0(*;R)\cong R$.
+\end{corollary}
+\begin{proof}
+  By \cref{prp:nonempty-path-connected}, we have $H_0(*;R)\cong R$. Let $n\geq 1$. Then since $*$ is terminal in $\Top $, the only $n$- and $(n+1)$-simplicies in $*$ are the constant maps. Hence $C_n(*;R) \cong R[*]\cong R$ and $C_{n+1} (*;R) \cong R[*]\cong R$. Since all faces of these simplicies are the same, if $n+1$ is even and $\sigma $ is an $(n+1)$-simplex, then $\partial \sigma $ is an alternating sum over an even number of terms $d_i\sigma $, hence $\partial \sigma =0$. Similarly, maps odd to even are isomorphisms, since one always recovers the unique simplex from an odd alternating sum. Thus the complex is exact in $n\geq 1$.
+\end{proof}
+
+\begin{proposition}\label{prp:h1-abelianization-pi1}
+  For any path-connected space $X$, $H_1(X;\mathbb{Z} )$ is the abelianization of $\pi _1(X)$.
+\end{proposition}
+

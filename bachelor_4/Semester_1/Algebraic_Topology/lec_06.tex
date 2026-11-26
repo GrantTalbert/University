@@ -1,0 +1,184 @@
+\lecture{6}{Thu 08 Oct 2026 09:30}{$\Delta $-complexes and their homology groups}
+
+Recall that given a surface $\Sigma _g$ of genus $g$, if we triangulate $\Sigma _g$, then the number of vertices minus the number of edges plus the number of faces ($V-E+F$) is always $2-2g$. This number is called the \emph{Euler characteristic}. We can generalize this. A $\Delta $-complex is like a triangulation of a space, and it has an associated homology theory.
+
+\begin{definition}\label{dfn:simplex}
+  An $n$-simplex in $\mathbb{R} ^n$ is the smallest convex set containing $n+1$ points $v_0, \ldots , v_n$ such that $\left\{ v_i - v_0 \mid i\geq 1 \right\} $ is linearly independent. We denote the $n$-simplex by $[v_0, \ldots , v_n]$, and the $v_i$'s are the \emph{vertices} of the simplex.
+\end{definition}
+
+\begin{definition}\label{dfn:standard-simplex}
+  The \emph{standard} $n$-simplex $\Delta ^n \subseteq \mathbb{R} ^{n+1} $ consists of tuples $(t_0, \ldots , t_n)$ such that $\sum_{i} t_i = 1$. This is also sometimes denoted $\left| \Delta ^n \right| $. We will use these notations interchangeably, \emph{unless} it becomes important to deal with simplicial sets, at which time we will always use the notation $\left| \Delta ^n \right| $.
+\end{definition}
+
+\begin{definition}\label{dfn:baryocentric}
+  Let $[v_0, \ldots , v_n]$ be an $n$-simplex. There is a natural map $\mu : \Delta ^n \to [v_0, \ldots , v_n]$ via
+\[
+  (t_0, \ldots , t_n) \mapsto \sum_{i} t_iv_i
+.\]
+We call the coordinates $(t_0, \ldots , t_n)$ for $[v_0, \ldots , v_n]$ the \emph{baryocentric coordinates} of this simplex. For nondegenerate simplicies, this should be a homeomorphism.
+\end{definition}
+
+Note that simplicies carry the datum of ordered vertices.
+
+\begin{definition}\label{dfn:face-boundary}
+  Given an $n$-simplex $[v_0, \ldots , v_n]$, the $i$th face, which I denote by $\partial _i [v_0, \ldots , v_n]$, is the ($n-1$)-simplex spanned by $[v_0, \ldots , \widehat{v} _i, \ldots , v_n]$. The \emph{boundary} $\partial [v_0, \ldots , v_n]$ is the union of all faces.
+\end{definition}
+
+
+\begin{definition}\label{dfn:delta-complex}
+  Let $X$ be a space. A \emph{$\Delta $-complex} on $X$ is a collection of continuous maps
+  \[
+    S = \left\{ \sigma _\alpha : \Delta ^{n_\alpha }  \to X \right\} _{\alpha \in A} 
+  \]
+  that satisfy the following properties.
+  \begin{enumerate}
+    \item The restriction $\sigma_\alpha | \overset{\circ}{\Delta^{n_\alpha }} $ is injective and each point of $X$ is in the image of at least one of these restrictions.
+    \item For all $i$ and all $\alpha $, the restriction $\sigma _\alpha |\partial _i\Delta ^{n_\alpha } $ is one of the maps (where we identify $\Delta ^{n_\alpha -1} \cong \partial _i \Delta ^{n_\alpha }$ via the $i$th coface).
+    \item A set $A\subseteq X$ is open iff $\sigma _\alpha ^{-1} (A)$ is open in $\Delta ^{n_\alpha } $ for all $\sigma _\alpha $.
+  \end{enumerate}
+\end{definition}
+
+
+\begin{remark}
+  A $\Delta $-complex can algebraically be viewed as a \emph{semisimplicial set}, which is simply a functor $S : \boldsymbol{\Delta} ^{\mathrm{op}} _{\mathrm{inj} }  \to \Set $, for $\boldsymbol{\Delta}_{\mathrm{inj} } $ the subcategory of $\boldsymbol{\Delta} $ where morphisms are precisely the injective maps. Hence every simplicial set has a 
+\end{remark}
+
+\begin{construction}
+  Let $S$ be a $\Delta $-complex on $X$. Define a simplicial set $S_{\bullet} $ by taking all $\sigma _\alpha : \Delta ^{k_\alpha }  \to X$ such that $k_\alpha =n$ to be $n$-simplicies. We will add more $n$-simplicies later. Define the face of $\sigma _\alpha $ to be $\sigma _\alpha |\partial _i\Delta ^{n_\alpha } $, identified along the $i$th coface. To obtain degeneracies, we freely add degenerate simplicies.
+
+  This construction has an interesting formalization. If $S : \boldsymbol{\Delta} ^{\mathrm{op}} _{\mathrm{inj} }  \to \Set $, then $S_{\bullet} \cong \Lan_{i} S$, for $i : \boldsymbol{\Delta} ^{\mathrm{op}} _{\mathrm{inj} } \subseteq \boldsymbol{\Delta} ^{\mathrm{op}} $ the inclusion. A more concete definition is as follows. If $K$ is a semisimplicial set, define the \emph{free simplicial set}
+  \[
+    F(K)_n \coloneqq \coprod_{k=0} ^n K_k \times \mathrm{Surj}_{\boldsymbol{\Delta} } ([n],[k])
+  \]
+  for $\operatorname{Surj}_{\boldsymbol{\Delta} }([n],[k]) \subseteq \boldsymbol{\Delta} ([n],[k])$ given by surjective maps. Hence an $n$-simplex is a pair $(\sigma ,\alpha )$ for $\alpha : [n] \to [k]$ and $\sigma $ a $k$-simplex in $K_k$. We think of $\sigma $ as being a degenerate $n$-simplex. If $\alpha : [n] \to [n]$, then $\sigma \in K_n$, so we think of $\sigma $ as not actually being degenerate. Degeneracies act by $s_i(\sigma ,\alpha ) = (\sigma ,s_i\alpha )$ (Surj is a subfunctor of Hom). The faces are slightly more complex. Given a map $\theta $, use the epi-mono factorization $\alpha \circ \theta =\gamma \circ \beta $. Then $\beta $ is epi and $\gamma $ is mono, so define $\theta ^*(\sigma ,\alpha ) = (\gamma ^*\sigma ,\beta ^*\alpha )$ for $\gamma ^*$ the action of the mono map $\gamma $ on $\sigma $ in the semisimplicial set $S$, and $\beta ^*$ simply precomposition. In the case of $\theta ^* = d_i$, we have $d_i(\sigma ,\alpha ) = (\gamma ^*\sigma ,\alpha \circ \beta )$ where $\alpha \circ d^i = \gamma \circ \beta $.
+
+  Importantly, the realization $\left| F(K) \right| \cong \left| K \right| $, where the realization of a semisimplicial complex is simply quotienting by faces and not degeneracies. Hence we can define $S_{\bullet} \coloneqq F(S)$. 
+\end{construction}
+
+\begin{construction}
+  Suppose we have a simplicial set $S_{\bullet} $. We can also obtain a $\Delta $-complex $S$ out of it via the restriction functor $U : S_{\bullet} \mapsto S_{\bullet} |\boldsymbol{\Delta} ^{\mathrm{op}} _{\mathrm{inj} } $ which simply forgets the degeneracy maps, but it doesn't remove degenerate simplicies. This causes issues with the realization, since these degenerate simplicies don't end up being geometrically degenerate without a quotient by degeneracy maps. In fact, we \emph{cannot} generally discard degenerate simplicies of a simplicial set, critically because a face of a nondegenerate simplex of an arbitrary simplicial set \emph{can still be degenerate}. Hence we only have an adjunction
+  \[
+    F \dashv U : \sSet  \to \mathrm{s} \sSet = \text{semisimplicial sets}
+  .\]
+  However, this adjunction \emph{is} an equivalence as $\infty $-categories. 
+
+
+  One useful fact is that if $S_{\bullet} $ is a simplicial set, then the counit $\varepsilon : F(U(S_{\bullet} )) \to S_{\bullet} $ identifies the formally added degeneracies with the degeneracies of $S_{\bullet} $.
+\end{construction}
+
+The adjunction $F\dashv U$ has homotopical implications. We will show that there are equivalences of $\infty $-categories $\sSet \cong \mathrm{s} \sSet \cong \mathcal{S} $. However, $\mathrm{s} \sSet $ does not have a nice model structure with the proper notion of weak equivalence, so we cannot view this as a Quillen equivalence. Thus we must introduce an $\infty $-category structure on $\mathrm{s} \sSet $.
+
+Define a weak equivalence $S\to T$ of semisimplicial sets to be a map which yields a weak homotopy equivalence $\left| S \right| \to \left| T \right| $ on realizations. Then it turns out that the unit $\eta : 1 \Rightarrow UF$ and the counit $\varepsilon : FU \Rightarrow 1$ are natural weak equivalences. Hence $\left| \eta  \right| : \left| 1 \right|  \Rightarrow \left| FU \right| $ is a weak equivalence. Hence we expect that there should be an equivalence $\mathbf{L} F \dashv \mathbf{R} U$ at the level of $\infty $-categories.
+
+To localize $\mathrm{s} \sSet $ as an $\infty $-category, we first note that it is a homotopical category with weak equivalences as described above. Unfortunately, $\mathrm{s} \sSet $ is not a $\sSet $-category in any meaninful way, but naively taking the nerve would kill homotopical information. We want to take a homotopy coherent nerve, but we must first localize as a $\sSet $-category. There is a process known as the Dwyer-Kan localization which does exactly this for homotopical categories.
+
+\begin{definition}\label{dfn:dwyer-kan}
+  Let $(\mathcal{C} ,\mathcal{W} )$ be a homotopical category, and $\Ho \mathcal{C} $ its 1-categorical localization. The \emph{Dwyer-Kan localization}, denoted $L^H(\mathcal{C} ,\mathcal{W} )$, is the $\sSet $-category with the same objects, and mapping spaces $L^H(\mathcal{C} ,\mathcal{W} )(x,y)$ given by simplicial sets defined as follows. An $n$-simplex is a diagram
+\[
+\begin{array}{ccccccccc}
+X &\xleftarrow{\sim}& A_{0,1}&\longrightarrow&A_{0,2}&\xleftarrow{\sim}&\cdots&\longrightarrow&Y\\
+\Vert &&\downarrow\sim&&\downarrow\sim&&&&\Vert\\
+X &\xleftarrow{\sim}& A_{1,1}&\longrightarrow&A_{1,2}&\xleftarrow{\sim}&\cdots&\longrightarrow&Y\\
+\Vert &&\downarrow\sim&&\downarrow\sim&&&&\Vert\\
+\vdots&&\vdots&&\vdots&&&&\vdots\\
+\Vert&&\downarrow\sim&&\downarrow\sim&&&&\Vert\\
+X &\xleftarrow{\sim}& A_{n,1}&\longrightarrow&A_{n,2}&\xleftarrow{\sim}&\cdots&\longrightarrow&Y.
+\end{array}
+\]
+where each row is a zig zag where the only maps going backwards are weak equivalences, and each individual square commutes (hence the diagram commutes). Faces are given by deleting the $i$th row and composing maps along the $i$th column, and degeneracies are given by adding in the identity map. This particular way of defining the Dwyer-Kan localization is also known as the \emph{Hammock localization}.
+\end{definition}
+
+We define the $\infty $-categorical structure on $\mathrm{s} \sSet $ by taking the homotopy coherent nerve of its Dwyer-Kan localization:
+\[
+  \mathrm{s} \sSet _{\infty } \coloneqq \mathrm{N}_h(F^H(\mathrm{s} \sSet ,\mathcal{W} ))
+.\]
+To make the equivalence clear, we can define the $\infty $-categorical localization of $\sSet $ as $\mathrm{N} _h(RF^H(\sSet ,\mathcal{W} ))$ for $R$ some fibrant replacement in Bergner's model structure for $\sSet $. It should be clear that the natural weak equivalences $\varepsilon ,\eta $ now yield equivalences of simplicial categories, and thus pass to an equivalence of $\infty $-categories.
+
+The only nontrivial thing is showing that $\mathrm{N} _h(RF^H(\sSet ,\mathcal{W} ))$ recovers the same $\infty $-category as the usual localization, i.e. the $\infty $-category $\mathcal{S} \coloneqq \mathrm{N} _h(\mathcal{K} \mathrm{an} )$ of spaces. Note that $\mathcal{K} \mathrm{an} \simeq \sSet $ as 1-categories due to standard model category theory and Quillen's model structure for $\sSet $. The remainder of this is simply a theorem of Dwyer and Kan: if $\mathcal{M} $ is a simplicial model category, then the usual derived mapping spaces, i.e. $\mathcal{M} (Q(x),R(y))$, agree up to natural equivalence with those of the Hammock localization. Hence $L^H(\mathcal{K} \mathrm{an} ) \simeq \mathcal{K} \mathrm{an} $, since $\mathcal{K} \mathrm{an} $ is the cofibrant and fibrant subcategory of $\sSet $. The statement now follows.
+
+Hence although simplicial sets are homotopically better behaved, it still makes sense to consider $\Delta $-complexes when considering the homotopy type of a space. The main usefulness of them is their lack of degenerate simplicies, so homology is easier to construct.
+
+\begin{definition}\label{dfn:unnormalized-chains}
+  Let $S $ be a (semi)simplicial abelian group. Then the \emph{unnormalized chains} of $S $, denoted $C_{\bullet} (S)$, and also called the \emph{unnormalized Moore complex} of $S$, have differential $\partial : S_n \to S_{n-1} $ given by
+  \[
+    \partial (\sigma )=\sum_{i=0}^{n} (-1)^i d_i(\sigma )
+  .\]
+  The structure $(C_{\bullet} (S),\partial )$ is a chain complex valued in abelian groups and concentrated in nonnegative degree.
+\end{definition}
+
+\Cref{dfn:unnormalized-chains} generalizes greatly. Given a ring $R$ and a (semi)simplicial $R$-module $S$, the same construction yields a chain complex $C_{\bullet} (S)$ valued in $R$-modules. One can even take $R$ to be a graded ring and $S$ to be a (differential) graded $R$-module. Note that $\partial $ must be a morphism in this category, so it preserves homogeneous degree. In fact, given any abelian category $\mathcal{A} $ and any (semi)simplicial object $S$ in $\mathcal{A} $, we compute
+\[
+  \partial ^2 = \left( \sum_{i=0}^{n} (-1)^i d_i \right) \circ \left( \sum_{i=0}^{n+1} (-1)^i d_i \right) = \sum_{i=0}^{n} \sum_{j=0}^{n+1} (-1)^i(-1)^j d_i \circ d_j = \sum_{i=0}^{n} \sum_{j=0}^{n+1} (-1)^{i+j} d_i \circ d_j
+.\]
+If $i<j$, then the simplicial identities yield $d_i \circ d_j = d_{j-1} \circ d_i$. Thus this equals
+\[
+  = \sum_{i=0}^{n} \left( \sum_{i < j \leq n+1} (-1)^{i+j} d_{j-1} \circ d_i  + \sum_{0\leq j \leq i} (-1)^{i+j} d_i \circ d_j\right) 
+.\]
+Stuff will now cancel. Let's use different indicies to make this clearer:
+\[
+  = \sum_{i=0}^{n} \sum_{i < j \leq n+1} (-1)^{i+j} d_{j-1} \circ d_i + \sum_{j=0}^{n} \sum_{0 \leq i \leq j} (-1)^{i+j} d_j \circ d_i 
+\]
+\[
+  = \sum_{i=0}^{n} \sum_{i \leq j \leq n} (-1)^{i+(j+1)} d_j \circ d_i + \sum_{j=0}^{n} \sum_{0\leq i\leq j} (-1)^{i+j} d_j\circ d_i
+\]
+\[
+  =-\sum_{i=0}^{n} \sum_{i\leq j\leq n} (-1)^{i+j} d_j\circ d_i + \sum_{j=0}^{n} \sum_{0\leq i\leq j} (-1)^{i+j} d_j\circ d_i
+.\]
+It suffices to show that these two sums are the same (ignoring the leading minus sign for the first one). It is actually easier to prove this for any set $\left\{ a_{ij}  \right\} _{i,j=0} ^{n} $ of elements of an abelian group, since notationally $a_{ij} $ is easier to work with than $d_j\circ d_i$.
+\begin{claim}
+  For any $\left\{ a_{ij}  \right\} _{i,j=0}^n$ in an abelian group,
+  \[
+    \sum_{j=0}^{n} \sum_{0\leq i\leq j} (-1)^{i+j} a_{ij}  = \sum_{i=0}^{n} \sum_{i\leq j \leq n} (-1)^{i+j} a_{ij}
+  .\]
+\end{claim}
+\begin{proof}
+  We induct on $n$. If $n=0$, then the left sum is
+  \[
+    \sum_{j=0}^{0} \sum_{0\leq i\leq j} (-1)^{i+j} a_{ij} \sum_{j=0}^{0} \sum_{0\leq i\leq 0} (-1)^{i+j} a_{ij} = a_{00}
+  .\]
+  The right sum is
+  \[
+    \sum_{i=0}^{n} \sum_{i\leq j\leq 0} (-1)^{i+j} a_{ij} = \sum_{i=0}^{0} \sum_{0\leq j\leq 0} (-1)^{i+j} a_{ij}  = a_{00} 
+  .\]
+  Now assume the inductive hypothesis. A direct computation yields
+  \[
+    \sum_{j=0}^{n+1} \sum_{0\leq i\leq j} (-1)^{i+j} a_{ij} = \left( \sum_{0\leq i\leq n+1} (-1)^{i+n+1} a_{i,n+1}  \right) + \sum_{j=0}^{n} \sum_{0\leq i\leq j} (-1)^{i+j} a_{ij} 
+  \]
+  \[
+      =\left( \sum_{0\leq i\leq n+1} (-1)^{i+n+1} a_{i,n+1} \right) + \sum_{i=0}^{n} \sum_{i\leq j\leq n} (-1)^{i+j} a_{ij} 
+  \]
+  \[
+    = (-1)^{2(n+1)} a_{n+1,n+1} + \sum_{i=0}^{n} (-1)^{i+n+1} a_{i,n+1} + \sum_{i=0}^{n} \sum_{j=i}^{n} (-1)^{i+j} a_{ij} 
+  \]
+  \[
+    =(-1)^{2(n+1)} a_{n+1,n+1} + \sum_{i=0}^{n} \left( (-1)^{i+n+1} a_{i,n+1} + \sum_{j=i}^{n} (-1)^{i+j} a_{ij}  \right) 
+  \]
+  \[
+    =(-1)^{2(n_1)} a_{n+1,n+1} + \sum_{i=0}^{n} \sum_{j=i}^{n+1} (-1)^{i+j} a_{ij} = \sum_{i=n+1}^{n+1} \sum_{j=i}^{n+1} (-1)^{i+j} a_{ij} + \sum_{i=0}^{n} \sum_{j=0}^{n+1} (-1)^{i+j} a_{ij} 
+  \]
+  \[
+    =\sum_{i=0}^{n+1} \sum_{j=0}^{n+1} (-1)^{i+j} a_{ij} 
+  .\]
+\end{proof}
+This completes the statement that $\partial ^2=0$. Therefore, we can define $C_{\bullet} (S)$ for $S$ valued in any abelian category $\mathcal{A} $.
+
+This level of generality is nice to have, but in practice we restrict to rings. Essentially, given a semisimplicial set (or more generally a simplicial set) $S$, we define $R[S]$ to be the (semi)simplicial $R$-module given by taking the free $R$-module levelwise. We then obtain the chain complex $C_{\bullet} (R[S]) \eqqcolon C_{\bullet} (S;R)$.
+
+\begin{definition}\label{dfn:simplicial-homology}
+  Given a (semi)simplicial set $S$ and a ring $R$, the homology of the complex $C_{\bullet} (S;R)$ is called the \emph{homology} of $S$ (valued in $R$), and is denoted $H_{\bullet} (S;R)$. If $R=\mathbb{Z} $, we supress the $R$ and simply call this the \emph{homology} of $S$.
+\end{definition}
+
+\begin{variant} 
+Note that \cref{dfn:simplicial-homology} can be applied to $\Delta $-complexes. Hence given a space $X$ and a $\Delta $-complex $S$ for that space, $S$ is a semisimplicial set, hence we can identify the homology of $S$ (possibly valued in $R$) with the homology of the space $X$ (possibly valued in $R$). We then denote the chains by $C_{\bullet} (X;R)  $, and the homology by $H_{\bullet} (X;R)$. We may often specify the $\Delta $-complex and write $C_{\bullet} ^S(X;R)$ or $H_{\bullet} ^S(X;R)$.
+\end{variant}
+
+
+\begin{theorem}\label{thm:homotopy-simplicial-chains-stuff}
+  If $S \simeq T$ are (semi)simplicial objects in an abelian category $\mathcal{A} $, then $C_{\bullet} (S) \simeq C_{\bullet} (T)$.
+\end{theorem}
+This theorem is very hard to prove. However, note that $\left| - \right| \dashv \Sing : \sSet  \to \Top $ is a Quillen equivalence. Hence there is a particularly nice homology theory for spaces by composing the singular set with the unnormalized Moore complex.
+
+\begin{definition}\label{dfn:singular-homology}
+  The \emph{singular chains} of a space $X$ with values in $R$ are given by $C_{\bullet} (\Sing X ; R)$. The \emph{singular homology} of $X$ with values in $R$ is given by $H_{\bullet} (\Sing X ; R)$. We often simply call these the \emph{chains} or \emph{homology} of the space, and sometimes denote them by $C_{\bullet} ^{\Sing } (X;R)$ and $H_{\bullet}^{\Sing } (X;R)$, or more simply $C_{\bullet} (X ; R)$ and $H_{\bullet} (X;R)$, respectively
+\end{definition}
+

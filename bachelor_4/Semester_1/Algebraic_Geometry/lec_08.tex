@@ -1,0 +1,44 @@
+\lecture{8}{Thu 08 Oct 2026 11:27}{Unsure}
+
+An important result I forgot to write down:
+
+\begin{proposition}\label{prp:?}
+  Let $X,Y$ be affine varieties, $Y\subseteq \mathbb{A} _k^n$, and $U\subseteq X$ open. Then a map $f : U \to Y$ of varieties is precisely a map whose components $f=(f^1, \ldots , f^n)$ have $f^i\in \mathcal{O}_X(U)$.
+\end{proposition}
+\begin{theorem}\label{thm:important}
+  Let $X,Y$ be affine varieties. Then there is a natural bijection between morphisms of affine varieties $f : X\to Y$ and morphisms of $k$-algebras $f^* : A(X)\to A(Y)$.
+\end{theorem}
+
+We want to promote \cref{thm:important} to an equivalence of categories, but this requires constructing an affine variety from a $k$-algebra.
+
+\begin{construction}
+  Let $R$ be a finitely generated $k$-algebra with no nilpotent elements (we call such an algebra \emph{reduced}). We construct an affine variety $X$ such that $R\cong A(X)$ as follows. Pick generators $a_1, \ldots , a_n$ for $R$, and let $\psi : k[x_1, \ldots , x_n] \to R$ be the natural map. Then $k[x_1, \ldots , x_n] / \Ker \psi \cong R$ by the first isomorphism theorem. Define $X \coloneqq V(\Ker \psi )$. By Hilbert's Nullstellensatz, $I(X) \cong \Ker \psi $ since $\Ker \psi $ is radical (can be shown using $R$ reduced). Hence $R\cong A(X)$.
+\end{construction}
+
+This construction does not depend on the choice of generators. Any choice of generators yields isomorphic coordinate rings, hence isomorphic varieties. Hence, this yields a fully faithful embedding $\mathcal{A} \mathrm{ff} \mathcal{V} \mathrm{ar} \subseteq \Alg_{k} $, for $\mathcal{A} \mathrm{ff} \mathcal{V} \mathrm{ar} $ the category of affine varieties. This fact makes it nice to recast the definition of an affine variety, such that our old category is a skeleton of the original.
+
+\begin{definition}\label{dfn:affine-variety-generalized}
+  An \emph{affine variety over $k$} is a ringed space $(X,\mathcal{O} _X)$ which is isomorphic to the ringed space given by a vanishing locus in affine space over $k$.
+\end{definition}
+
+Since the old category is a skeleton of the new one by definition, they are equivalent, hence we still have a fully faithful embedding into $k$-algebras.
+
+We would like to promote this embedding to an equivalence of categories. Unfortunately, our affine varieties are tied to radical ideals and finite generators, not just arbitrary algebras. We need to pass to a larger category in order to recover this intuition. This will not be done for a while, when we discuss schemes.
+
+\begin{proposition}\label{prp:dist-open-var}
+  Let $X$ be an affine variety. Let $f\in A(X)$. The distinguished open $D(f)$ is an affine variety with coordinate ring $A(D(f)) \cong A(X)_f$.
+\end{proposition}
+\begin{proof}
+  The structure sheaf is $\mathcal{O} _X|D(f)$. Recall that products of varieties are varieties, and the coordinate ring $A(X\times Y)$ is $A(X)\otimes_kA(Y)$. In particular, $A(X \times \mathbb{A} _k^1) \cong A(X)\otimes _kk[t] \cong A(X)[t]$. Define the variety $Y \subseteq X\times \mathbb{A} ^1$ given by
+  \[
+    Y = \left\{ (x,t)\mid f(x)t=1 \right\} 
+  .\]
+  This is an affine subvariety of $X\times \mathbb{A} ^1$ since it's given as $V(f(x)t - 1)\in A(X)[t]$. This solves the equation: if $f(x)$ is nonvanishing, there is a unique $t$ solving this equation. Conversely if $f$ vanishes, then there is no $t$ solving this equation. Hence this corresponds to the nonvanishing locus of $f$.
+
+  We now make this intuition more precise. Define $\psi : Y \to D(f)$ by $(x,t)\mapsto x$. This is clearly a morphism since it is a regular function, and it has an inverse $x\mapsto (x,1/f(x))$ as a continuous map. Since $1/f(x)$ is regular on $D(f)$ since $\mathcal{O}_{X} (D(f)) \cong A(X)_{f}$, this is a morphism.
+\end{proof}
+
+\begin{remark}
+  Although $D(f)$ embedds into a higher dimension, since $\mathcal{O}_{D(f)} =\mathcal{O}_{X} |D(f)$, the inclusion $D(f) \subseteq X$ is a morphism of affine varieties. Hence it is still a subvariety.
+\end{remark}
+

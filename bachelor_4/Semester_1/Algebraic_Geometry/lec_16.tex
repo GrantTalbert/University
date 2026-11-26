@@ -1,0 +1,90 @@
+\lecture{16}{Thu 19 Nov 2026 11:01}{}
+
+Notes on the oral exam. There will be 3 question, and $2/3$ will come from a posted list that will be posted tomorrow and will be based on the homework. For example, suppose $X$ is given by some equations. Is $X$ irreducible? Is $X \cong Y$ for some $Y$ also given by explicit equations? The third question will be something that is relevant, but will be less explicit. We are just looking to assess that we have understood something in this course.
+
+The remaining topics in the course will be the following. There will be some cutoff on which topics would appear on the exam.
+\begin{itemize}
+  \item We will spend about a lecture on Grassmannians. In particular, we want to see how this is a projective variety.
+  \item We will discuss blowing up.
+  \item We will talk about smoothness. Roughly, points where the variety looks smooth will be called smooth points, and points with no tangents are singular points; we will see how to detect singular points.
+  \item We will generalize varieties to schemes.
+\end{itemize}
+
+
+\begin{proof}
+  We prove our statements about the Segre embedding.
+
+  (1) We have
+  \[
+    z_{ij} z_{k\ell } - z_{i\ell } z_{jk} = x_iy_jx_ky_\ell - x_iy_\ell x_jy_k = x_iy_\ell (x_ky_j - x_jy_k) = z_{i\ell } (z_{kj} -z_{jk} )\overset{?}{=} 0
+  .\]
+  
+  (2) We must show $f$ is surjective. It suffices to show each point lands in some $X  \cap U_{ij} $. WLOG, let $i,j=0$. Thus we set $z_{00} =1$, hence for any point $z_{ij} $ in this patch,
+  \[
+    z_{ij} =x_iy_j=x_i1y_j=x_iy_0x_0y_j = z_{i0} z_{0j} 
+  .\]
+  Set $x_i = z_{i0} $ and $y_j=z_{0j} $ (here we note that these are at the end of the day just numbers). Then
+  \[
+    ([1,x_1, \ldots , x_n],[1,y_1, \ldots ,y_m])\mapsto [x_iy_j] = [z_{i0} z_{0j} ]=[z_{ij} ],
+  \]
+  so $f$ is surjective on this patch. By reindexing, $f$ is surjective.
+
+  We must now show this map is injective. If $f(x,y)=z$, then WLOG set $x_0,y_0\neq 0$, hence we set them at 1. Then by the same logic as above,
+  \[
+    z = [1, \ldots , z_{ij}=z_{i0} z_{0j} , \ldots ]
+  .\]
+  In particular, $z_{i0} =x_i$ and $z_{0j} =y_j$. Hence the source coordinates $(x,y)$ live \emph{inside} the target coordinates $z$, hence changing the source MUST change the target. Therefore $f$ is injective.
+
+  It follows that $f^{-1} $ exists in $\Set $, and is locally given by
+  \[
+    [1, \ldots , z_{ij} , \ldots ] = ([z_{00} ,z_{10} ,\ldots ,z_{n0} ],[z_{01} ,\ldots ,z_{0m} ])
+  .\]
+  We can check that this is a morphism since it is constructed from regular functions. Hence $f$ is a morphism and so is its inverse, thus $f$ is an isomorphism of prevarieties.
+\end{proof}
+
+\begin{corollary}\label{cor:projective-varieties-are-varieties}
+  Projective varieties are varieties.
+\end{corollary}
+\begin{proof}
+  Since $\mathbb{P} ^n$ is given by gluing affine spaces, it's a prevariety. Sub-prevarieties of varieties are varieties, so it suffices to show $\mathbb{P} ^n$ is separated, i.e. the image of the diagonal map $\Delta : \mathbb{P} ^n \subseteq \mathbb{P} ^n\times \mathbb{P} ^n$ is closed. Note that $x_ix_j-x_ix_j=0$. Now suppose we have $x_iy_j - x_jy_i=0$. Then this is equivalent to saying
+  \[
+    \begin{pmatrix}
+    x_0 & \cdots  & x_n \\
+    y_0 & \cdots  & y_n 
+    \end{pmatrix}
+  .\]
+  has rank 1 (if it had rank 2, at least one $2\times 2$ subdeterminant is nonzero). Hence $y=\lambda x$, thus $x=y$. Therefore the diagonal consists exactly of points
+  \[
+    \Delta =\left\{ ([x_0, \ldots , x_n],[y_0, \ldots ,y_n])\mid x_iy_j-x_jy_i=0 \right\} 
+  .\]
+  Identifying along Segre's embedding, this equation is $z_{ij} -z_{ji}=0 $. Hence
+  \[
+    \mathbb{P} ^n \cong V(z_{ij}-z_{ji} )
+  \]
+  is closed.
+\end{proof}
+
+\begin{remark}
+  Projective space is irreducible. You use a finite open cover of irreducible opens which have nontrivial pairwise intersections, and an exercise implies that this implies irreducibility.
+\end{remark}
+
+
+\begin{proposition}\label{prp:projections-of-projective-space}
+  Let $\pi : \mathbb{P} ^n\times \mathbb{P} ^m \to \mathbb{P} ^m$ be the natural projection. Then $\pi $ is a closed map, i.e. it maps closed sets to closed sets.
+\end{proposition}
+Note that this absolutely does NOT hold for arbitrary affine space.
+\begin{corollary}\label{cor:projections-of-projective-varieties}
+  If $Y$ is a variety, then the natural projection $\pi : \mathbb{P} ^n\times Y \to Y$ is closed for any $n$.
+\end{corollary}
+\begin{proof}
+  Start by assuming $Y$ is affine. Embed
+  \[
+    \mathbb{P} ^n \times Y \subseteq \mathbb{A} ^m \subseteq \mathbb{P} ^m
+  .\]
+  If $Z \subseteq \mathbb{P} ^n \times Y$ is closed, then $Z\subseteq \mathbb{P} ^m$ is closed, and
+  \[
+    \pi (Z) = \pi (\overline{Z} \cap (\mathbb{P} ^n \times Y)) = \pi (\overline{Z} \cap Y)
+  \]
+  for $\overline{Z} $ the closure of $Z$ in $\mathbb{P} ^n\times \mathbb{P} ^m$. By the proposition, this is closed. More generally, use a finite affine cover of a variety and do some wrangling.
+\end{proof}
+

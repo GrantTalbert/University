@@ -1,0 +1,66 @@
+\lecture{9}{Tue 17 Nov 2026 09:32}{Cohomology}
+
+Recall that the graded dual $M^{\vee } $ of a cochain is defined via the internal hom $\Hom_{R}(-, R) $ for cochain complexes. Recall that the underlying graded module is the same as the internal hom for graded modules, so we obtain
+\[
+  (M^{\vee } )^n = \Hom_{R}(M, R[n]) \cong \Hom_{R}(M^{-n}, R) = (M^{-n} )^*
+.\]
+The differential $\mathrm{d} $ on $\Hom_{R}(M, N)$ is defined as
+\[
+  \mathrm{d} \varphi = \mathrm{d} _N \circ \varphi - (-1)^{\left| \varphi  \right| } \varphi \circ \mathrm{d}_M
+.\]
+Working with the graded dual $\Hom_{R}(M, R) $, we see that $\mathrm{d} _R=0$, so this reduces to
+\[
+  \mathrm{d} \varphi = -(-1)^{\left| \varphi  \right| } \varphi \circ \mathrm{d} _M
+.\]
+
+Now consider the following other approach. Instead of taking the graded dual, we take the regular dual degreewise (regarding $M_n = M^{-n} $ to recover degrees). Since $(-)^*$ is functorial $\Mod _R\to \Mod _R$, we have an induced differential $\delta = \mathrm{d} _M^*$:
+\[
+  \delta f = f\circ \mathrm{d}_M
+.\]
+These are different constructions. However, they are naturally isomorphic. Let $M$ be a cochain, and write $M^{\wedge } $ for the second construction $(\Hom_{R}(M^n, R) ,\delta )$ and $M^{\vee } $ for the first using the graded dual. Define a natural isomorphism $(-)^{\vee } \cong (-)^{\wedge } $ by mapping
+\[
+  F : M^{\vee }  \to M^{\wedge } ,\qquad F(\varphi ) = (-1)^{n(n+1) /2} \varphi 
+.\]
+This is evidently a natural isomorphism of graded $R$-modules, so we simply check that it's a cochain map. Indeed, writing $F^n$ for the $n$th degree component of $F$,
+\[
+  (\mathrm{d} \circ F^n)(\varphi ) = (-1)^{n (n+1) /2} \mathrm{d} \varphi = (-1)^{n (n+1) /2} (-1)^{n+1} \delta \varphi = (-1)^{n+1+n(n+1) /2} \delta \varphi 
+\]
+\[
+  = (-1)^{(n+1)(n+2) /2} \delta \varphi  = F^{n+1} (\delta \varphi )
+.\]
+Here we have used the formula for triangle numbers. Hence $\mathrm{d} \circ F = F \circ \delta $, so we have a natural isomorphism. We typically will use $M^{\wedge } $ for simplicity, and will refer to this construction as the graded dual (and will denote it $M^{\vee } $) without loss of generality.
+
+\begin{definition}\label{dfn:cochains-space}
+  Let $X$ be a space, and $C_{\bullet} (X;R)$ its $R$-valued chains. Define the \emph{cochains} of $X$ with coefficients in $R$ as the graded dual
+  \[
+    C^{\bullet} (X;R) \coloneqq C_{\bullet} (X;R)^{\vee } 
+  .\]
+  We denote the differential, also known as the coboundary, by $\mathrm{d} $, and note that it acts on elements by
+  \[
+    \mathrm{d} \alpha = \alpha \circ \partial 
+  .\]
+  The \emph{cohomology} of a space is the cohomology of its cochains.
+\end{definition}
+
+\begin{variant}
+  Work with free abelian groups, i.e. $R=\mathbb{Z} $. We can replace $\mathbb{Z} $ and work with an abelian group $G$, which yields cochains $C^{\bullet} (X; G) = \Hom_{\mathbb{Z} }(C_{\bullet} (X;\mathbb{Z} ), G) $, and similarly for homology.
+\end{variant}
+
+
+\begin{theorem}[Universal coefficient]\label{thm:universal-coefficient}
+  Let $C$ be a $\mathbb{Z} $-cochain, and $G$ an abelian group. Then the sequence
+  \[
+    \begin{tikzcd}[row sep = 2.5em, column sep = 2.5em]
+    0 \ar[r] & \mathrm{Ext} (H_{n-1} (C),G) \ar[r] & H^n(C; G) \ar[r, "h"] & \Hom_{\mathbb{Z} }(H_n(C), G)  \ar[r] & 0
+  \end{tikzcd}
+  \]
+  splits.
+\end{theorem}
+
+This is useful since $\operatorname{Ext} $ has some nice properties for finitely generated $H$:
+\begin{itemize}
+  \item $\operatorname{Ext} (H \oplus H',G)\cong \operatorname{Ext} (H,G) \oplus \operatorname{Ext} (H',G)$;
+  \item $\operatorname{Ext} (H,G)\cong 0$ if $H$ is free;
+  \item $\operatorname{Ext} (\mathbb{Z}/n\mathbb{Z}  ,G)\cong G/nG$.
+\end{itemize}
+

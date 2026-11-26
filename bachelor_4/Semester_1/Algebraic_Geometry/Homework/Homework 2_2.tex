@@ -1,0 +1,150 @@
+\documentclass[11pt, letterpaper]{article}
+
+\input{/home/hyperion/.config/LatexHub/preambles/base.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/tikz.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/diagrams.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/macros-cat-theory.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/macros-algebra.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/macros-geometry.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/homework-formatting-global.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/refs-basic.tex}
+\crefname{problem}{problem}{problems}
+\Crefname{problem}{Problem}{Problems}
+\usepackage{titlepageBU}
+\title{Homework 2}
+\courseID{MA745}
+\begin{document}
+\makeproblem
+
+
+\begin{problem}
+  Let $X=V(x^2+y^2+z^2-2z, x^2+y^2-z^2)$. Decompose $X$ into irreducible components.
+\end{problem}
+\begin{proof}
+  Let $f = x^2+y^2+z^2-2z$ and $g=x^2+y^2-z^2$ for simplicity, such that $X = V(f,g)$. Note that if $(x,y,z)\in X$, then $f(x,y,z) = g(x,y,z) = 0$, and in particular $(f-g)(x,y,z)=0$. We compute
+  \[
+    f-g = 2z^2 - 2z = 2z(z-1)
+  .\]
+  Hence, if $(x,y,z)\in X$, then either $z=0$ or $z=1$. If $z=0$, then both equations read $x^2 + y^2 = 0$. Since $k$ is algebraically closed, there exists a solution $i\in k$ to the equation $x^2 + 1 = 0$, i.e. we have $i^2 = -1$. Using difference of perfect squares, we factor
+  \[
+    x^2 + y^2 = (x+iy)(x-iy)
+  .\]
+  Thus $x,y$ must satisfy either $x+iy=0$ or $x-iy=0$. Define the subvarieties
+  \[
+    K_+ = V(x+iy,z),\qquad K_- = V(x-iy,z)
+  .\]
+  We claim these are irreducible components of $X$. Before we show this, we must consider the $z=1$ case. In this scenario, both equations reduce to
+  \[
+    x^2 + y^2 = 1
+  ,\]
+  so we define the subvariety $L = V(z-1,x^2+y^2-1)$. Since vanishing loci are closed in the Zariski topology, $K_+,K_-,L$ are closed. Moreover, every point falls into one of these varieties by the above arguments. Hence $X \subseteq K_+ \cup K_- \cup L$.
+
+  For the converse direction, let $(x,y,z)\in K_{\pm} $. Then $z=0$, and $x\pm iy=0$. Hence
+  \[
+    0 = (x\pm iy)(x\mp iy) = x^2 + y^2 = x^2 + y^2 + z^2 -2z= x^2 +y^2 -z^2,
+  \]
+  where we have used $(x\pm iy)=0$ and $z=0$. Thus, $(x,y,z)\in X$. If $(x,y,z)\in L$, then $z=1$ and $x^2 + y^2 = 1$. Thus $x^2 + y^2 = z^2$, hence $x^2 + y^2 - z^2 = 0$. Additionally,
+  \[
+    x^2 + y^2 + z^2 - 2z = (x^2 + y^2) + 1 - 2 = z^2 - 1 = 1-1 = 0
+  .\]
+  Thus, $(x,y,z)\in X$, yielding $X = K_+ \cup K_- \cup L$.
+
+  Now we show each $K_+,K_-,L$ is irreducible. It suffices to show their coordinate rings are integral domains. The $K_{\pm} $ are simple. The quotient by $x\pm iy$ sets $x = \mp iy$, so we can substite all $x$'s in any polynomial for $\mp iy$. The quotient by $z$ simply sets $z=0$, so we can remove all terms containing a $z$ from any polynomial. Thus any polynomial in $k[x,y,z]/(x\pm iy,z)$ reduces to a polynomial in $y$, hence
+  \[
+    \frac{k[x,y,z]}{(x\pm iy,z)} \cong k[y]
+  .\]
+  Notice that since $k$ is a field, $k[y]$ is an integral domain, hence $(x\pm iy,z)$ is prime. Since prime ideals are their own radical, by the Nullstellensatz
+  \[
+    I(K_{\pm} ) = I(V(x\pm iy,z)) = \sqrt{(x\pm iy,z)} = (x\pm iy,z)
+  .\]
+  Thus, $A(K_{\pm} ) \cong k[y]$ is an integral domain, hence $K_{\pm} $ is irreducible.
+
+  It remains to be shown that \(L\) is irreducible. By the same logic as above, it suffices to show $k[x,y,z] / (z-1,x^2+y^2-1)$ is an integral domain. Notice that in this quotient, we set $z=1$, so
+  \[
+    \frac{k[x,y,z]}{(z-1,x^2+y^2-1)} \cong \frac{k[x,y]}{(x^2+y^2-1)} 
+  .\]
+  Define
+\[
+u=x+iy,\qquad v=x-iy.
+\]
+Note that we have
+\[
+x=\frac{u+v}{2},
+\qquad
+y=\frac{u-v}{2i},
+\]
+hence the $k$-algebra map
+\[
+  k[x,y] \to k[u,v]\qquad x\mapsto \frac{u+v}{2} ,\qquad y\mapsto \frac{u-v}{2i} 
+\]
+is invertible, hence an isomorphism of $k$-algebras (since polynomial rings are free $k$-algebras, it suffices to specify maps on generators). Moreover,
+\[
+uv=(x+iy)(x-iy)=x^2+y^2.
+\]
+Hence
+\[
+  \frac{k[x,y]}{(x^2+y^2-1)} \cong \frac{k[u,v]}{(uv-1)}.
+\]
+Hence $uv=1$ in this quotient, and since $k$ is commutative, we obtain $v=u^{-1} $. It follows that the quotient
+\[
+\frac{k[u,v]}{(uv-1)}
+\cong k[u,u^{-1}]
+\]
+is precisely Laurent polynomials in $u$. Note that this is the ring localization $k[u,u^{-1} ] \cong k[u]_u$. Since $0 \notin \left\{ u,u^2,u^3, \ldots  \right\} $ and since $k[u]$ is an integral domain, it follows from commutative algebra that $k[u]_u$ is an integral domain.
+
+To prove these are irreducible \emph{components}, it suffices to show none of $L,K_{\pm} $ are contained in another subspace. This is simple: $(x,y,z)\in L$ implies $z=1$, hence $(x,y,z)\notin K_{\pm} $, so $L$ is disjoint from the other two sets. Alternatively, if $(x,y,z)\in K_+$, then $x = -iy$. If we also have $(x,y,z)\in K_-$, then we have $x=iy$, hence $x = -x$. Therefore $x=0$. It follows that $y=0$, hence $(x,y,z)=(0,0,0)$. It suffices to show that $K_+, K_- \neq \left\{ (0,0,0) \right\} $, and indeed, the element $(1,\pm i,0)\in K_{\pm} $ and $(1,\pm i,0)\neq (0,0,0)$.
+\end{proof}
+
+
+\begin{problem}
+  Prove that every Noetherian topological space $X$ is compact.
+\end{problem}
+\begin{proof}
+Let $\{U_i\}_{i\in I}$ be an open cover of $X$. Define
+\[
+  \mathcal{S} = \left\{ \bigcup_{i\in J} U_i \mid J\subseteq I \text{ is finite} \right\}
+\]
+to be the poset of all finite unions of elements of the cover, ordered by inclusion. Note that all elements of $\mathcal{S} $ are open.
+
+Suppose for contradiction that $\mathcal{S} $ does not have a maximal element. Choose some $V_0\in\mathcal{S}$; since $V_0$ is not maximal, there exists $V_1\in\mathcal{S}$ such that $V_0 \subsetneq V_1$. Similarly, since $V_1$ is not maximal, there exists $V_2\in\mathcal{S}$ such that$V_1\subsetneq V_2$. Continuing inductively yields an infinite strictly ascending chain
+\[
+V_0\subsetneq V_1\subsetneq V_2\subsetneq\cdots.
+\]
+Taking compliments yields an infinite strictly decreasing chain of closed subsets
+\[
+V_0^c\supsetneq V_1^c\supsetneq V_2^c\supsetneq\cdots,
+\]
+a contradiction since $X$ is Noetherian. Hence $\mathcal{S} $ has a maximal element $V$. Write
+\[
+  V = U_{j_1} \cup \cdots \cup U_{j_n} 
+.\]
+We claim that $V=X$. Indeed, suppose for contradiction that $V\neq X$. Then there is some $x\in X$ with $x\notin V$, and since $\left\{ U_i \right\} _{i\in I} $ is an open cover of $X$, there is $i\in I$ with $x\in U_i$. Since $U_i$ is not a subset of $V$, we see that $V \subsetneq V \cup U_i$. Since $V \cup U_i$ is a finite union of elements of $\left\{ U_i \right\} _{i\in I} $, we see that $V$ is properly contained in $V \cup U_i \in \mathcal{S} $, a contradiction since $V$ is maximal. Thus $V=X$, hence $\left\{ U_{j_i} \right\} _{1\leq i\leq n} \subseteq \left\{ U_i \right\} _{i\in I} $ is a finite subcover of $X$.
+\end{proof}
+
+
+
+\begin{problem}
+  Let $A$ be a subset of a topological space $X$. Prove that $A$ is irreducible if and only if $\overline{A}$ is irreducible.
+\end{problem}
+\begin{proof}
+  ($\implies $) We prove the contrapositive. Let $\overline{A} $ be reducible, hence there are closed subsets $K_1,K_2 \subsetneq \overline{A}$ in the subspace topology with $K_1 \cup K_2 = \overline{A} $. Then $K_i = Y_i \cap \overline{A} $ for some closed subsets $Y_1,Y_2 \subseteq X$. Hence we obtain a cover of $A$ by the subsets $Y_1 \cap A$ and $Y_2 \cap A$, which are closed in the subspace topology since the $Y_i$'s are closed.
+
+  It remains only to show that $Y_i \cap A \subsetneq A$ for each $i$. Suppose for contradiction that $Y_i \cap A = A$. Then $A \subseteq Y_i$, and since $Y_i$ is closed, $\overline{A} \subseteq \overline{Y}_i = Y_i$. Hence $K_i = \overline{A} $, a contradiction since $K_i \subsetneq \overline{A} $.
+
+  ($\impliedby$) We prove the contrapositive. Let $A$ be reducible, hence there are $K_1,K_2 \subsetneq A$ which are closed in the subspace topology, and $K_1 \cup K_2 = A$. Since each $K_i$ is closed in the subspace topology, there are closed subsets $Y_1,Y_2 \subseteq X$ such that $K_i = Y_i \cap A$ for $i=1,2$. We claim that the sets $\widetilde{K}_i \coloneqq Y_i \cap \overline{A}$, which are closed in the subspace topology of $\overline{A} $, satisfy $\widetilde{K} _1 \cup \widetilde{K} _2 = \overline{A} $. It suffices to show $\overline{A} \subseteq Y_1 \cup Y_2$.
+
+  Let $x\in \overline{A} $. If $x\in A$, then $x\in Y_1$ or $x\in Y_2$ and we are done, so assume $x\in \partial A$ and $x\notin A$ (the latter assumption is required since $A$ need not be open). Recall that if $U$ is an open neighborhood of any element $x$ of the boundary of $A$, then the intersection $U \cap A$ must be nonempty. Note that if $x\in Y_i$, then since $Y_i$ is closed, all open neighborhoods of $x$ must intersect $Y_i$. Suppose for contradiction that $x\notin Y_1$ and $x\notin Y_2$. Thus there must exist open neighborhoods $x\in U_1,U_2$ such that $U_i \cap Y_i = \varnothing $. Note that $x\in U_1 \cap U_2$ is also an open neighborhood of $x$, and thus it must intersect $A$. Hence there exists $p\in A \cap U_1 \cap U_2$. Since $U_1 \cap Y_1 = \varnothing $, we see that $p\notin Y_1$. Similarly, $p\notin Y_2$. However, $p\in A \subseteq Y_1 \cup Y_2$ implies that $p\in Y_1$ or $p\in Y_2$, a contradiction.
+
+  It remains only to be shown that $\widetilde{K} _i \subsetneq \overline{A}$. Since $K_i \subsetneq A$, let $a\in A \setminus K_i$. Since $K_i = Y_i \cap A$ and $a\in A$, we see that $a \notin Y_i$. Hence $a\notin Y_i \cap \overline{A} =\widetilde{K} _i$, implying that there is some $a\in A$ with $a\in \overline{A} \setminus \widetilde{K} _i$. Hence $\widetilde{K} _i \subsetneq \overline{A} $.
+\end{proof}
+
+
+\begin{problem}
+  Let $f : X \to Y$ be a continuous map of spaces. Prove that if $X$ is irreducible, then so is $f(X)$.
+\end{problem}
+\begin{proof}
+  Suppose for cnotradiction that there exists nonempty closed proper subsets $A,B \subsetneq f(X)$ with $A \cup B=f(X)$. Note that continuous preimages preserve closed subsets. Additionally, recall that preimages preserve unions. Hence $X = f^{-1} (A) \cup f^{-1} (B)$ is a union of two nonempty closed sets. Since $A \subsetneq f(X)$, there is $x\in X$ with $f(x) \notin A$. Hence $x\notin f^{-1} (A)$, and thus $f^{-1} (A) \subsetneq X$. Similarly, $f^{-1} (B) \subsetneq X$. Thus $X$ is a union of two proper nonempty closed subsets, a contradiction.
+\end{proof}
+
+
+\end{document}

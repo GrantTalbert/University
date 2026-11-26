@@ -1,0 +1,264 @@
+\chapter{Foundations}\label{chap:foundations}
+
+The notion of a \emph{set} is arguably the most important, yet simplest, notion in all of mathematics. Essentially, a set is simply a collection of things. If $S$ is a set and $x$ is a thing in $S$, then we write $x\in S$, and say ``$x$ is an \emph{element} of $S$''. If $x$ is \emph{not} in $S$, then we write $x\notin S$.
+
+Set theory is useful for a number of reasons. For one, it serves as a very versatile and simple language to formulate the axioms of mathematics in. But more importantly for us, it provides a very simple example of why these strict axioms need to exist, and how carefully they must be formulated.
+
+Let's say I have a property $P$. A property is simply something you can say about a thing. If $x$ is a thing, then perhaps $P(x)$ is the statement that ``$x$ is a number, and $x$ is greater than 2''. This statement can be true or false. For example, if $x=3$, then $P(x)$ is true. However, $P(-1)$ is false because $-1$ is not greater than 2. Similarly, $P(aks;[asjn)$ is false, because $aks;[asjn$ is not a number.
+
+If I have a property $P$, then I should be able to create a set $S$ of all things satisfying the property $P$. We write $S$ using the notation $S=\left\{ x \mid P(x) \right\} $. This should be read as follows: ``$S$ is the set of all $x$ such that (the bar $\mid $ means `such that') $P(x)$ is true''. For example, if $P(x)$ is our property that $x$ is a number greater than 2, then $\left\{ x\mid P(x) \right\} $ is simply the set of all numbers greater than 2.
+
+This is a perfectly intuitive thing to say, but this simple statement leads to a paradox. Consider the property $P(x)$ which says ``$x$ is a set that does not contain itself''. Symbolically, $x\notin x$. Let $S = \left\{ x\mid P(x) \right\} $. The question is \emph{does $S$ contain itself?} If $S$ contains itself, then it must satisfy the property $P(S)$, meaning $S$ does not contain itself. However, since $S$ is a set that does not contain itself, it satisfies the property $P(S)$, and thus it is an element of the above set, hence it contains itself. Therefore, $S$ contains itself if and only if $S$ does not contain itself. This is called \emph{Russell's paradox}, which was introduced by mathematician Bertrand Russell in 1901.
+
+Russel's paradox is only one of a number of paradoxes that were discovered in math at the turn of the century, which caused mathematicians to re-analyze the foundations of mathematics itelf. They introduced axioms to lay out explicitly the rules about what's allowed and what isn't. The most common axiomatic system is the axioms of Zermelo-Fraenkel set theory plus the axiom of choice, commonly abbreviated as ZFC. These axioms were mainly the work of Ernest Zermelo and Abraham Fraenkel, hence their namesake. These axioms fixed Russell's paradox by not allowing the set $\left\{ x\mid P(x) \right\} $ to exist. The \emph{restricted axiom schema of comprehension} says that if $X$ is a set, then we can only have sets of the form $\left\{ x\in X\mid P(x) \right\} $. In other words, sets constructed from a property have to live inside of a bigger set. Next, the \emph{axiom of regularity} says that there is no set that contains itself. Now if $X$ is a set, we can only consider the set $S=\left\{ x\in X\mid x\notin x \right\} $. Since $x$ exists, by the axiom of regularity we have $x\notin x$. Thus if $x\in X$, we have $x\in S$, meaning $S = X$. However, $X\notin X$ by the axiom of regularity, so we cannot have $S\in S$ since $S = X$.
+
+The axioms of ZFC are efficient, but to be as precise as possible, they are about as basic as possible. Thus, we will assume the \emph{Peano axioms}. These axioms are not an attempt to axiomatize all of mathematics, but rather the notion of arithmetic. These axioms can be proven inside of ZFC, and as ZFC is the standard for modern mathematics, this makes the Peano axioms reasonable to work with.
+
+\section{The Peano axioms}\label{sec:1-1}
+
+The Peano axioms work by describing particular properties of a set $\mathbb{N} $. They can be thought of as the assertion that a set $\mathbb{N} $ exists, and satisfies the properties of \cref{axiom:1,axiom:2,axiom:3,axiom:4,axiom:5}. The set $\mathbb{N} $ is called the \emph{natural numbers}. An object $x$ is called a \emph{natural} or a \emph{natural number} if $x\in \mathbb{N} $.
+
+\begin{axiom}\label{axiom:1}
+	There exists a natural, called 0.
+\end{axiom}
+\begin{axiom}\label{axiom:2}
+	For all naturals $n$, there exists a natural $s(n)$, called the \emph{successor} of $n$.
+\end{axiom}
+\begin{axiom}\label{axiom:3}
+	There is no natural $n$ such that $s(n) =0$.
+\end{axiom}
+\begin{axiom}\label{axiom:4}
+	If $n,m$ are naturals such that $s(n) = s(m)$, then $n=m$.
+\end{axiom}
+\begin{axiom}\label{axiom:5}
+	If $P$ is a property such that $P(0)$ is true, and if $P(n)$ is true then $P(s(n))$ is true, then it follows that $P(n)$ is true for all naturals $n$.
+\end{axiom}
+
+\Cref{axiom:5} is often called the \emph{principle of induction}. The idea is that the successor of a natural is the number that comes after that natural. For example, we usually refer to $s(0)$ as the number 1, and we refer to $s(s(0)) = s(1)$ as the number 2, and so on.
+
+The general intuition behind the Peano axioms is to axiomatize the existence of a particular set of numbers used for counting. From simply the proposition that such a set exists, we can construct negative numbers, rational numbers, and finaly all real numbers through a series of formal constructions which we outline in the following chapters. Additionally, the successor function and the axiom of induction provide us the necessary tools for developing addition and multiplication, which we can later extend to larger number systems, hence forming the foundation of basic arithmetic. For example, consider the following definition.
+
+\begin{definition}\label{dfn:addition}
+  Let $n,m\in\mathbb{N} $. Define $n+m$ to be the natural number defined as follows:
+  \[
+    n+m = \begin{cases}
+      n, & m=0 \\
+      s(n+a), & m=s(a)
+    \end{cases}
+  .\]
+\end{definition}
+
+
+The idea behind this definiton is to think of addition as repeated counting-by-1. If $s(a)$ is counting 1 past the number $a$, then we can think of the statement $n+s(a)$ as $n+(a+1)$ (we can in fact prove that these are equal, but that requires us to develop more machinery first). Then we simply rewrite $n+(a+1)$ as $(n+a)+1$, which we think of as counting 1 past $n+a$, hence $s(n+a)$. Additionally, if we consider the statement $n+0$, then this is simply $n$ since 0 cannot be obtained by counting up from any natural number.
+
+Of course, we must prove that this definition is well-formed.
+
+\begin{proposition}\label{prp:addition-well-defined-nats}
+  As defined in \cref{dfn:addition}, the operation $+$ is well-defined.
+\end{proposition}
+\begin{proof}
+  In particular, we must show that given any $n,m\in\mathbb{N} $, we always have either $m=0$ or $m=s(a)$ for some $a\in\mathbb{N} $, and moreover in both of these cases, $n+m$ must be a natural.
+
+  First, we prove that every natural is either 0 or a successor by the method of induction. Observe that $0=0$. Now assume the inductive hypothesis for some $n$, and consider $s(n)$. By assumption, $n$ is either 0 or a successor. Since $s(n)$ is a successor, we must show $s(n)$ is nonzero (since our statement uses an exclusive or). Indeed, by \cref{axiom:3} we obtain $s(n)\neq 0$. Thus we conclude by \cref{axiom:5}.
+
+  Now we prove that the sum of two naturals is a natural, once again by induction. If $n\in\mathbb{N} $, then $n+0=n\in\mathbb{N} $, so assume the inductive hypothesis that $n+m\in\mathbb{N} $. Then since the successor of any natural is a natural by \cref{axiom:2}, and since $n+s(m) = s(n+m)$ is the successor of a natural $n+m$ by \cref{dfn:addition}, we see that $n+s(m)\in\mathbb{N} $. We conclude by \cref{axiom:5}.
+\end{proof}
+
+
+\section{Set theory}\label{sec:set-theory}
+
+As described in the introduction to this chapter, sets are of foundational importance in mathematics, to the point where they are usually taken to be the literal foundation of mathematics. Regardless, an undertanding of axiomatic set theory is not needed for this course, so we will focus on \emph{naive set theory}. The topic of naive set theory is essentially the study of set theory without paying close attention to the precise underlying axioms of ZFC. However, it's possible to cook up paradoxes if not enough care is taken, so the rules of naive set theory are all implied by the rules of axiomatic set theory. We will introduce naive set theory, but will somewhat follow the axioms of ZFC as inspiration for our approach, and will provide some commentary on viewing these constructions in the axiomatic setting.
+
+\begin{definition}\label{dfn:set}
+  A \emph{set} is a collection of things. More precisely, if $x,y$ exist, then the notation $x\in y$ is understood as the statement that ``$x$ is an element of the set $y$''.
+\end{definition}
+
+\begin{example}
+  The set of all \emph{natural} numbers is denoted $\mathbb{N} $, and its elements are the natural numbers $0, 1, 2, 3, \ldots $.
+\end{example}
+
+
+In axiomatic set theory, all objects are sets. This is a useful perspective to take, and in this construction we will re-cast the natural numbers, and other important constructions such as functions and ordered pairs, as sets. To do this, we need to introduce the main ways of constructing and manipulating sets.
+
+\begin{definition}\label{dfn:subset}
+  Let $X,Y$ be sets. We say $X$ is a \emph{subset} of $Y$, and write $X \subseteq Y$, if for all $x\in X$, we have $x\in Y$.
+\end{definition}
+\begin{definition}\label{dfn:powerset}
+  Let $X$ be a set. Then the \emph{power set} of $X$, denoted $\mathcal{P} (X)$, is the set consisting of all subsets of $X$. In other words, $Y\in \mathcal{P} (X)$ if and only if $Y \subseteq X$. More generally, if $\mathcal{F} $ is a set of sets, then there exists a set $\cup \mathcal{F} $ called the \emph{union} of elements of $\mathcal{F} $, whose elements are precisely those $x$ such that $x\in X$ for some $X\in \mathcal{F} $. We often write
+  \[
+    \cup \mathcal{F}  = \bigcup_{X\in \mathcal{F} } X
+  .\]
+\end{definition}
+\begin{definition}\label{dfn:union}
+  Let $X,Y$ be sets. Then the \emph{union} $X \cup Y$ of $X$ and $Y$ is the set consisting of all elements of $X$ and $Y$. In other words, $a\in X \cup Y$ if and only if $x\in X$ or $x\in Y$.
+\end{definition}
+\begin{definition}\label{dfn:set-builder}
+  Let $X$ be a set, and let $\varphi $ be any mathematical statement about elements of $X$ that can be true or false. Then there is a set $\left\{ x\in X\mid \varphi (x) \right\} $ consisting of precisely those elements $x\in X$ such that $\varphi (x)$ is true. We call this notation \emph{set-builder notation}.
+\end{definition}
+\begin{notation}
+  If $S$ is a set, then we may denote $S$ by writing out all the elements of $S$ inside of curly braces. For example, the notation $S = \left\{ 1,2 \right\} $ means that $S$ is the set whose only elements are the numbers 1 and 2.
+\end{notation}
+
+In axiomatic set theory, \cref{dfn:powerset,dfn:union,dfn:set-builder} require axioms to posit their existence. We also generally posit the existence of (a set containing) $\mathbb{N} $, and sets of the form $\left\{ a,b \right\} $, where $a$ and $b$ are sets.
+
+\begin{example}
+  Let $\mathbb{N} $ be the set of all natural numbers. Consider the set
+  \[
+    2\mathbb{N}  = \left\{ n\in\mathbb{N} \mid \exists m\in\mathbb{N} \text{ s.t. } n = 2m \right\} 
+  .\]
+  This should be read as ``$2\mathbb{N} $ is the set of all $n\in\mathbb{N} $ such that there is some $m\in\mathbb{N} $ with $n = 2m$''. In other words, $2\mathbb{N} $ consists of all elements $2m$ with $m\in\mathbb{N} $, hence $2\mathbb{N} $ is all \emph{even} numbers. We will sometimes abuse notation and write
+  \[
+    2\mathbb{N} =\left\{ 2m\mid m\in\mathbb{N}  \right\} 
+  .\]
+  This is not proper set-builder notation, but it is evident how to translate it into set-builder notation. Hence, notation like this is generally acceptable.
+\end{example}
+
+
+\begin{definition}\label{dfn:equality-sets}
+  We say two sets $S,T$ are \emph{equal} if $S \subseteq T$ and $T \subseteq S$. More succinctly, $S$ and $T$ have the exact same elements.
+\end{definition}
+
+\begin{remark}
+  In \cref{dfn:set-builder}, we required that set builder notation construct a \emph{subset} of an already existing set $X$. This is required to avoid \emph{Russell's Paradox}. If we allow the existence of sets $\left\{ x\mid \varphi (x) \right\} $, which consist of all things $x$ that exist such that $\varphi (x)$ is true, then we could consider the set
+  \[
+    R = \left\{ x\mid x \notin x \right\} 
+  \]
+  of all sets $x$ that do not contain themseleves. Consider the following question: does $R$ contain itself? If $R\in R$, then $R$ must satisfy the property $x\notin x$, hence $R \notin R$. Now if $R \notin R$, then $R$ satisfies the property $x\notin x$, hence $R\in R$. Therefore
+  \[
+    R\notin R \iff R\in R
+  .\]
+  This is a contradiction. To fix this, we must only consider sets of the form $\left\{ x\in X\mid \varphi (x)\right\}$; that is, we may only allow set-builder notation to construct subsets of pre-existing sets. The axioms of ZFC also prohibit a set from containing itself using the \emph{axiom of regularity}, which is different from set-builder notation.
+\end{remark}
+
+
+What we have listed so far is a human-comprehendable list of the constructions axiomatized by ZFC, along with some miscellanious remarks. However, there are more important constructions in set theory that we must consider. In axiomatic set theory, the existence of these constructions must be proven. However, we will take their existence for granted.
+
+\begin{definition}\label{dfn:intersection}
+  Let $X,Y$ be sets. The \emph{intersection} $X \cap Y$ is the set
+  \[
+    X \cap Y = \left\{ x\in X \cup Y \mid x\in X \text{ and } x\in Y \right\} 
+  \]
+  of elements that belong to both $X$ \emph{and} $Y$. If $\mathcal{F} $ is an infinite family of sets, then we also have the set
+  \[
+    \cap \mathcal{F} = \left\{ x\mid \forall X\in \mathcal{F} , x\in X \right\} 
+  \]
+  of elements that belong to \emph{all} sets in $\mathcal{F} $. We typically write
+  \[
+    \cap \mathcal{F} = \bigcap_{X\in \mathcal{F} } X
+  .\]
+\end{definition}
+Two sets are equal if they have the same elements. For example, $\left\{ x,y \right\} =\left\{ y,x \right\} $. In particular, sets are \emph{unordered} collections of objects. However, it's often important to have \emph{ordered} collections of objects. We use ordered \emph{tuples} to keep track of this data. For now, we introduce the definition of an ordered pair; ordered tuples for more elements can be constructed later.
+\begin{definition}\label{dfn:ordered-pair}
+  Let $x,y$ exist. Then there is an \emph{ordered pair} denoted $(x,y)$, which is an ordered set consisting of the elements $x$ and $y$, where $x$ is the first element and $y$ is the second element.
+\end{definition}
+
+Ordered pairs can be constructed from sets by defining $(x,y) \coloneqq \left\{ \left\{ x \right\} ,\left\{ x,y \right\}  \right\} $. We then view the first element of the pair as the set which contains only one element $\left\{ x \right\} $, and the second element of the pair is the element of the set containing two elements $s\in \left\{ x,y \right\} $ such that $s\notin \left\{ x \right\} $. Note that for the pair $(x,x)$, we have $\left\{ \left\{ x \right\} ,\left\{ x,x \right\}  \right\} =\left\{ \left\{ x \right\} ,\left\{ x \right\}  \right\} =\left\{ \left\{ x \right\}  \right\} $. Hence we interpret the set $\left\{ \left\{ x \right\}  \right\} =(x,x)$.
+
+\begin{definition}\label{dfn:product}
+  Let $X,Y$ be sets. The \emph{product} or \emph{cartesian product} $X\times Y$ is the set
+  \[
+    X\times Y=\left\{ (x,y) \mid x\in X\text{ and } y\in Y \right\} 
+  \]
+  of all ordered pairs $(x,y)$ with $x\in X$ and $y\in Y$.
+\end{definition}
+The construction of the cartesian product in axiomatic set theory is quite involved. One simple approach is to recognize $(x,y) = \left\{ \left\{ x \right\} ,\left\{ x,y \right\}  \right\} $ as a subset of the union $\mathcal{P} (X) \cup \mathcal{P} (X \cup Y)$, and to use set-builder notation to select the elements of this set which are equal to ordered pairs. There is another approach using the \emph{axiom of replacement}, but it's somewhat involved and we omit it here.
+
+
+\begin{definition}\label{dfn:function}
+  Let $X,Y$ be sets. A \emph{function} or \emph{map} $f$ from $X$ to $Y$, written $f : X \to Y$, is a subset $f \subseteq X\times Y$ with the property that for all $x\in X$, there is exactly one $y\in Y$ such that $(x,y)\in f$. We write $f(x)=y$ if and only if $(x,y)\in f$, and think of it as a rule assigning each $x\in X$ to some $f(x)=y\in Y$. The set $X$ is called the \emph{domain} of $f$, and is sometimes denoted $\dom f$, and the set $Y$ is called the \emph{codomain} of $f$, and is sometime denoted $\cod f$.
+\end{definition}
+
+By \cref{dfn:equality-sets}, two functions $f,g : X \to Y$ are equal if and only if they have the same elements. This is equivalent to the statement that for all $x\in X$, we have $f(x)=g(x)$. Hence to prove equality of functions, it suffices to choose an arbitrary element $x\in X$, and show $f(x) = g(x)$. We write $f=g$ to denote this situation.
+
+\begin{notation}
+  There are various important notations associated to functions. If $f : X \to Y$ is a function, then we may also denote this by the diagram
+  \[
+    \begin{tikzcd}[row sep = 2.5em, column sep = 2.5em]
+    X\ar[" f ", r]  & Y.
+  \end{tikzcd}
+  \]
+  We may omit the $f$ and speak of ``a function $X\to Y$''. Rather than saying $f(x)=y$, we may instead write $f : x\mapsto y$ or simply $x\mapsto y$, and we read this as ``$f$ maps $x$ to $y$''.
+\end{notation}
+
+
+\begin{definition}\label{dfn:composition}
+  Let $X,Y,Z$ be sets, and $f : X \to Y$, $g : Y \to Z$ maps. Then there is a function $g\circ f : X \to Z$ defined by $(g\circ f)(x) = g(f(x))$.
+\end{definition}
+We prove that \cref{dfn:composition} indeed yields a function. Let $x\in X$. Then since $f$ is a function, $f(x)\in Y$ exists, and since $g$ is a function, $g(f(x))\in Z$ exists. Since $f,g$ are functions, both $f(x)$ and $g(f(x))$ are necessarily unique. Hence $g\circ f$ exists. We call this the \emph{composite} of $g$ and $f$, and we call the $\circ $ operation \emph{composition}.
+
+\begin{requiredlemma}[Tao 3.3.15]\label{lma:properties-composition}
+  The following properties of functions hold.
+  \begin{enumerate}
+    \item Let $W,X,Y,Z$ be sets, and let $f : W \to X$, $g : X \to Y$, and $h : Y \to Z$ be functions. Then $h\circ (g\circ f) = (h\circ g)\circ f$.
+    \item Let $X,Y$ be sets. Let $1_X : X \to X$ be the function $1_X(x)=x$, and let $1_Y : Y \to Y$ be the function $1_Y(y)=y$. Then for all $f : X \to Y$, we have $f\circ 1_X = f$ and $1_Y \circ f=f$.
+  \end{enumerate}
+\end{requiredlemma}
+\begin{proof}
+  As noted previously, in order to show the equality of two functions $a,b : A \to B$, it suffices to shoow $a(x)=b(x)$ for any $x\in A$.
+
+  (1) Let $x\in X$. Then
+  \[
+    (h\circ (g\circ f))(x) = h((g\circ f)(x)) = h(g(f(x))),
+  \]
+  \[
+    ((h\circ g)\circ f)(x) = (h\circ g)(f(x)) = h(g(f(x)))
+  .\]
+  Thus composition is associative.
+
+  (2) Let $x\in X$. We have
+  \[
+    (1_Y\circ f)(x) = 1_Y(f(x)) = f(x),
+  \]
+  \[
+    (f\circ 1_X)(x) = f(1_X(x)) = f(x)
+  .\]
+\end{proof}
+\begin{corollary}\label{cor:category-set}
+  There is a category $\Set $ whose objects are sets and whose morphisms are functions. Composition is given by function composition and the identity morphism for a set $X$ is the function $1_X$ as defined in \cref{lma:properties-composition}.
+\end{corollary}
+
+\begin{notation}
+  If $X$ is a set, we call the function $1_X : X \to X$ defined by $1_X(x)$ the \emph{identity map}, \emph{identity function}, \emph{identity morphism}, or simply the \emph{identity} on $X$. When no confusion is possible between other notations, we will supress the subscript $X$ and write this function simply as 1.
+\end{notation}
+
+We have now developed enough machinery in order to actually recover the Peano axioms from set theory.
+
+\begin{definition}\label{dfn:successor}
+  Let $x$ be a set. Define the set $s(x)$ to be the set $x \cup \left\{ x \right\} $. We call $s(x)$ the \emph{successor} of $x$.
+\end{definition}
+
+\begin{definition}\label{dfn:inductive-set}
+  Let $X$ be a set. We say $X$ is \emph{inductive} if $\varnothing \in X$ and for all $x\in X$, we have $s(x)\in X$.
+\end{definition}
+
+The axioms of ZFC posit the existence of at least one inductive set; this axiom is called the \emph{axiom of infinity}. We will also posit the existence of at least one inductive set, allowing us to make the following definition.
+
+\begin{definition}\label{dfn:naturals-redefined}
+  Let $X$ be an inductive set, and let $\mathcal{I} (X)$ be all inductive sets $Y$ such that $Y \subseteq X$. In set builder notation,
+  \[
+    \mathcal{I} (X) \coloneqq \left\{ Y\in \mathcal{P} (X) \mid \varnothing \in Y \text{ and } y\in Y \implies s(y)\in Y \right\} 
+  .\]
+  Define the \emph{natural numbers} to be the intersection
+  \[
+    \mathbb{N} \coloneqq \bigcap_{Y\in \mathcal{I} (X)} Y
+  .\]
+\end{definition}
+
+The idea behind this definition is as follows. The natural numbers are clearly an inductive set: they contain 0, and given any number $n$, there is a number $s(n)$ coming after $n$. In fact, all inductive sets should contain the natural numbers, since we can think of them as containing only $\varnothing $ and its successors, which all inductive sets are. Thus, $\mathbb{N} $ should be the smallest inductive subset of any inductive set. The way to pick out the smallest inductive subset is to take the intersection over all inductive subsets. We can now verify that the Peano axioms are true in this setting, justifying this intuition.
+
+\begin{proposition}\label{prp:peano}
+  With this definition of $\mathbb{N} $ and $s$, the Peano \cref{axiom:1,axiom:2,axiom:3,axiom:4,axiom:5} are satisfied.
+\end{proposition}
+\begin{proof}
+  (1) Peano axiom 1 posits the existence of 0. Define $0 \coloneqq \varnothing $. By \cref{dfn:naturals-redefined}, it
+
+  (2) Peano axiom 2 posits the existence of $s$. By \cref{dfn:successor}, $s$ exists. The Peano axiom 2 also claims that if $n\in \mathbb{N} $, then $s(n)\in\mathbb{N} $. It suffices to show that 
+
+  (3) Peano axiom 3 posits that $s(n)$ is not 0 for any $n\in\mathbb{N} $. Let $n\in\mathbb{N} $. Then $n\in \left\{ n \right\} \subseteq n \cup \left\{ n \right\} =s(n)$ implies $n\in s(n)$, hence $s(n)$ is nonempty, and is thus not 0.
+
+  (5) Peano axiom 5 posits the existence of induction. We may rephrame this as the following statement. If $S \subseteq \mathbb{N} $ is a set such that $0\in S$, and $n\in S$ implies $s(n)\in S$, then $S=\mathbb{N} $. Since \cref{dfn:naturals-redefined} is extremely informal, a proper rigorous proof is not possible. For a proper proof, see \cite{peano-zfc}, where I establish the Peano axioms directly from ZFC.
+
+  (4) Peano axiom 4 posits that $s$ is injective. For this proof, it is important to note that set theory has an \emph{axiom of regularity}, which prohibits $X\in X$, and also prohibits statements of the form $X\in Y\in X$. More generally, there are no membership chains $X_0 \in X_1\in \cdots \in X_n\in X_0$.
+
+  Let $n,m\in\mathbb{N} $ with $s(n)=s(m)$. Thus $n\in s(n)=s(m)$ implies $n\in m \cup \left\{ m \right\} $. If $n\in \left\{ m \right\} $, then $n=m$ so we are done. Suppose for contradiction that $n\in m$. Using $m\in s(m) = s(n)$, we have $m\in n \cup \left\{ n \right\} $. If $m\in \left\{ n \right\} $, then $m=n$. Hence we have $n\in m=n$, and thus $n\in n$, a contradiction by the axiom of regularity. Hence we take $m\in n$. But $n\in m$, hence $m\in n \in m$, also a contradiction by the axiom of regularity.
+\end{proof}

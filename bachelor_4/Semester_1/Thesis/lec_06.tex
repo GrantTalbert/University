@@ -1,0 +1,156 @@
+\lecture{6}{Thu 05 Nov 2026 10:52}{I dont know}
+
+- something about wicks thm
+- lattice VAs
+- Winfty?
+
+Let's start with Wick's theorem to do some computations for the OPE for the stress-energy tensors. This requires the notion of \emph{contraction} of two fields. Define the \emph{contraction} of two fields $a(z),b(w)$ is given by
+\[
+  a(z)b(w) - : a(z)b(w) :
+.\]
+Compute
+\[
+  a(z)b(w) - : a(z)b(w) : = a(z)b(w) - a(z)_+b(w) - b(w)a(z)_- = (a(z)-a(z)_+)b(w) - b(w)a(z)_-
+\]
+\[
+  =a(z)_-b(w) - b(w)a(z)_- = [a(z)_-,b(w)]
+.\]
+Wick's theorem allows us to compute the product $a(z)b(w)$ using contractions.
+
+\begin{lemma}\label{lma:wick}
+  If $a_1(z), \ldots , a_n(z),b_1(w), \ldots , b_m(w)$ are mutually local free bosonic fields, then
+  \[
+    : a_1(z) \cdots a_n(z) : : b_1(w) \cdots b_m(w)
+  \]
+  can be calculated as follows. A \emph{multiple pairing} $B$ is a collection of ordered pairs of fields $(a_i(z),b_j(w))$, where each field appears in at most one pair in $B$. Then we have
+  \[
+    \sum_{B} : P(z)Q(w) :_{B} ,
+  \]
+  where $: P(z) Q(w) :_B$ is given by contracting each pair in $B$, and multiplying by the normally ordered product of other terms.
+\end{lemma}
+
+For example, for fields $a(z),b(w)$, we have
+\[
+  a(z)b(w) = : a(z)b(w) :_{\varnothing } + : a(z)b(w) :_{(a(z),b(w))} = : a(z)b(w) : + [a(z)_-,b(w)]
+.\]
+This agrees with the ope: recall in the proof of \cref{prp:commutator-expansion}, we computed that
+\[
+  [\phi(z)_-, \psi (w)] + : \phi (z) \psi (w) : = \phi (z)\psi (w),
+\]
+and in particular we were able to compute that, provided $\phi ,\psi $ satisfy condition (1),
+\[
+  [\phi (z)_-,\psi (w)] = \sum_{j=0}^{N-1} \frac{\gamma _j(w)}{(z-w)^{j+1} } 
+\]
+for some fields $\gamma _j$.
+
+
+So for example, Virasoro. Recall the stress energy tensor $T(z)$ is conformal dimension 2 with
+\[
+  T(z) = \sum_{n\in\mathbb{Z} } L_nz^{-n-2}
+.\]
+We derived previously using the OPE that
+\[
+  T(z)T(w) = \frac{c/2}{(z-w)^4} + \frac{2T(w)}{(z-w)^2} + \frac{\partial _wT(w)}{z-w} + : T(z)T(w) :
+.\]
+Moreover, this encodes the commutation relations of Virasoro.
+
+Let's consider Heisenberg's conformal structure via Wick with central charge 1, i.e. $\lambda =0$. Consider the field in Heisenberg
+\[
+  T(z)=\frac{1}{2} : b(z)b(z) :
+.\]
+We can use Wick's theorem to write
+\[
+  T(z)T(w) = \frac{1}{4} \left( : b(z)^2b(w)^2 : + 4 [b(z)_-,b(w)] : b(z)b(w) : + 2 [b(z)_-,b(w)]^2 \right) 
+.\]
+We previously saw the contraction
+\[
+  [b(z)_-,b(w)] = \frac{1}{(z-w)^2} 
+.\]
+Hence our expansion for $T(z)T(w)$ is
+\[
+  =\frac{: b(z)^2b(w)^2 :}{4} + \frac{: b(z)b(w) :}{(z-w)^2} + \frac{1}{2(z-w)^4} 
+.\]
+Since normal ordering remove the singularity on the diagonal, we taylor expand $: b(z)b(w) :$ at $z=w$ to write
+\[
+  : b(z) b(w) : = \sum_{n\geq 0} \frac{(z-w)^n}{n!} \partial _w^n : b(w)b(w) : = \sum_{n\geq 0} \frac{(z-w)^n}{n!} : \partial_w^n b(w) b(w) :
+.\]
+Since we are dividing by $(z-w)^2$ in our expansion, all terms of order $n>2$ are regular, hence they don't contribute to the singular OPE. So we have
+\[
+  T(z)T(w) = \frac{: b(z)^2 b(w)^2 :}{4} + \frac{1}{2(z-w)^4} + \frac{: b(w)^2 :}{(z-w)^2} + \frac{: \partial _w b(w)b(w) :}{z-w} + \frac{: \partial _w^2 b(w)b(w) :}{2} + O(2)
+.\]
+Note that $2T(w) = : b(w)^2 :$ and that $\partial _w T(w) = \partial _w : b(w)^2: /2$, hence we can rewrite
+\[
+  = \frac{: b(z)^2 b(w)^2 :}{4} + \frac{1}{2(z-w)^4} + \frac{2T(w)}{(z-w)^2} +\frac{ \partial _wT(w)}{z-w} + \frac{: \partial _w^2 b(w)b(w) :}{2} + O(2)
+.\]
+Collect the nonsingular terms into the regular part of the OPE, yielding the singular OPE for $T(z)T(w)$ is
+\[
+  \frac{1}{2(z-w)^4} + \frac{2T(w)}{(z-w)^2} + \frac{\partial _wT(w)}{z-w} + : T(z)T(w) :
+.\]
+Since $c=1$, this is indeed the Virasoro OPE. This in particular proves the conformal structure of Heisenberg.
+
+Now more generally, we can take $T_{\lambda } (z) = T(z) + \lambda \partial _zb(z)$ for any $\lambda \in\mathbb{C} $ and still obtain a conformal vector. We expand
+\[
+  T_{\lambda } (z)T_{\lambda } (w) = T(z)T(w) + \lambda T(z)\partial _wb(w) + \lambda \partial _zb(z)T(w) + \lambda ^2 \partial _zb(z) \partial _wb(w)
+.\]
+The two middle terms will cancel as follows. By Wick's theorem, expand $\partial _zb(z)T(w)$ as
+\[
+  = : \partial _zb(z) T(w) : + [ \partial _zb(z)_-, T(w)]
+.\]
+The first term falls into the regular terms, so only the latter term will be singular. Now $T(w) = \frac{1}{2} : b(w)^2 :$, so the Leibniz rule computes
+\[
+  [ \partial _zb(z)_-, \frac{1}{2} : b(w)^2 : ] = \frac{1}{2} [\partial _zb(z)_{-} ,b(w)]b(w) + \frac{1}{2} b(w) [ \partial _zb(z)_{-} ,b(w)]
+.\]
+Observe that
+\[
+  [\partial _zb(z)_{-} ,b(w)] = \partial _z [b(z)_-,b(w)] = \partial _z \left( \frac{1}{(z-w)^2}  \right) = -\frac{2}{(z-w)^3} 
+.\]
+Hence this term is
+\[
+  \frac{1}{2} \left( -\frac{2b(w)}{(z-w)^3} -\frac{2b(w)}{(z-w)^3}  \right) = -\frac{2b(w)}{(z-w)^3} 
+.\]
+Now we also have
+\[
+  T(z)\partial _wb(w) = \partial _w (T(z)b(w)) = \frac{1}{2} \partial _w \left( : b(z) ^2 : b(w) \right) 
+.\]
+Wick's theroem computes the thing inside as
+\[
+  : b(z)^2 b(w) : + 2 b(z) [ b(z)_{-} ,b(w)] = : b(z)^2b(w) : + \frac{2b(z)}{(z-w)^2} 
+.\]
+The first term is regular, so we can drop it. We can then Taylor expand $b(z)$ around $z=w$ to rewrite
+\[
+  \frac{2b(z)}{(z-w)^2} = \frac{b(w)}{(z-w)^2} + \frac{2b(w)}{z-w} 
+.\]
+Hence up to regular terms,
+\[
+  T(z)\partial _wb(w) = \frac{1}{2} \partial _w \left( \frac{b(w)}{(z-w)^2} + \frac{2b(w)}{z-w}  \right) = \frac{2b(w)}{(z-w)^3} + \frac{2 \partial _wb(w)}{(z-w)^2} + \frac{\partial _w^2 b(w)}{z-w} 
+.\]
+Note that the order 3 poles of these two expansions cancel. Hence
+\[
+  T(z)\partial _wb(w) + \partial _zb(z)T(w) \sim \frac{2 \partial _wb(w)}{(z-w)^2} + \frac{\partial _w^2 b(w)}{z-w} 
+.\]
+Now very simply,
+\[
+  \lambda ^2\partial _zb(z) \partial _wb(w) = \partial _z \partial _w (b(z)b(w)) 
+.\]
+Wick's theorem implie that the singular part is just
+\[
+  \lambda ^2\frac{\partial }{\partial z} \frac{\partial }{\partial w} \frac{\lambda ^2}{(z-w)^2} = -\frac{6\lambda ^2}{(z-w)^4} 
+.\]
+We thus obtain the expression for the singular part of $T_\lambda (z)T_\lambda (w)$ is
+\[
+  \frac{1}{2(z-w)^4} + \frac{2T(w)}{(z-w)^2} + \frac{\partial _wT(w)}{z-w} + \lambda \left( \frac{2 \partial _wb(w)}{(z-w)^2} + \frac{\partial _w^2 b(w)}{z-w}  \right) - \frac{6\lambda ^2}{(z-w)^4} 
+.\]
+Grouping terms and recalling $T_\lambda (z) = T(z) + \lambda \partial _zb(z)$, we obtain
+\[
+  T_\lambda (z)T_\lambda (w) \sim \frac{\frac{1-12\lambda ^2}{2} }{(z-w)^4} + \frac{2T_\lambda (w)}{(z-w)^2} + \frac{\partial _wT(w)}{z-w} 
+.\]
+Hence this is conformal with central charge $1-12\lambda ^2$.
+
+
+\subsection{WARNING}
+
+In abstract virasoro,
+\[
+  L_{1}\omega =L_{1}L_{-2} |0\rangle = [L_{1},L_{-2} |0\rangle] = L_{-1} |0\rangle = T|0\rangle = 0
+.\]
+

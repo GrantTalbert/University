@@ -13,13 +13,13 @@ In order to properly introduce modules, we need to be a little more precise abou
 \end{definition}
 
 \begin{remark}\label{rmk:rng}
-	Many authors, especially for undergraduate texts, do not require that rings have a unit $1$. They would refer to a ring with a unit as a \emph{unital ring}. However, most rings in practice (and all rings I personally work with) have an element $1$, so I include a unit in the definition of a ring. This is a fairly standard convention. A ring without a unit is then referred to as an \emph{rng} (we remove the ``i'' since ``i'' stands for ``identity'').
+	Many authors, especially for undergraduate texts, do not require that rings have a unit $1$. They would refer to a ring with a unit as a \emph{unital ring}. However, most rings in practice (and all rings I personally work with) have an element $1$, so I include a unit in the definition of a ring. These are both fairly standard conventions, and you would be justified in either agreeing or disagreeing with my convention. A ring without a unit is then referred to (in my convention) as an \emph{rng} (we remove the ``i'' since ``i'' stands for ``identity'').
 \end{remark}
 
-Rings are one of the most general type of interesting algebra that has two operations $+,\cdot $. It's possible to make more general algebras with two operations, but they're much less interesting. For example, without the associativie property for multiplication, it would be incredibly hard to work with rings at all. Without the distributive property, there would be no relationship between addition and multiplication, meaning it would be weird to even think of a ring as an algebra with 2 operations.
+Rings are one of the most general type of interesting algebra that has two operations $+,\cdot $. It's possible to make more general algebras with two operations, but they're much less interesting. For example, without the associativie property for multiplication, it would be incredibly hard to work with rings at all. Without the distributive property, there would be no relationship between addition and multiplication, meaning it would be weird to even think of a ring as an algebra with 2 operations; one could just consider each operation fully independently of the other.
 
 \begin{example}\label{ex:ring-1}
-	The integers $\mathbb{Z} $ are a ring, using normal addition and multiplication. So are the real numbers $\mathbb{R} $, the rational numbers $\mathbb{Q} $, and the complex numbers $\mathbb{C} $. All of these rings have the property that $ab=ba$. Such a ring is known as a \emph{commutative ring}. The natural numbers $\mathbb{N} =\left\{ 0,1,2, \ldots  \right\} $ are \emph{not} a ring, since they are not a group. Natural numbers only contain non-negative integers, meaning they don't contain additive inverses, since the inverse of a non-negative integer is negative. However, $\mathbb{N} $ satisfies every other axiom of a ring, yielding a structure known as a \emph{rig} (we remove the ``n'' since ``n'' stands for ``negative''). I personally know of zero applications of rigs.
+	The integers $\mathbb{Z} $ are a ring, using normal addition and multiplication. So are the real numbers $\mathbb{R} $, the rational numbers $\mathbb{Q} $, and the complex numbers $\mathbb{C} $. All of these rings have the property that $ab=ba$. Such a ring is known as a \emph{commutative ring}. The natural numbers $\mathbb{N} =\left\{ 0,1,2, \ldots  \right\} $ are \emph{not} a ring, since they are not a group. Natural numbers only contain non-negative integers, meaning they don't contain additive inverses, since the inverse of a non-negative integer is negative. However, $\mathbb{N} $ satisfies every other axiom of a ring, yielding a structure known as a \emph{semiring} or a \emph{rig} (we remove the ``n'' since ``n'' stands for ``negative''). I personally know of zero applications of rigs, so we will not discuss them further.
 \end{example}
 
 \begin{example}\label{ex:ring-2}
@@ -27,18 +27,19 @@ Rings are one of the most general type of interesting algebra that has two opera
 \end{example}
 
 \begin{example}\label{ex:ring-3}
-	Let $R$ be any \emph{commutative} ring. We can define a new ring called $R[x]$ called the \emph{polynomial ring over $R$}. Elements of this ring are polynomial functions $R\to R$, meaning if $p\in R[x]$, then we can write
+  Let $R$ be any \emph{commutative} ring, such as $\mathbb{R} $ or $\mathbb{C} $. We can define a new ring called $R[x]$ called the \emph{polynomial ring over $R$}. Elements of this ring are \emph{formal polynomials} with coefficients in $R$, meaning if $p\in R[x]$, then we can write
 	\[
 		p(x) = \sum_{i=0}^n r_i x^i
 	\]
-	for some coefficients $r_i\in R$. Addition and multiplication are defined in the exact way you would expect. Polynomial rings are extremely important in \emph{commutative algebra}, which can generally be described as the study of commutative rings (and similar algebras).
+	for some coefficients $r_i\in R$. Addition and multiplication are defined in the exact way you would expect (the formulas are quite messy, but addition is termwise and multiplication just distributes over addition). Polynomial rings are extremely important in \emph{commutative algebra}, which can generally be described as the study of commutative rings (and similar algebras).
 \end{example}
 
 We can now define modules over a ring $R$.
 
 \begin{definition}\label{dfn:module}
-	Let $R$ be a ring. Then an \emph{$R$-module} is an abelian group $(M,+)$ and an operation $\cdot : R\times M \to M$ called \emph{scalar multiplication} such that the following properties hold:
+	Let $R$ be a ring. Then an \emph{$R$-module} is a set $M$ and two operations $+: M\times M \to M$ called \emph{addition} and $\cdot : R\times M \to M$ called \emph{scalar multiplication} such that the following properties hold:
 	\begin{enumerate}
+    \item The pair $(M,+)$ is an abelian group.
 		\item For all $m\in M$, if $1\in R$ is the unit, then $1m=m$.
 		\item For all $r,s\in R$ and $m\in M$, we have $(rs)m=r(sm)$.
 		\item For all $r\in R$ and all $m,n\in M$, we have $r(m+n)=r m+rn$.
@@ -46,10 +47,23 @@ We can now define modules over a ring $R$.
 	\end{enumerate}
 \end{definition}
 
+\begin{warning}\label{warning:parity}
+  If $R$ is not a commutative ring, then there is some extra book-keeping that must be done. In particular, \cref{dfn:module} is the definition of a \emph{left} $R$-module, where multiplication is done $R\times M\to M$ (i.e. $(r,m)\mapsto r m$). However, there is also the notion of a \emph{right} $R$-module, where multiplication is done $M\times R\to M$ (i.e. $(m,r)\mapsto mr$). This might seem to not matter, since we could just define $r m = m r$, but if $R$ is not commutative then this fails:
+  \[
+    s r m = (sr)m = m(sr),\qquad s r m = s(r m) = s(mr) = (mr)s = m r s
+  .\]
+  But this isn't necessarily true, since we might not have $sr=rs$. Regardless, much of the theory we develop in this talk can still be done in the setting of noncommutative rings by simply replacing every mention of the word ``module'' with ``left module''. Not all of linear algebra generalizes so neatly, but even the parts that don't perfectly generalize perfectly still generalize in a reasonable way. Regardless, I believe this extra level of bookkeeping is unnecessary for an introductory talk, so we will work only over commutative rings.
+\end{warning}
+
+\begin{convention}
+  Unless specified otherwise, every ring $R$ is assumed to be commutative, i.e. $ab=ba$ for all $a,b\in R$.
+\end{convention}
+
+
 \begin{remark}\label{rmk:modules-as-morphisms}
-	This remark should not be given during the talk. There is an alternative definition of a module, which is somewhat more complex but much cleaner. Given rings $R,S$, a \emph{ring homomorphism} is a function $\varphi : R \to S$ such that for all $r_1,r_2\in R$,
+	There is an alternative definition of a module, which is somewhat more complex but much cleaner. Given rings $R,S$, a \emph{ring homomorphism} is a function $\varphi : R \to S$ such that for all $r_1,r_2\in R$,
 	\[
-		\varphi (r_1+r_2) = \varphi (r_1)+\varphi (r_2)\qquad \text{and} \qquad \varphi (r_1r_2)=\varphi (r_1)\varphi (r_2)
+		\varphi (r_1+r_2) = \varphi (r_1)+\varphi (r_2)\quad \text{and} \quad \varphi (r_1r_2)=\varphi (r_1)\varphi (r_2)\quad \text{and} \quad\varphi (1)=1
 	.\]
 	Let $(M,+)$ be an abelian group, and write $\End_{\Ab }(M) $ for the set of all group homomorphisms $M\to M$ (we call such a map a \emph{group endomorphism}). If $f,g\in \End_{\Ab } (M)$, then we define the functions $f+g$ and $f\circ g$ as follows: for all $m\in M$,
 	\[
@@ -59,7 +73,7 @@ We can now define modules over a ring $R$.
 	\[
 		r m\coloneqq \rho (r)(m)
 	.\]
-	All of the properties listed in \cref{dfn:module} can be proven from this definition.
+  All of the properties listed in \cref{dfn:module} can be proven from this definition. In view of warning \ref{warning:parity}, this defines a \emph{left} $R$-module when $R$ is noncommutative.
 \end{remark}
 
 There are a ton of great examples of $R$-modules. We will go through a few.
@@ -73,16 +87,20 @@ There are a ton of great examples of $R$-modules. We will go through a few.
 \end{example}
 
 \begin{example}\label{ex:module-2}
-	Let's look at a more concrete example. First, any vector space over $\mathbb{R} $ is an $\mathbb{R} $-module. Similarly, any vector space over $\mathbb{C} $ is a $\mathbb{C} $-module. I will later define a \emph{field} as a particular type of ring, and we will define a vector space to be a module over a field.
+  Let's look at a more concrete example. First, any vector space over $\mathbb{R} $ is an $\mathbb{R} $-module. Similarly, any vector space over $\mathbb{C} $ is a $\mathbb{C} $-module. I will later define a \emph{field} as a particular very nice type of ring, and we will define a vector space to be a module over a field. The reason vector spaces are given a special name is because they turn out to be much easier to work with than arbitrary modules, as we will see shortly.
 \end{example}
 
 \begin{example}\label{ex:module-3}
-	A module can be a module over multiple rings at once. For example, any ring $R$ is an abelian group, and thus a $\mathbb{Z} $-module. However, $R$ is also an $R$-module, where the scalar multiplication is just normal ring multiplication.
+  A module can be a module over multiple rings at once. For example, any ring $R$ is an abelian group, and thus a $\mathbb{Z} $-module. However, $R$ is also an $R$-module, where the scalar multiplication is just normal ring multiplication. Hence a ring $R$ is both a $\mathbb{Z} $-module \emph{and} an $R$-module. More generally, if $R,S$ are commutative\footnote{This is a technicality used to simplify the definition.} rings and $M$ is both an $R$-module and an $S$-module, and the scalar multiplications are compatible in the sense that for all $r\in R$, $s\in S$, and $m\in M$,
+  \[
+    r(sm) = s(r m)
+  ,\] 
+  then we call $M$ an $(R,S)$-bimodule.
 \end{example}
 
 
 \begin{example}\label{ex:module-4}
-	Here's a more complex, but more concrete and \emph{very useful} example. A \emph{vector field} on $\mathbb{R} ^3$ is a function $X : \mathbb{R} ^3 \to \mathbb{R} ^3$. Recall that $\mathbb{R} ^3$ is a vector space, meaning that for any point $(x,y,z)\in\mathbb{R} ^3$, the vector field $X$ produces a vector $X(x,y,z)\in\mathbb{R} ^3$. Note that if I multiply this vector by a scalar $c\in\mathbb{R} $, I get a new vector $c\cdot X(x,y,z)\in\mathbb{R} ^3$. We can use this fact to give the set of vector fields on $\mathbb{R} ^3$ the structure of a $C^\infty (\mathbb{R} ^3)$-module.
+  Here's a more complex, but more concrete and \emph{very useful} example. A \emph{vector field} on $\mathbb{R} ^3$ is a function $X : \mathbb{R} ^3 \to \mathbb{R} ^3$. Recall that $\mathbb{R} ^3$ is a vector space, meaning that for any point $(x,y,z)\in\mathbb{R} ^3$, the vector field $X$ produces a vector $X(x,y,z)\in\mathbb{R} ^3$. Note that if I multiply this vector by a scalar $c\in\mathbb{R} $, I get a new vector $c\cdot X(x,y,z)\in\mathbb{R} ^3$. We can use this fact to give the set of vector fields on $\mathbb{R} ^3$ the structure of a $C^\infty (\mathbb{R} ^3)$-module.
 
 	First, let $\mathfrak{X} (\mathbb{R} ^3)$ be the set of all vector fields on $\mathbb{R} ^3$. Define $C^\infty (\mathbb{R} ^3)$ to be the set of all \emph{smooth functions} $f : \mathbb{R} ^3 \to \mathbb{R} $. Here, smooth simply means that any possible combination of partial derivatives of $f$ exist. We can give $C^\infty (\mathbb{R} ^3)$ the structure of a ring by using the ring structure of $\mathbb{R} $. If $f,g\in C^\infty (\mathbb{R} ^3)$, then we define the new smooth functions $f+g$ and $f\cdot g$ as follows:
 	\[
@@ -97,4 +115,4 @@ There are a ton of great examples of $R$-modules. We will go through a few.
 	Since $f(x,y,z)\in\mathbb{R} $, we have that $f(x,y,z)$ is just a number, i.e. a \emph{scalar}. Since $X(x,y,z)$ is a vector in $\mathbb{R} ^3$, we know how to multiply it by a scalar. Thus, multiplying $f(x,y,z)$ and $X(x,y,z)$ can not only be done, but produces a new element of $\mathbb{R} ^3$! Thus, $fX : \mathbb{R} ^3 \to \mathbb{R} ^3$ is indeed a vector field.
 \end{example}
 
-\Cref{ex:module-4} is a more complex example of a module, and it can be difficult to understand at first. However, a \emph{ton} of modules over rings of smooth functions (or other types of functions, eg. continuous, holomorphic) show up in geometry. I won't use many more examples from geometry in these notes to keep them more understandable, but since one of the most interesting applications of module theory is with modules of this form in geometry, it's important (and very cool) to at least know about this.
+\Cref{ex:module-4} is a more complex example of a module, and it can be difficult to understand at first. However, a \emph{ton} of modules over rings of smooth functions (or other types of functions, eg. continuous, holomorphic, locally rational) show up in geometry. I won't use many more examples from geometry in these notes to keep them more understandable, but since one of the most interesting applications of module theory is with modules of this form in geometry, it's important (and very cool) to at least know about this.

@@ -16,55 +16,133 @@
 \begin{document}
 \makeproblem
 
+Unless otherwise specified, all affine varieties are over the algebraically closed field $k$.
+
 \begin{problem}\label{prob:1}
 	Let $X$ be an affine variety. Show that the coordinate ring $A(X)$ is a field if and only if $X$ is a single point.
 \end{problem}
 \begin{proof}
-	($\implies $) Let $X=\left\{ p \right\} \subseteq \mathbb{A}_k^n$ be a point, and write $p=(p_1, \ldots , p_n)$. Note that $p$ is precisely the vanishing locus of the ideal $J = (x_1 - p_1, \ldots , x_n - p_n)$. Note that this is clearly a maximal ideal, since $k[x_1, \ldots , x_n] / J \cong k$ is a field. By Hilbert's Nullstellensatz, $A(X) = k[x_1, \ldots , x_n] / I(V(J)) \cong k[x_1, \ldots , x_n] / \sqrt{J} $. Since all maximal ideals are radical, $\sqrt{J} =J$. Hence, $A(X) \cong k$.
+	($\impliedby $) Let $X=\left\{ p \right\} \subseteq \mathbb{A}_k^n$ be a point, and write $p=(p_1, \ldots , p_n)$. Note that $p$ is precisely the vanishing locus of the ideal $J = (x_1 - p_1, \ldots , x_n - p_n)$. Note that this is clearly a maximal ideal, since $k[x_1, \ldots , x_n] / J \cong k$ is a field. By Hilbert's Nullstellensatz, $A(X) = k[x_1, \ldots , x_n] / I(V(J)) \cong k[x_1, \ldots , x_n] / \sqrt{J} $. Since all maximal ideals are radical, $\sqrt{J} =J$. Hence, $A(X) \cong k$.
 
-	($\impliedby $) Now let $X$ be an affine variety such that $A(X)$ is a field. Then $I(X)$ is necessarily a maximal ideal. By the above argument, any point $p\in X$ yields an ideal $I(p) = (x_1 - p_1, \ldots , x_n - p_n)$. Since Hilbert's Nullstellensatz is inclusion-reversing and $\left\{ p \right\} \subseteq X$, we have $I(X) \subseteq I(p)$. Since $I(X)$ is maximal, we have $I(X) = I(p)$. Since $V(I(X)) = X$, we have $X = V(I(p)) = \left\{ p \right\} $ by the Nullstellensatz, hence $X$ is a point.
+	($\implies $) Now let $X$ be an affine variety such that $A(X)$ is a field. If $X=\varnothing $, then $A(X) = 0$ is not a field, so $X$ is nonempty. $I(X)$ is necessarily a maximal ideal. By the above argument, any point $p\in X$ yields an ideal $I(p) = (x_1 - p_1, \ldots , x_n - p_n)$. Since Hilbert's Nullstellensatz is inclusion-reversing and $\left\{ p \right\} \subseteq X$, we have $I(X) \subseteq I(p)$. Since $I(X)$ is maximal, we have $I(X) = I(p)$. Since $V(I(X)) = X$, we have $X = V(I(p)) = \left\{ p \right\} $ by the Nullstellensatz, hence $X$ is a point.
 \end{proof}
 
 
 
-\begin{problem}
-	Determine the radical of the ideal $J=\left\langle x^3_1 - x^6_2, x_1x_2-x_2^3 \right\rangle \subseteq \mathbb{C} [x_1,x_2]$. (Hint: Hilbert's Nullstellensatz may be useful here.)
+\begin{problem}\label{prob:2}
+	Determine the radical of the ideal $J=\left( x^3_1 - x^6_2, x_1x_2-x_2^3 \right)\subseteq \mathbb{C} [x_1,x_2]$. (Hint: Hilbert's Nullstellensatz may be useful here.)
 \end{problem}
+\begin{notation}
+	I hate the amount of subscripts we have in this problem, so write $x_1 = x$ and $x_2 = y$. We then have $J = (x^3 - y^6, xy-y^3) \subseteq \mathbb{C} [x,y]$.
+\end{notation}
 \begin{proof}
-	Sketch of the idea: by Hilbert's Nullstellensatz, $\sqrt{J} =I(V(J))$. The vanishing locus of this ideal should be computable. The radical is then just all functions that vanish on this locus. The first generator probably give something like $x_1 - x_2^2$, and idk what the right is.
+	First, note that the vanishing locus $V(x^3 - y^6)$ is all points $(x,y)$ such that $x^3 - y^6 = 0$. Note that $V(x-y^2) \subseteq V(x^3 - y^6)$. Indeed, if $p=(x,y)\in V(x-y^2)$, then we have $x=y^2$, hence $p=(z^2,z)$ for $z\in\mathbb{C} $. Thus $x^3 - y^6 = z^6 - z^6=0$, so $p\in V(x^3-y^6)$. The converse inclusion does not hold, since if $\omega \neq 1$ is a cube root of unity, then we can have points such as $(\omega ,1)\in V(x^3-y^6)$.
 
+	Now note that $xy-y^3 = y(x-y^2)$. We can use this to prove $V(J) = V(x-y^2)$. If $p=(x,y)\in V(x-y^2)$, then as shown above we have $x^3 - y^6 = 0$, and $y(x-y^2)=0$ since $x-y^2=0$. Conversely, if $p=(x,y)\in V(J)$, then we have $x^3 - y^6 = 0$, and at least one of $y=0$ and $x - y^2=0$. If the former, then $x^3 - y^6 = 0$ forces $x=0$, so simply note that $(0,0)\in V(x-y^2)$. If the latter, then we immediately have $p\in V(x-y^2)$. Thus, $V(J) = V(x-y^2)$.
 
+	We can compute
+	\[
+		V(J) = \left\{ (z^2,z)\in\mathbb{A} _{\mathbb{C} }^2 \mid z\in \mathbb{C} \right\} 
+	.\]
+	We now claim $\sqrt{J} =(x-y^2)$.
 
-	Note that $x_1x_2 - x_2^3 = x_2(x_1 - x_2^2)$. 
+	We prove this using Hilbert's Nullstellensatz. Note that $I(V(J)) = \sqrt{J} $. Recall that $V$ is a bijection from radical ideals to affine varieties, hence $V(\sqrt{J} )=V(J)$, and $\sqrt{J} $ is the only radical ideal mapping to $V(J)$. Since $V(x-y^2)$ has already been shown, it suffices to show that $(x-y^2)$ is radical. Since primes are radical, it suffices to show $(x-y^2)$ is prime. Indeed, consider the quotient $\mathbb{C} [x,y] / (x-y^2)$. This is equivalent to quotienting by the relation $x = y^2$, hence we may freely work with complex polynomials in 1 variable $y$ by replacing all $x$ with $y^2$. Thus $\mathbb{C} [x,y] / (x-y^2) \cong \mathbb{C} [y]$. Since $\mathbb{C} $ is a field, $\mathbb{C} [y]$ is an integral domain, and thus $(x-y^2)$ is prime.
 \end{proof}
-\begin{problem}
+
+
+
+
+
+\begin{problem}\label{prob:3}
 	Let $X\subseteq \mathbb{A} _k^3$ be the union of the three coordinate axes. Compute generators for the ideal $I(X)$, and show that $I(X)$ cannot be generated by fewer than 3 elements.
 \end{problem}
 \begin{proof}
-	A useful result might be Lemma 1.4 in Galthmann's notes, which says that $V(S_1)\cup V(S_2) = V(S_1S_2)$. This implies $X = V(xyz)$, and the Nullstellensatz says $I(X) = \sqrt{\left\langle xyz \right\rangle } $.
+	Note that $V(xy,yz,xz) = X$, since if $p\in V(xy,yz,xz)$ and $x$ is nonzero, then $xy=0$ and $xz=0$ force $y,z=0$, hence $p$ lies on the $x$-axis. Similarly, if $y$ (resp. $z$) is nonzero, then $p$ lies on the $y$- (resp. $z$-)axis. Finally, if $x=y=z=0$, then $p=0\in V(xy,yz,xz)$. Thus, $V(xy,yz,xz) = X$. Since $I(V(xy,yz,xz))=\sqrt{(xy,yz,xz)} $ by the Nullstellensatz, it suffices to show the ideal $J=(xy,yz,xz)$ is radical, since we would then have $\sqrt{J} =J$.
 
+	Let $f\in k[x,y,z]$ such that $f^a\in J$ for some integer $a\geq 1$. Then for some polynomials $c_1,c_2,c_3\in k[x,y,z]$, we can write $f^a = c_1xy + c_2xz + c_3yz$. In particular, $f^a$ contains no terms of the form $\lambda x^b$, $\lambda y^b$, or $\lambda z^b$ for nonzero $\lambda \in k$ and integer $b \geq 1$. Suppose for contradiction that $f$ contains one of these terms, and without loss of generality suppose $\lambda x^b$ is a term in $f$. Consider the polynomial $f(x,0,0)\in k[x]$. Since $\lambda x^b$ is a term of $f$ with nonzero $\lambda $, we see that $f(x,0,0)\neq 0$. However, $(x,0,0)$ is a point on the $x$-axis, hence $f(x,0,0)^a=0$. Since $k[x]$ has no zero divisors, $f(x,0,0)=0$, a contradiction. To show $f\in J$, we need only show it has no constant term, and once again $f(0,0,0)^a=0$ implies $f(0,0,0)=0$ since $k$ is a field, hence $f$ has no constant term. Therefore, all terms of $f$ contain at least two distinct variables, hence $f\in J$. 
 
-	Galthmann Lemma 1.4 says that $V(S_1) \cup V(S_2) = V(S_1S_2)$. Since the $x_i$-axis is precisely $V(x_i)$, we see that $X = V(xyz)$. Thus $f\in I(X)$ if and only if $xyx=0$ implies $f(x,y,z)=0$.
+	Thus we can write $f=d_1xy + d_2xz + d_3yz$ for some polynomials $d_1,d_2,d_3\in k[x,y,z]$ by simply factoring out $xy$, $yz$, and $xz$ from the terms containing them. Hence, $f\in J$, and therefore $J$ is radical.
 
-	Since $k$ is a field, $k[x,y,z]$ is an integral domain, hence it has no zero divisors. Thus $xyz=0$ implies at least one of $x,y,z$ is 0. We claim $I(X)=\left\langle x,y,z \right\rangle $. It suffices to show that all terms of some $f\in I(X)$ are of the form $\lambda x^ny^mz^{\ell } $, since such a term is necessarily in $\left\langle x,y,z \right\rangle $. Write
+	To show that $J$ cannot have less than 3 generators, note that since $k[x,y,z]$ is commutative, its ideals are precisely the $k[x,y,z]$-submodules of $k[x,y,z]$. Note that $\left\{ xy,yz,xz \right\} $ spans $J$ by definition, however it is not $k[x,y,z]$-linearly independent (for example, $z(xy) + y(xz) - 2x(yz) = 0$). Thus we must show $J$ has no spanning set of two or less elements. For this, it will be useful to note that $J$ is a $k$-vector space, and $\left\{ xy,yz,xz \right\} $ is manifestly $k$-linearly independent since the variables $x,y,z$ have no relations beyond commutativity of multiplication (i.e. $k[x,y,z]$ is a free commutative $k$-algebra).
+
+	Suppose for contradiction that $J$ can be generated by less than 3 elements. Then it is either generated by one or two elements. First, suppose it has one generator $f$. Then $xy,xz,yz\in J$ implies there are nonzero polynomials $a,b,c\in k[x,y,z]$ such that $af=xy$, $bf=xz$, and $cf=yz$. Since $J$ is generated by elements of quadratic degree, it contains no linear or constant elements. Thus $f$ must have quadratic degree, forcing $a,b,c\in k$ to be nonzero constants. Note that
 	\[
-		f(x,y,z) = \sum_{n,m,\ell \geq 0} f_{n,m,\ell } x^ny^mz^{\ell } ,
-	\]
-	where $f_{n,m,\ell } \in k$ are the coefficients of $f$.
+		(bxy - axz)f = bfxy - afxz = x^2yz - x^2yz = 0
+	.\]
+	Since $k[x,y,z]$ is an integral domain, $bxy - axz = 0$. This contradicts $k$-linear independence of $\left\{ xy,yz,xz \right\} $.
 
-	Recall that ideals of a ring $R$ are precisely $R$-submodules of $R$. Hence, to show $I(X)$ cannot be generated by less than 3 elements, it suffices to show that $\left\{ x,y,z \right\} $ is a basis for the free module $I(X)$. Since we have shown that they span the space, it suffices to show $k[x,y,z]$-linear independence. Since there are no relations between $x,y,z$, this is so trivial that it's difficult to come up with a proof which rigorously expresses this fact. I came up with the following. Recall that
+	Now suppose for contradiction that $J$ can be generated by 2 elements $f,g$. Then there are polynomials $c_1,c_2,c_3,d_1,d_2,d_3\in k[x,y,z]$ such that
 	\[
-		k[x] \otimes k[y] \otimes k[z] \cong k[x,y,z]
-	\]
-	via the identification $x \otimes y \otimes z\mapsto xyz$. Hence we can equivalently show that the elements $x\otimes 1 \otimes 1$, $1\otimes y\otimes 1$, and $1\otimes 1\otimes z$ are linearly independent.
+		xy = c_1f + d_1g,\qquad xz = c_2f + d_2g,\qquad yz = c_3f + d_3g
+	.\]
+	Note that $f,g$ have no linear or constant terms by the same logic as previously. It then follows that the only terms of the polynomials $c_if,d_ig$ with degree 2 are the products of the constant terms in $c_i,d_i$ with the quadratic terms in $f,g$. All other terms necessarily have higher degree, and thus must cancel out in the above sums. Hence if $c_{i0},d_{i0}  $ are the constant terms of $c_i$ and $d_i$ respectively, and if $f_2,g_2$ are the polynomials consisting of only the quadratic terms in $f,g$, then we must have
+	\[
+		xy=c_{10} f_2 + d_{10} g_2,\qquad xz = c_{20} f_2 + d_{20} g_2,yz=\qquad c_{30} f_2 + d_{30} g_2
+	.\]
+	Since each $c_{i0} ,d_{i0} \in k$, we exploit $k$-linear independence of $\left\{ xy,xz,yz \right\} $. We now have a set $\left\{ f_2,g_2 \right\} $ whose span contains a $k$-linearly independent set $\left\{ xy,yz,xz \right\} $ with more elements. Since $k$ is a field, and thus $k[x,y,z]$ is a vector space, it follows that this is impossible.
 \end{proof}
-\begin{problem}
+
+
+
+\begin{problem}\label{prob:4}
 	Let $Y\subseteq \mathbb{A} _k^n$ be an affine variety, and let $\pi : k[x_1, \ldots , x_n] \to A(Y)$ be the quotient map.
 	\begin{enumerate}
 		\item Show that $V_Y(J)=V(\pi ^{-1} (J))$ for every ideal $J\subseteq A(Y)$.
 		\item Show that $\pi ^{-1} (I_Y(X)) = I(X)$ for every affine subvariety $X\subseteq Y$.
-		\item Use (a) and (b) to deduce the interesting part of the relative Nullstellensatz $I_Y(V_Y(J)) \subseteq \sqrt{J} $ for every ideal $J\subseteq A(Y)$ from the corresponding absolute statement $I(V(J))\subseteq \sqrt{J} $ for every ideal $J\subseteq k[x_1, \ldots , x_n]$. In particular, conclude that there is an inclusion-reversing bijection between affine subvarieties of $Y$ and radical ideals of $A(Y)$.
+		\item Use (a) and (b) to deduce the interesting part of the relative Nullstellensatz $I_Y(V_Y(J)) \subseteq \sqrt{J} $ for every ideal $J\subseteq A(Y)$ from the corresponding absolute statement $I(V(J))\subseteq \sqrt{J} $ for every ideal $J\subseteq k[x_1, \ldots , x_n]$. In particular, conclude that there is an inclusion-reversing bijection between affine subvarieties of $Y$ and radical ideals of $A(Y)$. 
 	\end{enumerate}
 \end{problem}
+\begin{notation}
+	Let $f\in k[x_1, \ldots , x_n]$. When no confusion is possible, we write $x = (x_1, \ldots , x_n)$ and $k[x] = k[x_1, \ldots , x_n]$ in order to simplify notation. In most cases this is dangerous, since $k[x_1, \ldots , x_n]$ is not as well-behaved as a single variable polynomial ring, but we will not use any of these properties here.
+\end{notation}
+\begin{remark}\label{rmk:4}
+	Since $\pi : k[x] \to A(Y)$ is a quotient, it is automatically surjective, hence all elements of $A(Y)$ can be written as $\pi (f)$ for some $f\in k[x]$. We will frequently take advantage of this fact, and will refer to elements of $A(Y)$ as $\pi (f)$. It is also important to recall that $\pi (f)$ is the set $\left\{ f+g\mid g\in I(Y) \right\} $.
+\end{remark}
+\begin{lemma}\label{lma:4-1}
+	Let $f\in k[x]$. Then for all affine varieties $Y\subseteq \mathbb{A} ^n_k$ and all $p\in Y$, we have $f(p) = \pi (f)(p)$. More generally, for all $g\in \pi (f)$, we have $g(p) = f(p) = \pi (f)(p)$.
+\end{lemma}
+\begin{proof}
+	Note that if $g\in \pi (f)$, then $g=f+h$ for some $h\in I(Y)$. Since $p\in Y$, we have $h(p)=0$ by definition of $I(Y)$. Hence $g(p) = f(p)+h(p) = f(p) + 0 = f(p)$. Hence for all $g\in \pi (f)$, we have $g(p) = f(p)$. Thus $\pi (f)(p)=f(p)$.
+\end{proof}
+\begin{lemma}\label{lma:4-2}
+	We have $\pi ^{-1}(\{\pi (f)\})=\pi (f)$ as sets.
+\end{lemma}
+I don't remember where exactly I invoke this in the proof since it's not cited anywhere, but I think something relies on it. The proof is shorter than this remark so I've kept it in just incase.
+\begin{proof}
+	If $g\in \pi (f)$, then $\pi (g)=\pi (f)$ by properties of equivalence relations, so $g\in \pi ^{-1}(\{\pi (f)\})$. If $g\in \pi ^{-1}(\{\pi (f)\})$, then $\pi (g)=\pi (f)$ by properties of equivalence relaitons, hence $g\in \pi (f)$.
+\end{proof}
+\begin{proof}[Proof of \cref{prob:4}]
+	(a) Let $J\subseteq A(Y)$ be an ideal, and let $p\in V_Y(J)$. To show $p\in V(\pi ^{-1} (J))$, it suffices to show for all $f\in \pi ^{-1} (J)$, we have $f(p)=0$. Indeed, since $\pi (f)\in J$ and $p\in V_Y(J)$, we have $\pi (f)(p)=0$. By \cref{lma:4-1}, we have $f(p)=0$.
+
+	Now let $p\in V(\pi ^{-1} (J))$ and $\pi (f)\in J$; it suffices to show $\pi (f)(p)=0$. Note that $f\in \pi ^{-1} (J)$, hence $f(p)=0$. Additionally, since $0\in J$, we have $I(Y) = \Ker \pi \subseteq \pi ^{-1} (J)$. Since $V$ is inclusion reversing, $V(\pi^{-1} (J)) \subseteq V(I(Y)) =Y$, where the final equality is by Hilbert's Nullstellensatz. Thus $p\in Y$, so we can apply \cref{lma:4-1} to yield $\pi (f)(p)=0$.
+
+	(b) Let $X$ be an affine subvariety of $Y$, and let $f\in \pi ^{-1} (I_Y(X))$. Then in particular, $f\in k[x]$ and $\pi (f)$ vanishes on $X$. Thus by \cref{lma:4-1}, we have that $f$ vanishes on $X$. Thus, $f\in I(X)$.
+
+	Now let $f\in I(X)$. Then $f$ vanishes on $X$. By \cref{lma:4-1}, we have $\pi (f)$ vanishes on $X$, hence $\pi (f)\in I_Y(X)$. Therefore $f\in \pi ^{-1} (I_Y(X))$.
+
+	(c) Since $V_Y(J)$ is an affine subvariety of $Y$, we obtain
+	\begin{align*}
+		\pi ^{-1} (I_Y(V_Y(J))) &= I(V_Y(J)) & \text{(b)} \\
+					&= I(V(\pi ^{-1} (J))) & \text{(a)} \\
+					&= \sqrt{\pi ^{-1} (J)} &\text{Nullstellensatz} 
+	.\end{align*}
+	We can show $\sqrt{\pi ^{-1} (J)} \subseteq \pi ^{-1} (\sqrt{J} )$. Let $f\in \sqrt{\pi ^{-1} (J)} $. Then $f^a\in \pi ^{-1} (J)$ for some $a$, hence $\pi (f^a)\in J$ for some $a$. Since $\pi $ is a ring homomorphism, $\pi (f^a) = \pi (f)^a$, hence $\pi (f)^a\in J$ for some $a$. By definition, $\pi (f)\in \sqrt{J} $, hence $f\in \pi ^{-1} (\sqrt{J} )$. Therefore, we have
+	\[
+		\pi ^{-1} (I_Y(V_Y(J))) \subseteq \pi ^{-1} (\sqrt{J} )
+	.\]
+	Since surjective preimages reflect inclusions, we have the required inclusion.
+
+	The remaining 3 inclusions are easy. First, let $f\in \pi ^{-1} (\sqrt{J})$. Then $\pi (f)\in \sqrt{J} $, hence $\pi (f)^a= \pi (f^a)\in J$ for some $a$. Thus $f^a\in \pi ^{-1} (J)$, yielding $f\in \sqrt{\pi ^{-1} (J)} $. This provides the other side to an inclusion we already showed, hence $\pi ^{-1} (\sqrt{J} ) = \sqrt{\pi ^{-1} (J)} $. This promotes our proof of the inclusion $I_Y(V_Y(J)) \subseteq \sqrt{J} $ to an equality, since the only non-equality was this step.
+
+	We must now show $V_Y(I_Y(X)) = X$ for all affine subvarieties $X\subseteq Y$. We have
+	\begin{align*}
+		V_Y(I_Y(X)) &= V(\pi ^{-1} (I_Y(X))) & \text{(a)} \\
+			    &=V(I(X)) & \text{(b)} \\
+			    &=X&\text{Nullstellensatz} 
+	.\end{align*}
+	Finally, we show this is an inclusion reversing bijection from radical ideals of $A(Y)$ to affine subvarieties of $Y$. The fact that $V_Y$ takes radical ideals to subvarieties and that $I_Y$ takes subvarieties to radical ideals is immediate by the above, so we need only establish that $V_Y$ and $I_Y$ are inverses. If $J$ is radical, then $I_Y(V_Y(J)) = \sqrt{J} =J$, and the other direction is the other statement of the relative Nullstellensatz. Thus, we have a bijection. All that remains to be shown is that it is inclusion reversing.
+
+	If $X\subseteq X' \subseteq Y$ are affine subvarieties of $Y$ and $f\in I_Y(X')$, then $f\in A(Y)$ vanishes on $X'$. Thus, $f$ vanishes on $X$ since $X\subseteq X'$, hence $f\in I_Y(X)$. Therefore $I_Y(X')\subseteq I_Y(X)$. Similarly if $J \subseteq J' \subseteq A(Y)$ are radical ideals and $p\in V_Y(J')$, then all $f\in J'$ vanish at $p$. Since $J\subseteq J'$, we see that all $f\in J$ vanish at $p$, hence $p\in V_Y(J)$. Therefore, $V_Y(J')\subseteq V_Y(J)$.
+\end{proof}
 
 \end{document}

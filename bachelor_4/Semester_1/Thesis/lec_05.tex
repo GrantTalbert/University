@@ -1,0 +1,239 @@
+\lecture{5}{Wed 28 Oct 2026 23:12}{Virasoro algebras, conformal algebras, lattice VA}
+
+We discuss the Virasoro vertex algebra and conformal vertex algerbas; the OPE for Virasoro, characterizations of $\mathbb{Z} $-graded conformal VAs, and the lattice VA.
+
+
+\subsection{The Virasoro VA}
+
+Let $\mathcal{K} \coloneqq \mathbb{C} ((t))$ and $\mathcal{O}\coloneqq \mathbb{C} [[t]]$. Consider the Lie algebra $ \operatorname{Der} \mathcal{K} =\mathcal{K} \partial _t$ the continuous derivations of $\mathcal{K} $. The \emph{Virasoro algebra} is the (universal) central extension
+\[
+  \begin{tikzcd}[row sep = 2.5em, column sep = 2.5em]
+  0 \ar[r] & \mathbb{C} C \ar[r] & \mathrm{Vir}  \ar[r] & \operatorname{Der} \mathcal{K}  \ar[r] & 0.
+\end{tikzcd}
+\]
+The cocycle we central extend by is
+\[
+  (f,g)\mapsto -\frac{1}{12} \operatorname{Res}_{t=0} (fg'''\dd t)C
+.\]
+The factor of $1/12$ is here for ``historical'' reasons. Hence the bracket is
+\[
+  [f(t)\partial_t,g(t)\partial _t] = (fg'-f'g)\partial _t - \frac{1}{12} \left( \operatorname{Res}_{t=0} (fg''' \dd t) \right) C
+.\]
+This Lie algebra has (topological) generators $C$ and
+\[
+  L_n = -t^{n+1} \partial_t,\qquad n\in\mathbb{Z} 
+.\]
+They satisfy the relations that $C$ is central and
+\[
+  [L_n,L_m] = (n-m)L_{n+m} + \frac{n^3-n}{12} \delta _{n,-m} C
+.\]
+Observ that if $n\neq -m$, then
+\[
+  [L_n,L_m] = (n-m)L_{n+m} ,
+\]
+and otherwise
+\[
+  [L_n,L_{-n} ]=\frac{n^3-n}{12} C
+.\]
+\begin{definition}\label{dfn:central-charge}
+  If $M$ is a module over $\mathrm{Vir} $, then $M$ has \emph{central charge} $c$ if $C$ acts on $M$ by multiplication by $c$.
+\end{definition}
+
+There are a number of important subalgebras of the Virasoro algebra. It takes $\operatorname{Der} \mathcal{O} = \mathbb{C} [[t]]\partial _t$ as a Lie subalgebra, which can be viewed as the Lie algebra of infinitesimal changes of variables on the disk $D=\Spec \mathbb{C} [[t]]$.
+
+The Virasoro relations can be packaged into an equation
+\[
+  T(z)=\sum_{n\in\mathbb{Z} } L_nz^{-n-2} 
+.\]
+This will end up being a field of conformal dimension 2, hence the power.
+
+\begin{lemma}\label{lma:?????}
+  \[
+    [T(z),T(w)]=\frac{C}{12} \partial _w^3 \delta (z-w) + 2T(w)\partial _w\delta _w(z-w)+\partial _wT(w)\delta (z-w)
+  \]
+  as a formal power series in $\mathbb{C} [[z^{\pm1} ,w^{\pm1} ]]$.
+\end{lemma}
+The proof is a direct computation. The takeaway is that $T(z)$ is local with itself.
+
+The Virasoro algebra is associated to a vertex algebra as follows. For $c\in\mathbb{C} $, form the representation
+\[
+  \mathrm{Vir}_c \cong U(\mathrm{Vir}) \otimes_{U(\operatorname{Der} \mathcal{O} \oplus \mathbb{C} C)} \mathbb{C} _c,
+\]
+where $\mathbb{C} _c$ has central charge $c$, and where $L_n|0\rangle=0$ for all $n\geq -1$, with $|0\rangle=1\otimes 1$. This representation has central charge $c$. Note that $\operatorname{Der} \mathcal{O} $ acts by 0 on $\mathbb{C} _c$, because $\operatorname{Der} \mathcal{O} $ is precisely the subalgebra spanned by $L_{n\geq -1} $.
+
+By the PBW, if we rewrite the vacuum vector as $v_c$ for some reason, then we have a basis of monomials
+\[
+  L_{j_1} \cdots L_{j_m} v_c,\qquad j_i \leq -2
+.\]
+This is $\mathbb{Z} _+$-graded by $\left| L_n \right| =-n$.
+
+Observe that
+\[
+  L_{-1} =-t^{-1+1} \partial _t = -\partial _t
+.\]
+Define the translation operator $T \coloneqq L_{-1} $. The reconstruction theorem determines the vertex operators after setting
+\[
+  Y(L_{-2} v_c,z) \coloneqq T(z) = \sum_{n\in\mathbb{Z} } L_nz^{-n-2} 
+.\]
+
+\subsection{Conformal VAs}
+
+It is important to have $\operatorname{Der} \mathcal{O} $ or $\mathrm{Vir} $ act on a VA by ``internal symmetries''. This property is formalized as follows.
+
+\begin{definition}\label{dfn:conformal-va}
+  A $\mathbb{Z} $-graded vertex algebra $V$ is \emph{conformal of central charge $c$} if we are given a nonzero \emph{conformal vector} $\omega \in V_2$ such that the Fourier coefficients $L_n^V$ of the corresponding field
+  \[
+    Y(\omega ,z)=\sum_{n\in\mathbb{Z} } L_n^Vz^{-n-2} 
+  \]
+  satisfy the Virasoro relations, and additionally
+  \[
+    L_{-1} ^V=T,\qquad L_0^V|V_n=n \mathrm{id}
+  .\]
+\end{definition}
+
+Note that $\omega _{(n)} =L^V_{n-1} $.
+
+All the vertex algebras we have seen are conformal. For example, $\mathrm{Vir}_c$ is conformal with $\omega =L_{-2} v_c$. The Heisenberg algebra has a 1-parameter family of conformal structures. For $\lambda \in\mathbb{C} $, set
+\[
+  \omega _{\lambda } =\frac{1}{2} b_{-1} ^2 + \lambda b_{-2} 
+.\]
+It can be shown that $\omega _{\lambda } $ is conformal, and $\pi $ carries conformal charge $1-12\lambda ^2$. Thus we have a family of $\mathrm{Vir}$-representations on $\pi $, and in particular if we choose $\lambda =0$ we get $c=1$, hence the normalization factor of $1/12$ is explained. We check that the Fourier coefficients satisfy the Virasoro relation later.
+
+We have
+\[
+  \omega _{\lambda ,-1} = \int \omega _{\lambda } (z)\dd z = \frac{1}{2} \sum_{i+j=-1} b_ib_j
+.\]
+An easy check shows that this kills the vacuum, and we can immediately compute $[\omega _{\lambda ,-1} b_k]=-kb_{k-1} $. Hence $\omega _{\lambda ,-1} =T$. Additionally,
+\[
+  \omega_{\lambda ,0} =\int \omega _{\lambda } (z)z\dd z = \frac{1}{2} \sum_{i+j=0} : b_ib_j : = \sum_{n>0} b_{-n} b_n = \sum_{n>0} nb_{-n} \frac{\partial }{\partial b_{-n} } 
+.\]
+This can be shown to be the degree operator on $\pi =\mathbb{C} [b_n]_{n< 0} $. Interestingly, this is all we need to show conformality.
+
+As noted last time, one also constructs a conformal structure on $V_k(\mathfrak{g} )$ when $k\neq h^{\vee } $ as follows. For $\left\{ J^{a}  \right\}$ an ordered basis of $\mathfrak{g} $, and $\left\{ J_a \right\} $ the dual basis wrt the invariant bilinear form, set
+\[
+  J^a(z)=\sum_{n\in\mathbb{Z} } J^a_nz^{-n-1} ,\qquad J_a(z)=\sum_{n\in\mathbb{Z} } J_{a,n} z^{-n-1} 
+.\]
+Then define
+\[
+  S = \frac{1}{2} \sum_{a=1}^{\dim \mathfrak{g} } J_{a,-1} J^a_{-1} v_k
+.\]
+Then $S / (k+h^{\vee } )$ is a conformal vector in $V_k(\mathfrak{g} )$ with central charge
+\[
+  c(k)=\frac{k \dim \mathfrak{g} }{k+h^{\vee } } 
+.\]
+This is called the \emph{Segal-Sugawara} conformal vector. It's Fourier coefficients give us Virasoso vectors, which we check later. Also
+\[
+  [L_n,J_m^a] = -mJ^a_{n+m} 
+.\]
+
+
+
+
+\subsection{Working with the OPE}
+
+In order to check that the Virasoro relations here are actually satisfied, the OPE gives us a useful lemma.
+
+Let $V$ be a conformal VA with conformal vector $\omega $. Then the OPE yields
+\[
+  Y(\omega ,z)Y(\omega ,w) = \sum_{n\in\mathbb{Z} } \frac{Y(\omega _{(n)} \omega ,w)}{(z-w)^{n+1} } =\sum_{n\in\mathbb{Z} } \frac{Y(L_n\omega ,w)}{(z-w)^{n+2} } 
+.\]
+Note that by the vacuum axiom, we realize $\omega =L_2|0\rangle$. We compute
+\[
+  L_{-1} \omega =T\omega ,
+\]
+\[
+  L_0\omega =\left| \omega  \right| \omega =2\omega .
+\]
+Note that the vacuum is annihilated by $L_{n\geq -1} $. By the commutation relations,
+\[
+  L_n\omega =L_nL_{2} |0\rangle = [L_n,L_{-2} ]|0\rangle
+,\]
+\[
+  [L_n,L_{-2} ]=(n+2)L_{n-2} +\frac{n^3-n}{12} \delta_{n,2} C
+.\]
+Hence
+\[
+  L_n\omega =(n+2)L_{n-2} |0\rangle + \frac{n^3-n}{12} \delta_{n,2} c|0\rangle
+.\]
+Observe that for $n\geq 1$, the left term dies, so we obtain the only term $n\geq -1$ that we haven't considered is
+\[
+  L_2\omega = \frac{8-2}{12} c|0\rangle = \frac{c}{2} |0\rangle
+.\]
+Hence the OPE yields
+\[
+  \frac{Y(L_{-1} \omega ,w)}{z-w} + \frac{Y(L_{0} \omega ,w)}{(z-w)^2} + \frac{Y(L_2\omega ,w)}{(z-w)^4} + \sum_{n\leq -2} \frac{Y(L_n\omega ,w)}{(z-w)^{n+2} } 
+\]
+\[
+  =\frac{Y(T\omega ,w)}{z-w} =\frac{Y(2\omega ,w)}{(z-w)^2} +\frac{Y((c/2)|0\rangle,w)}{(z-w)^4} +\sum_{n\leq -2} \text{stuff} 
+.\]
+Using the vacuum axiom, linearity of $Y$, $Y(\omega ,z)=T(z)$, and $Y(Ta,z)=\partial _zY(a,z)$, this is equal to
+\[
+  \frac{c/2}{(z-w)^4} +\frac{2T(w)}{(z-w)^2} + \frac{\partial _wT(w)}{z-w} + : T(z)T(w) :
+.\]
+This computes $T(z)T(w)$ without having to appeal to the fucking \cref{lma:?????}.
+
+
+\subsection{Characterization of conformal VAs}
+
+\begin{lemma}\label{lma:char-conf-va}
+  A $\mathbb{Z} $-graded va $V$ is conformal of central charge $c$ iff it has a nonzero $\omega \in V_2$ such that, writing
+  \[
+    Y(\omega ,z)=\sum_{n\in\mathbb{Z} } L_{n} ^{V} z^{-n-2} 
+  \]
+  for the Fourier coefficients, we have $L_{-1} ^V=T$ and $L_2^V\omega =\frac{c}{2} |0\rangle$. Moreover, there is a unique map $\mathrm{Vir}_c \to V$ mapping $v_c\mapsto |0\rangle$ and $L_{-2} v_c\mapsto \omega $.
+\end{lemma}
+\begin{proof}
+  If $V$ is conformal, then everything follows since $\omega =L_{-2} |0\rangle$, yielding
+  \[
+    L_2^VL_{-2} ^V|0\rangle = \frac{2^3-2}{12} c|0\rangle = \frac{c}{2} |0\rangle
+  .\]
+  
+
+  In a conformal VA, by the previous logic we see
+  \[
+    Y(\omega ,z)Y(\omega ,w) = \sum_{n\in\mathbb{Z} } \frac{Y(L_n^V\omega ,w)}{(z-w)^{n+2} } =\frac{\frac{c}{2} Y(|0\rangle,w)}{(z-w)^4} +\frac{Y(L_1^V\omega ,w)}{(z-w)^3} +\frac{2Y(\omega ,w)}{(z-w)^2} +\frac{Y(T\omega ,w)}{z-w} +\mathrm{reg} 
+  .\]
+  Clearly this is the same as the OPE for the Virasoro VA, except for the $L_{-1} $ term.
+
+  Suppose for contradictoin that $Y(L_{-1} \omega ,w)\neq 0$. Then consider the expansion $Y(\omega ,w)Y(\omega ,z)$. By locality, this is the same expansion as another rational function. However, switching $z\to w$ swaps to $-Y_1$-term somehow, so that has to be 0.
+
+  So the expansion should be the same. We recover the Virasoro relations from the commutator relations given by the OPE.
+\end{proof}
+
+
+We can now look at Segal-Sugawara. Or not.
+
+
+\subsection{Lattice VAs}
+
+\begin{definition}\label{dfn:prelattice}
+  For any $\lambda \in\mathbb{C} $, let $\pi _{\lambda } $ be the $\widetilde{\mathcal{H} } $-module generated by a vector $|\lambda \rangle$ which is killed by $b_{n> 0} $, and $b_0|\lambda \rangle = \lambda |\lambda \rangle$ (how?).
+\end{definition}
+
+Hence $\pi _{\lambda } \cong \mathbb{C} [b_n]_{n<0} |\lambda \rangle$ as a vector space, where the $b_n$'s act in the same way as on $\pi $, except for $b_0$.
+
+Let $N$ be a positive integer. Define
+\[
+  V_{\sqrt{N} \mathbb{Z} } \coloneqq \bigoplus_{m\in\mathbb{Z} } \pi _{m\sqrt{N} } 
+.\]
+This is a conformal $\pi $-module, with conformal vector $\frac{1}{2} b^2_{-1}\in\pi $.
+
+More generally, let $L$ be a lattice of finite rank and a symmetric bilinear form $(-,-): L\times L \to \mathbb{Z} $ with $(\lambda ,\lambda )>0$ for all nonzero $\lambda \in L$. Set $\mathfrak{h} =L\otimes _{\mathbb{Z} } \mathbb{C} $, and use the same notation for the induced bilinear form on $\mathfrak{h} $. Take the central extension
+\[
+  \begin{tikzcd}[row sep = 2.5em, column sep = 2.5em]
+  0 \ar[r] & \mathbb{C} \mathbf{1}  \ar[r] & \widehat{\mathfrak{h} }  \ar[r] & \mathfrak{h} ((t)) \ar[r] & 0
+\end{tikzcd}
+\]
+which yields relations
+\[
+  [A\otimes f(t),B\otimes g(t)] = -(A,B)\mathrm{Res}(f(t)g'(t)\dd t)\mathbf{1} 
+.\]
+This can be thought of as the Heisenberg Lie algebra associated to $\mathfrak{h} $ when equipped wit the given form. Then define the Weyl algebra $\widetilde{\mathcal{H} }_L$ as the (completed) enveloping algebra modulo $1= \mathbf{1} $. This has generators $h_n,h\in \mathfrak{h} $, $n\in\mathbb{Z} $ and relations
+\[
+  [h_n,g_m] = n(h,g)\delta _{n,-m} 
+.\]
+Now for each $\lambda \in \mathfrak{h} $, we can define the \emph{Fock representation} $\pi _{\lambda } $ of $\widetilde{\mathcal{H} } _{L} $, generated by a vector $|\lambda \rangle$, such that this vector is annihilated by $h_{n>0} $ and
+\[
+  h_0|\lambda \rangle = (\lambda ,h)|\lambda \rangle
+.\]
+Then $\pi _0$ carries a vertex algebra structure in the same way.

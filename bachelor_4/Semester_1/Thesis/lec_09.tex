@@ -1,0 +1,188 @@
+\section{Holomorphically translation-invariant factorization algebras and the Reconstruction theorem}
+
+\lecture{9}{Wed 25 Nov 2026 10:05}{Holomorphically translation-invariant pFAs}
+
+\begin{definition}\label{dfn:complex-dvs}
+  A \emph{complex differentiable vector space} is a differentiable vector space $V$ such that $V(*)$ is a complex vector space, and the maps $C^\infty(M,V) $ are all complex vector spaces in such a way that the pullback maps are complex linear.
+\end{definition}
+
+\begin{proposition}\label{prp:complex-dvs-has-delbar-and-dolbeault}
+  Let $V$ be a complex differentiable vector space. Then there is a $\overline{\partial } $-operator arising from the flat connection $\nabla : V \to \Omega ^1(V)$, and a corresponding Dolbeault complex $\Omega ^{\bullet,\bullet} $.
+\end{proposition}
+\begin{proof}
+  Recall
+  \[
+    \Omega ^1(M,V) = \Omega ^1(M) \otimes_{C^\infty_{M}} C^\infty(M,V) 
+  .\]
+  The flat conneciton is simply a linear map $C^\infty(M,V) \to \Omega ^1(M,V)$, natural in $M$. Take $M$ to be a complex manifold, and recall the decomposition $\Omega ^1(M) \cong \Omega ^{1,0} (M) \oplus \Omega ^{0,1} (M)$. Distribute over tensor to compute
+  \[
+    \Omega ^1(M,V) \cong (\Omega ^{1,0} (M) \oplus \Omega ^{0,1} (M))\otimes_{C^\infty_{M}} C^\infty(M,V) 
+  \]
+  \[
+    \cong \left( \Omega ^{1,0} (M) \otimes_{C^\infty_{M}} C^\infty (M,V) \right) \oplus \left( \Omega ^{0,1} (M) \otimes_{C^\infty_{M}} C^\infty(M,V)  \right) \eqqcolon \Omega ^{1,0} (M,V) \oplus \Omega ^{0,1} (M,V)
+  .\]
+  We obtain projections onto each component since $\oplus $ is a product. As usual, define $\overline{\partial } $ to be the flat connection postcomposed with the projection onto the antiholomorphic component:
+  \[
+    \overline{\partial } \coloneqq \pi ^{0,1} \circ \nabla 
+  .\]
+  Note that more generally, we define the Dolbeault complex
+  \[
+    \Omega ^{\bullet,\bullet} (M,V) \coloneqq \left( \bigoplus_{n,m\geq 0} \Omega ^{n,m} (M) \right) \otimes_{C^\infty_{M}} C^\infty(M,V) \cong \bigoplus_{m,n\geq 0} \left(\Omega ^{n,m} (M)\otimes_{C^\infty_{M}} C^\infty(M,V) \right)
+  \]
+  \[
+    \eqqcolon \bigoplus_{n,m\geq 0} \Omega ^{n,m} (M,V)
+  .\]
+  By projecting the derivative onto $\pi ^{0,n} $, one obtains a differential on the antiholomorphic subcomplex, yielding a Dolbeault complex with coefficients in $V$, natural in $M$.
+\end{proof}
+
+\begin{definition}\label{dfn:complex-pfa}
+  A \emph{complex differentiable prefactorization algebra} is a prefactorization algebra valued in differentiable vector spaces which factors through the subcategory of complex differentiable vector spaces. We take it to be valued in $\DVS $ due to that category being nicer, but the factoring requirement ensures that all sections are complex differentiable.
+\end{definition}
+
+Unless otherwise stated, we will assume all prefactorization algebras in this section are complex differentiable.
+
+Let $\mathcal{F} $ be a smoothly translation prefactorization algebra on $\mathbb{R} ^{2n} =\mathbb{C} ^n$. Then the action of the Lie algebra of translations complexifies to an action of $\mathbb{R} ^{2n} \otimes_{\mathbb{R} } \mathbb{C} $, with action maps
+\[
+  \frac{\partial }{\partial z_i} \coloneqq \frac{1}{2} \left( \frac{\partial }{\partial x_i} - i \frac{\partial }{\partial y_i}  \right) ,\qquad  \frac{\partial }{\partial \overline{z} _i} = \frac{1}{2}\left( \frac{\partial }{\partial x_i} + i \frac{\partial }{\partial y_i}  \right) 
+.\]
+
+\begin{definition}\label{dfn:holomorphically-translation-invariant-pfa}
+  Let $\mathcal{F} $ be a smoothly translation invariant prefactorization algebra on $\mathbb{C} ^n$. Then we say $\mathcal{F} $ is \emph{holomorphically translation invariant} if there are derivations $\eta _i\in \operatorname{Der} (\mathcal{F} )^{-1} $ of cohomological degree $-1$ for each $1\leq i\leq n$, such that the following properties are satisfied.
+  \begin{enumerate}
+    \item $\dd \eta _i = \frac{\partial }{\partial \overline{z} _i} \in \operatorname{Der} (\mathcal{F} )$ for all $i$.
+    \item $[\eta _i,\eta _j]=0$ for all $i,j$.
+    \item $\left[ \eta _i, \frac{\partial }{\partial \overline{z} _j}  \right] =0$ for all $i$.
+  \end{enumerate}
+  Here $\dd =[\dd _{\mathcal{F} } ,-]$ is the differential on $\operatorname{Der} (\mathcal{F} )$.
+\end{definition}
+
+We explain the intuition behind this definition. The first condition is obvious: the physical information lives at the level of cohomology, so it is natural to ask for the antiholomorphic action to be homotopically trivial rather than strictly trivial, allowing us to carry extra homological information. In other words, we want each $\partial _{\overline{z} _i} $ to be null-homotopic. Observe that strictly trivial antiholomorphic actions are a special case of this definition.
+
+One important remark: the differential used here is the differential on $\operatorname{Der} (\mathcal{F} )$, which is defined by $\dd \eta _i = [\dd _{\mathcal{F} } ,\eta _i]$. Since $\eta _i$ has cohomological degree $-1$, we see that the condition
+\[
+  \frac{\partial }{\partial \overline{z} _i} =\dd_{\mathcal{F}}\circ \eta _i + \eta _i \circ \dd _{\mathcal{F} } 
+\]
+is precisely a contracting chain homotopy $\partial_{\overline{z} _i} \sim 0$.
+
+The other two conditions are a bit more mysterious, and I don't know why they're there. Whatever I guess.
+
+
+There is an operadic reformulation in the same sense as smooth translation invariant prefactorization algebras. Let $\PDisks$ be the $\mathbb{R} _{>0} $-colored $\mathcal{C} \Man $-operad whose $n$-multimorphisms $\PDisks(r_1, \ldots , r_n | s) \subseteq (\mathbb{C} ^n)^k$ consist of polydisk configurations: tuples $(x_1, \ldots , x_n)$ such that the closures of the polydisks $\Delta_{r_i} (x_i)$ are disjoint, and sit inside $\Delta _s(0)$.
+
+We sketch here why holomorphically translation invariant prefactorization algebras form algebras over this operad. For any $r>0$, define $\mathcal{F} _r \coloneqq \mathcal{F} (\Delta _r(0))$. Given a polydisk configuration $p\in\PDisks(r_1, \ldots , r_n|s)$, we define a multiplication operation
+\[
+  m[p] : \mathcal{F}_{r_1} \otimes \cdots \otimes \mathcal{F}_{r_n}  \to \mathcal{F} _s
+\]
+as the composite
+\[
+  \begin{tikzcd}[row sep = 2.5em, column sep = 5em]
+    \mathcal{F} _{r_1} \otimes \cdots \otimes \mathcal{F} _{r_n} \ar[" \tau_{x_1} \otimes \cdots \otimes \tau _{x_n}  ", r]  & \mathcal{F} (\Delta_{r_1}(x_1)) \otimes \cdots \otimes \mathcal{F}(\Delta _{r_n} (x_n)) \ar[" m ", r]  & \mathcal{F}_s,
+\end{tikzcd}
+\]
+where $m$ is the factorization product. These maps are evidently $\mathbb{C} $-linear, and since $\mathcal{F} $ is valued in complex differentiable vector spaces, we can view these as holomorphic maps between complex manifolds. It can also be shown that the map
+\[
+  \PDisks(r_1, \ldots , r_n|s) \to \HOM_{\DVS }(\mathcal{F} _{r_1} , \ldots , \mathcal{F} _{r_n} | \mathcal{F} _s) 
+\]
+\[
+  p\mapsto m[p]
+\]
+is smooth (use repeated transpositions under the tensor-hom adjunction, but formalized in the language of differentiable vector spaces).
+
+The holomorphic translation invariance provides extra structure on top of these maps. In particular, we have an action of derivations $\frac{\partial }{\partial \overline{z} _i} $ on these maps, which are trivial up to the homotopies $\eta _i$. Writing $z_{ij} ,\overline{z}_{ij} $ for coordinates on $(\mathbb{C} ^n)^k$, we can define operations
+\[
+  \frac{\partial }{\partial \overline{z} _{ij} } m[p] : \mathcal{F} _{r_1} \otimes \cdots \otimes \mathcal{F} _{r_n}  \to \mathcal{F} _s
+\]
+by differentiating the map $p\mapsto m[p]$ with respect to $\overline{z} _{ij} $. We can compare this with the maps $\eta _i$. Write $m[p]\circ _i\eta _j$ for the operation given by composing $\eta _j$ into the $i$th argument of $m[p]$, with a sign factor given by Koszul's sign rule. The axioms of smoothly translation invariant prefactorization algebras yield
+\[
+  \frac{\partial }{\partial \overline{z} _{ij} } m[p] = m[p]\circ _i \frac{\partial }{\partial \overline{z} _j} 
+.\]
+We can compute
+\[
+  m[p]\circ _i \frac{\partial }{\partial \overline{z} _j} = m[p] \circ _i [\dd _{\mathcal{F} } ,\eta _j] = m[p] \circ _i (\dd _{\mathcal{F} } \eta _j + \eta _j \dd _{\mathcal{F} } )s
+.\]
+Note that $m[p]$ is a chain map, since $\mathcal{F} $ is a precosheaf valued in $\Ch_{\DVS } $. In particular, using the differential on the tensor product, we have
+\[
+  \dd \circ  m[p] = m[p]\circ  \dd : (\alpha _1, \ldots , \alpha _n) \mapsto \sum_{i} \pm m[p](\alpha _1, \ldots , \dd  \alpha _i, \ldots , \alpha _n) = \dd m[p](\alpha _1, \ldots , \alpha _n)
+.\]
+We claim
+\[
+  [\dd ,m[p]\circ _i \eta _j] = \frac{\partial }{\partial \overline{z} _{ij} } m[p]
+.\]
+Expanding the LHS and evaluating (use the fact that the differential appearing on the far right of the second term is the differential on the tensor, then apply linearity to commute into $\eta _j$ for the neater formula I write):
+\[
+  (\dd\circ m[p]\circ \eta _j)(\alpha_1, \ldots , \alpha _n)+ \sum_{k} \pm (m[p]\circ _i\eta _j)(\alpha _1, \ldots , \dd \alpha _k, \ldots , \alpha _n)
+.\]
+Expanding the term on the right:
+\[
+  \sum_{k} \pm  m[p](\alpha_1, \ldots , \dd \alpha _k, \ldots , \eta _j\alpha _j, \ldots , \alpha _n)
+.\]
+It looks like we might be able to rewrite this as $\dd  \circ m[p] \circ \eta _j$. The only term to check is the $k=i$ term:
+\[
+  m[p](\alpha _1, \ldots , \eta _j \dd \alpha _i, \ldots , \alpha _n)
+.\]
+Note that $\eta_j$ satisfies $\eta _j \circ \dd  = \partial _{\overline{z} _j} -\dd \circ \eta _j$. Thus we rewrite this as
+\[
+  m[p](\alpha -1, \ldots , \partial _{\overline{z} _j}-\dd \eta _j  \alpha _i, \ldots , \alpha _n)
+.\]
+Multilinearity yields
+\[
+  =  m[p] \circ _i \frac{\partial }{\partial \overline{z} _j} - \dd \circ m[p]\circ _i \eta _j
+.\]
+Note that the $\circ _i$ absorbs the sign rule. The second term cancels with the first term in the expansion of the commutator, yielding
+\[
+  [\dd ,m[p] \circ _i \eta _j] =m[p]\circ _i \frac{\partial }{\partial \overline{z} _j} = \frac{\partial }{\partial \overline{z} _{ij} } m[p]
+.\]
+Since these two maps have odd degrees, this is the datum of a null-homotopy. Thus $m[p]$ is holomorphic in $p$ up to homotopy.
+
+Recall that the Dolbeault complex functor is contravariant $\Omega ^{0,\bullet} : \mathcal{C} \Man^{\mathrm{op}}   \to \Ch_{\mathbb{C} } \subseteq \Ch_{\DVS } $, since holomorphic maps induce pullbacks of $(p,q)$-forms. Hence applying it pointwise to the $\mathbb{R} _{>0} $-colored $\mathcal{C} \Man $-operad $\PDisks$ yields a $\mathbb{R} _{>0} $-colored $\Ch_{\mathbb{C} } $-cooperad $\Omega ^{0,\bullet} (\PDisks)$. Here we will use the fact that if $\otimeshat$ is the tensor on convenient vector spaces, then $\Omega ^{0,\bullet} $ is symmetric monoidal 
+\[
+  \Omega ^{0,\bullet} (X\times Y) \cong \Omega ^{0,\bullet} (X)\otimeshat \Omega ^{0,\bullet} (Y)
+,\]
+where we have used the fact that Dolbeault complexes are convenient to factor through $\Ch_{\mathcal{CVS}}$. The co-composition maps are given as the pullbacks
+\[
+  \begin{tikzcd}[row sep = 2.5em, column sep = 2.5em]
+  \ar[" \circ _i^* ", d]  \Omega ^{0,\bullet} (\PDisks(t_1, \ldots ,t_{i-1} ,r_1, \ldots , r_k,t_{i+1} , \ldots , t_{\ell } | s)\\
+  \Omega ^{0,\bullet} (\PDisks(r_1, \ldots , r_k | t_i) \times \Omega ^{0,\bullet} (\PDisks(t_1, \ldots , t_{\ell } | s)).
+\end{tikzcd}
+\]
+Here I would like to remark that if $V$ is a differentiable vector space, then for any complex manifold $X$, there is a differentiable vector space $C^\infty(X,V) $ defined by
+\[
+  M\mapsto C^\infty(M\times X,V) 
+.\]
+I explored in previous notes why this makes sense. With this definition, we define the Dolbeault complex with coefficients in a differentiable vector space to be a differentiable vector space
+\[
+  \Omega ^{0,\bullet} (X,V) \coloneqq \Omega ^{0,\bullet} (X)\otimes_{C^\infty(X)} C^\infty(X,V) 
+.\]
+Observe that $\Omega ^{0,\bullet} (-,V)$ is functorial $\mathcal{C} \Man^{\mathrm{op}}  \to \DVS $.
+
+\begin{proposition}\label{prp:holomorphically-translation-invariant-cooperads}
+  Let $\mathcal{F} $ be a holomorphically translation invariant prefactorization algebra on $\mathbb{C} ^n$. Then $\mathcal{F} $ defines an algebra over the cooperad $\Omega ^{0,\bullet} (\PDisks_n) $ in differentiable cochain complexes. The product maps
+  \[
+    m[p] : \bigotimes_{1\leq i\leq k} \mathcal{F} _{r_i}  \to \mathcal{F} _s
+  \]
+  lift to multilinear maps
+  \[
+    \mu ^{\overline{\partial } } : \bigotimes_{1\leq i\leq k} \mathcal{F} _{r_i}  \to \Omega ^{0,\bullet} (\PDisks(r_1, \ldots , r_k | s),\mathcal{F} _s)
+  \]
+  that are compatible with the differentials and satisfy the properties to be a coalgebra over a cooperad.
+\end{proposition}
+
+Equivalently, there are elements $\mu ^{\overline{\partial } } (r_1, \ldots , r_k |s)$ in $\Omega ^{0,\bullet} (\PDisks_n(r_1, \ldots , r_k | s),\HOM_{\DVS }(\mathcal{F}_{r_1} , \ldots , \mathcal{F} _{r_k} | \mathcal{F} _{s} ) )$ satisfying the following properties.
+\begin{enumerate}
+  \item There is a differential on the Dolbeault complex. Since each $\mathcal{F}_x$ is a cochain, it has its own differential, so we take this into account. I believe the natural tensor product on the internal hom acts as follows (I describe this as a normal vector space for brevity):
+  \[
+    \overline{\partial } +\dd_{\mathcal{F} } ,
+  \]
+    where $\dd _{\mathcal{F} } $ is the natural differential on the internal hom. We require each $\mu ^{\overline{\partial } } (r_1, \ldots , r_k|s)$ to be closed under this differential.
+  \item Let $\sigma \in S_k$. We require
+  \[
+    \sigma _*\mu (r_1, \ldots , r_k|s) = \mu (r_{\sigma (1)} , \ldots , r_{\sigma (k)} |s)
+  .\]
+  Here, $\sigma : \PDisks(r_1, \ldots , r_k|s) \cong \PDisks(r_{\sigma (1)} , \ldots ,  r_{\sigma (k)} |s)$ induces the relevant map.
+\item For all $1\leq i\leq m$,
+\[
+  \circ _i^*\mu ^{\overline{\partial } } (t_1, \ldots , t_{i-1} , r_1, \ldots , r_k, t_{i+1} , \ldots , t_{\ell } |s) = \mu ^{\overline{\partial } } (t_1, \ldots , t_k|s) \circ _i \mu ^{\overline{\partial } } (r_1, \ldots , r_k|t_i)
+.\]
+
+\end{enumerate}
+

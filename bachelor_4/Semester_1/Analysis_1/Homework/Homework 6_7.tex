@@ -1,0 +1,115 @@
+\documentclass[11pt, letterpaper]{article}
+\input{/home/hyperion/.config/LatexHub/preambles/base.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/tikz.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/diagrams.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/macros-cat-theory.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/macros-algebra.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/refs-homework.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/homework-formatting-global.tex}
+\usepackage{titlepageBU}
+\title{Homework 6}
+\courseID{MA511}
+
+\begin{document}
+\makeproblem
+
+\begin{problem}
+  Let $E\subseteq \mathbb{R} $ be nonempty, let $n\geq 1$ be an integer, and let $L < K$ be integers. Suppose that $K/n$ is an upper bound for $E$, but $L/n$ is not an upper bound for $E$. Without using Theorem 5.5.9, show that there is some integer $L<m \leq K$ such that $m/n$ is an upper bound for $E$, but $(m-1) /n$ is not an upper bound for $E$.
+\end{problem}
+\begin{proof}
+Let
+\[
+A=\left\{k\in\mathbb Z:L<k\le K,\ \frac{k}{n}\text{ is an upper bound for }E\right\}\subseteq \mathbb{Z} .
+\]
+
+Since \(K\in A\), the set \(A\) is nonempty. Since \(A\) is a finite subset of $\mathbb{Z} $, it has a least element \(m\).
+Then \(L<m\le K\), and \(m/n\) is an upper bound for \(E\). Suppose \((m-1)/n\) were also an upper bound. Since \(m-1\ge L\), and \(L/n\) is not an upper bound, we must have \(m-1>L\). Thus \(m-1\in A\), contradicting the minimality of \(m\).
+Therefore \((m-1)/n\) is not an upper bound for \(E\), as desired.
+\end{proof}
+
+\begin{problem}
+  Use the definition of convergent to prove the following limits.
+    \begin{enumerate}
+      \item \[\lim_{n\to\infty}\frac{2n+1}{5n+4}=\frac{2}{5}.\]
+      \item \(\left\{(-1)^n+1\right\}_{n=1}^{\infty}\) is not convergent.
+    \end{enumerate}
+\end{problem}
+\begin{proof}
+  (1) We wish to show that
+\[
+\lim_{n\to\infty}\frac{2n+1}{5n+4}=\frac25.
+\]
+
+Let \(\varepsilon>0\). Observe that
+\[
+\left|\frac{2n+1}{5n+4}-\frac25\right|
+=\left|\frac{-3}{25n+20}\right|
+=\frac{3}{25n+20}<\frac{3}{25n}.
+\]
+
+Choose \(N\in\mathbb N\) such that \(N>\frac{3}{25\varepsilon}\). Then for every \(n\ge N\),
+\[
+\left|\frac{2n+1}{5n+4}-\frac25\right|
+<\frac{3}{25n}
+\le\frac{3}{25N}
+<\varepsilon.
+\]
+
+Hence the sequence converges to \(2/5\).
+
+(2) Suppose for contradiction that the sequence converges to some \(L\in\mathbb R\). Taking \(\varepsilon=\frac12\), there exists \(N\in\mathbb N\) such that for all \(n\ge N\),
+\[
+|(-1)^n+1-L|<\frac12.
+\]
+
+Choose an even integer \(n\ge N\). Then
+\[
+|2-L|<\frac12.
+\]
+
+Since \(n+1\ge N\) is odd, we also have
+\[
+|L|<\frac12.
+\]
+
+By the triangle inequality,
+\[
+2=|(2-L)+L|
+\le |2-L|+|L|
+<1,
+\]
+
+a contradiction.
+\end{proof}
+
+\begin{problem}
+  Suppose $\lim_{n \to \infty} a_n=x$. Prove that $\lim_{n \to \infty} a_n^2 = x^2$.
+\end{problem}
+\begin{proof}
+  Let $\varepsilon >0$. Since $a_n \to x$, there exists $N_1\in\mathbb{N} $ such that for all $n\geq N$, we have $\left| a_n-x \right| <1$. THUS
+  \[
+    \left| a_n+x \right| =\left| (a_n-x)+2x \right| \leq \left| a_n-x \right| +2\left| x \right| <1+2|x|
+  .\]
+  Similarly, there exists $N_2\in\mathbb{N} $ such that for all $n\geq N_2$,
+  \[
+    \left| a_n-x \right| < \frac{\varepsilon }{1+2\left| x \right| } 
+  .\]
+  Let $N=\max\left\{ N_1,N_2 \right\} $. Then for all $n\geq N$,
+  \[
+    \left| a_n^2 - x^2 \right| =\left| a_n-x \right| \left| a_n+x \right| < (1+2|x|) \frac{\varepsilon }{1+2|x|} =\varepsilon 
+  .\]
+  Hence $a_n^2 \to x^2$.
+\end{proof}
+\begin{problem}
+  Can you find an example of a sequence $\left\{ a_n \right\} _{n\geq 1} $ such that $a_n^2 \to x^2$ for some $x\in\mathbb{R} $ but $\lim_{n \to \infty} a_n \neq \pm x$?
+\end{problem}
+\begin{proof}
+  Take $a_n=(-1)^n$ and $x=1$. Then
+  \[
+    a^2_n = (-1)^{2n} =1 \to 1 = x^2
+  .\]
+  However, $a_n$ oscillates between $-1$ and $1$, so $\left\{ a_n \right\} _{n\geq 1} $ des not converge. However, if $\left\{ a_n \right\} _{n\geq 1} $ is required to \emph{converge} and $a_n^2 \to x^2$, then necessarily $a_n \to x$ by problem 3.
+\end{proof}
+
+
+\end{document}

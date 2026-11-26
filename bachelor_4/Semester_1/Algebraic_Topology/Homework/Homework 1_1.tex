@@ -1,10 +1,263 @@
 \documentclass[11pt, letterpaper]{article}
-
+\input{/home/hyperion/.config/LatexHub/preambles/base.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/tikz.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/diagrams.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/macros-cat-theory.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/macros-algebra.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/macros-geometry.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/homework-formatting-global.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/refs-basic.tex}
+\usepackage{quiver}
+\crefname{problem}{problem}{problems}
+\Crefname{problem}{Problem}{Problems}
 \usepackage{titlepageBU}
 \title{Homework 1}
-\courseID{MA727}
-\courseSection{}
-\professor{Kimura}
 \begin{document}
 \makeproblem
+
+\begin{notation}
+  Given a set/space/group $X$, we write the identity map on $X$ as $1_X$, or simply 1 if no confusion is possible. We write $\cdot $ or juxtaposition for loop concatenation, and almost always write the unit interval $[0,1]$ as $I$. I prefer writing $H(x,t) : X\times I \to X$ instead of $f_t$ for homotopies. If $\gamma : I \to X$ is any path, we write $\overline{\gamma } $ for the path $t\mapsto \gamma (1-t)$. We also use this notation for loops. We will sometimes write $\gamma : a \to b$ where $a,b$ are the endpoints of the path $\gamma $; this notation makes sense up to homotopy if we work in the fundamental groupoid of the space $X$. To avoid confusion, we use this notation sparingly. If $X,Y$ are homotopy equivalent, we write $X \simeq Y$. 
+\end{notation}
+
+
+\begin{problem}
+  Construct an explicit deformation retraction of the torus with one point deleted onto a graph consisting of two circles intersecting at a point, namely, longitude and meridian circles of a torus.
+\end{problem}
+\begin{proof}
+  Let $I$ be the unit interval $[0,1]$, and view the torus $T$ as the quotient $I^2 / \tildesim $ where $\sim $ identifies opposite edges. The quotient comes with a canonical projection $\varphi : I^2 \to T$. Let $p \coloneqq \varphi (1/2,1/2)$. We prove that $T\setminus \left\{ p \right\} $ has a deformation retract to $S^1 \vee S^1$, and then prove $p$ can be taken to be arbitrary.
+
+  Let $A\coloneqq \varphi (\partial I^2)$. Then evidently $A \cong S^1 \vee S^1$. For $(x,y) \neq (1/2,1/2)$, define
+  \[
+    m(x,y) \coloneqq \max \left\{ \left| x-\frac{1}{2}  \right| ,\left| y-\frac{1}{2}  \right|  \right\} 
+  .\]
+  Define the homotopy
+  \[
+    H : \left(I^2 \times \left\{ (1/2,1/2) \right\}\right) \times I \to I^2 \setminus \left\{ (1/2,1/2) \right\} 
+  .\]
+  via the formula
+  \[
+    H(x,y,t) = \left( \frac{1}{2} ,\frac{1}{2}  \right) +\left( 1-t + \frac{t}{2m(x,y)}  \right) \left( x-\frac{1}{2} ,y-\frac{1}{2}  \right) 
+  .\]
+  Since $(x,y) \neq (1/2,1/2)$, the denominator $2m(x,y)$ never vanishes, hence $H$ is continuous. We claim that $H$ is a deformation retract onto $\partial I^2$. Note that
+  \[
+    H(x,y,0) = \left( \frac{1}{2} ,\frac{1}{2}  \right) +\left( x-\frac{1}{2} ,y-\frac{1}{2}  \right) =(x,y)
+  .\]
+  If $(x,y)\in \partial I^2$, then $m(x,y) = \frac{1}{2} $, so
+  \[
+    H(x,y,1) = \left( \frac{1}{2} ,\frac{1}{2}  \right) +\frac{1}{ 2\frac{1}{2} } \left( x-\frac{1}{2} ,y-\frac{1}{2}  \right) =(x,y)
+  .\]
+  More generally, if $(x,y)\in I^2$, then
+  \[
+    H(x,y,1) = \left( \frac{1}{2} ,\frac{1}{2}  \right) + \frac{1}{2m(x,y)} \left( x-\frac{1}{2} ,y-\frac{1}{2}  \right) 
+  .\]
+  Without loss of generality, take $m(x,y) = \left| x-\frac{1}{2}  \right| = x-\frac{1}{2} $. Then
+  \[
+    H(x,y,1) = \left( \frac{1}{2} ,\frac{1}{2}  \right) +\frac{1}{2\left| x-\frac{1}{2}  \right| } \left( x-\frac{1}{2} ,y-\frac{1}{2}  \right) = \left( \frac{1}{2} ,\frac{1}{2}  \right) +\left( \frac{1}{2} ,\frac{1}{2\left| x-\frac{1}{2}  \right| y-\frac{1}{2} }  \right) 
+  .\]
+  Note that this is on the boundary, since the $x$-coordinate is 1. Hence $H(x,y,1)\in \partial I^2$, and thus $H$ is a deformation retract.
+
+  More generally, let $t\in I$, and let $(x,y)\in \partial I^2$. Then $m(x,y) = 1/2$, so
+  \[
+    H(x,y,t) = \left( \frac{1}{2} ,\frac{1}{2}  \right) +\left( 1-t+\frac{t}{2\frac{1}{2} }  \right) \left( x-\frac{1}{2} ,y-\frac{1}{2}  \right) =\left( \frac{1}{2} ,\frac{1}{2}  \right) + (1-t+t)\left( x-\frac{1}{2} ,y-\frac{1}{2}  \right) =(x,y)
+  .\]
+  Thus $H$ fixes $\partial I^2$.
+
+  We want to pass $H$ to the quotient. Let $x \sim y$ be points in $\partial I^2$. Then since $H(x,t) = x$ and $H(y,t)=y$, we have $H(x,t) \sim H(y,t)$, thus $H$ descends to a map $\overline{H} : (T\setminus \left\{ p \right\} )\times I \to T\setminus \left\{ p \right\} $. It clearly follows that $\overline{H} $ is a deformation retract of $T\setminus \left\{ p \right\} $ onto $A \cong S^1 \wedge S^1$.
+
+  Now suppose $p\in T$ be an arbitrary point, and let $p_0=\varphi (1/2,1/2)$. Since $T$ is a topological group $\mathbb{R} ^2 / \mathbb{Z} ^2$, the translation map $x\mapsto x + (p-p_0)$ is a homeomorphism with $\tau (p_0)=p$, hence we can define a homotopy $\tau (\overline{H} (\tau ^{-1} (x),t))$. This clearly yields a deformation retract.
+\end{proof}
+
+\begin{problem}
+  A \emph{deformation retraction in the weak sense} of a space $X$ to a subspace $A$ is a homotopy $f_t : X \to X$ such that $f_0=1$, $f_1(X)\subseteq A$, and $f_t(A) \subseteq A$ for all $t \neq 0$. Show that if $X$ deformation retracts to $A$ in this weak sense, then the inclusion $i : A \subseteq X$ is a homotopy equivalence.
+\end{problem}
+\begin{proof}
+  Note that $f_1 : X \to X$ has its entire image fall inside of $A$, so $f_1$ factors through the inclusion $i : A \subseteq X$ as $f_1 = i \circ \widetilde{f} _1$. The given homotopy is thus a homotopy $i \circ \widetilde{f} _1 \sim f_0$. Since $f_0=1_X$, we have $i \circ \widetilde{f} _1 \sim 1_X$, so it suffices to show $\widetilde{f} _1 \circ i=1_A$. Indeed, this is simply the restriction of $\widetilde{f} _1$ to $A$, so define a homotopy $H : A\times I \to A$ by $H(a,t) = f_t(a)$. This is well-defined since $f_t(A) \subseteq A$ for all $t$. We then have that
+  \[
+    f_0(a) = a,\qquad (f_1)(a) = (\widetilde{f} _1 \circ i)(a)
+  .\]
+  Hence $H$ is a homotopy $1_A \sim \widetilde{f} _1 \circ i$, yielding the claimed homotopy equivalence.
+\end{proof}
+
+
+\begin{problem}
+  For a path-connected space $X$, show that $\pi _1(X)$ is abelian \emph{if and only if} all basepoint-change homomorphisms $\beta _h$ depend only on the endpoints of the path $h$.
+\end{problem}
+\begin{proof}
+  ($\implies $) Let $\pi _1(X)$ be abelian. Let $h,k$ be paths from $x$ to $y$, and let $\delta $ be a loop based at $y$. It suffices to show $\beta _h(\delta ) = \beta _k(\delta )$. Note that $k \cdot \overline{h} $ is a loop based at $x$. Since $\pi _1(X,x)$ is abelian,
+  \begin{align*}
+    \beta _k[\delta ] &= [k\delta \overline{k} ]\\
+                      &=[(k \overline{h} )(h\delta \overline{h} )(h \overline{k} )] \\
+                      &=[k \overline{h} ][h \delta \overline{h} ][k \overline{h} ]^{-1}  \\
+                      &=[h\delta \overline{h} ] \\
+                      &=\beta _h[\delta ]
+  \end{align*}
+
+  ($\impliedby $) Let all paths with the same endpoints induce the same change of basepoint isomorphisms. In particular, if $x\in X$ is a point, then any loop $\gamma $ based at $x$ must induce the same change of basepoint map as the constant loop $1_x$ at $x$. Note that for any loop $\delta $ based at $x$, we clearly have $\beta _{1_x}[\delta ]=[\delta ]$. Since $\beta _{1_x} =\beta _{\gamma } $, we have
+  \[
+    \beta _{\gamma } [\delta ] = [\delta ]
+  .\]
+  However, $\beta_{\gamma } [\delta ] = [\gamma \cdot \delta \cdot \overline{\gamma }]$ since $[\overline{\gamma } ]=[\gamma ]^{-1} $. Hence we have
+  \[
+    [\gamma ]\cdot [\delta ]\cdot [\overline{\gamma }] = [\gamma \cdot \delta \cdot \overline{\gamma }] = [\delta ] \implies [\gamma ]\cdot [\delta ] = [\delta ]\cdot [\gamma ]
+  .\]
+  Since $\gamma ,\delta $ are arbitrary, this suffices.
+\end{proof}
+
+
+
+\begin{problem}
+  Given a space $X$ and a path-connected subspace $A$ containing the basepoint $x_0$, show that the map $\pi _1(A,x_0) \to \pi _1(X,x_0)$ induced by the inclusion $i : A \subseteq X$ is surjective if and only if every path in $X$ with endpoints in $A$ is homotopic to a path in $A$.
+\end{problem}
+\begin{proof}
+  ($\implies $) Let $i_*$ be surjejctive. Let $\varphi : I \to X$ be a path with endpoints $\varphi : a \to b$ in $A$, and since $A$ is path-connected, we can choose paths $\alpha : x_0 \to a$ and $\beta : b \to x_0$ for some fixed $x_0\in A$. Then $\beta \cdot \varphi \cdot \alpha $ is a loop based at $x_0$. By surjectivity, the preimage of $[\beta \cdot \varphi \cdot \alpha ]$ under $i_*$ is nonempty, hence there must be some loop $\gamma : I \to A$ with $[\gamma ]=[\beta \cdot \varphi \cdot \alpha ]$ in $\pi _1(A,x_0)$. Hence there is a homotopy fixing endpoints $\gamma \sim \beta \cdot \varphi \cdot \alpha $.
+
+  Recall that $[\overline{\alpha } ]=[\alpha ]^{-1} $, and the same for $\beta $, hence there are homotopies fixing endpoints $\overline{\alpha } \alpha \sim e$ and $\beta \overline{\beta } \sim e$ for $e$ the constant loop based at the relevant point. Hence we obtain homotopies
+  \begin{align*}
+    \varphi &\sim \overline{\beta } \beta \varphi \alpha \overline{\alpha } \\
+            &\sim \overline{\beta } \left( \beta \varphi \alpha  \right) \overline{\alpha } \\
+            &\sim \overline{\beta } \gamma \overline{\alpha } 
+  \end{align*}
+  Since $\alpha ,\beta ,\gamma $ are paths in $A$, so are $\overline{\alpha } ,\overline{\beta } $, and thus $\varphi $ is homotopic to a path in $A$.
+
+  ($\impliedby $) Let every $\gamma : I \to X$ with endpoints in $A$ be homotopic to a path $\gamma ' : I \to A$. In particular, a loop $\gamma : I \to X$ with endpoints at $x_0\in A$ is homotopic to a loop $\gamma ' : I \to A$. Although this loop need not have the same basepoint, since $A$ is path-connected, there exists a map $\beta $ taking the loop $\gamma '$ to the loop $\beta (\gamma ')$ based at $x_0$. Hence we can without loss of generality take $\gamma '$ to be based at $x_0$, yielding a homotopy $\gamma \sim \gamma '$ fixing endpoints. Thus $i_*[\gamma ']=[\gamma ]$, proving surjectivity.
+\end{proof}
+
+\begin{problem}
+  Let $X\subseteq \mathbb{R} ^3$ be the union of $n$ lines through the origin. Compute $\pi _1(\mathbb{R}^3\setminus X)$.
+\end{problem}
+\begin{proof}
+  Since $X$ is a union of linear subspaces, it is invariant under nonzero scalar multiplication. Hence we claim the homotopy $H(x,t) = (1-t)x + t\frac{x}{\left| x \right| } $ is a deformation retraction, hence a homotopy equivalence $\mathbb{R} ^3\setminus X \simeq S^2 \setminus X$. Indeed,
+  \[
+    H(x,0) = x + 0,\qquad H(x,1) = 0 + \frac{x}{\left| x \right| } ,
+  \]
+  yielding $H(\mathbb{R} ^3\setminus X,1) \subseteq S^2$. If $x\in S^2$, then $H(x,1)=x$, so $H$ is a deformation retract.
+
+  Note that $X \cap S^2$ yields 2 antipodal points for each line in $X$. We can take all lines that compose $X$ to be distinct (since otherwise we can just change the number $n$), hence yielding $X \cap S^2$ is a collection of $2n$ points. Write this set as $\left\{ p_1, \ldots , p_{2n}  \right\} $. Then since $\pi _1$ maps homotopy equivalences to isomorphisms, we have
+  \[
+    \pi _1(\mathbb{R} ^3\setminus X) \cong \pi _1(S^2\setminus \left\{ p_1, \ldots , p_{2n}  \right\} )
+  .\]
+  By stereographic projection from $p_{2n} $, $S^2\setminus \left\{ p_1, \ldots , p_{2n}  \right\} \cong \mathbb{R} ^2 \setminus \left\{ p_1, \ldots , p_{2n-1}  \right\} $. Since $\mathbb{R} ^2\setminus \left\{ p_1, \ldots , p_{2n-1}  \right\} $ deformation retracts onto a wedge sum $\bigvee_{2n-1} S^1$ of $2n-1$ circles, its homotopy group is the free group $F(2n-1)$ on $2n-1$ generators. Thus  $\pi _1(\mathbb{R} ^3\setminus X)\cong F(2n-1)$.
+\end{proof}
+
+\begin{problem}
+  Let $X$ be the quotient of $S^2$ obtained by identifying the north and south poles. Put a CW structure on $X$, and use this to compute $\pi _1(X)$.
+\end{problem}
+\begin{proof}
+  Let $N$ and $S$, be the north and south poles, respectively. Choose a great circle passing through the north and south poles of $S^2$. This divides $S^2$ into disjoint open hemispheres $D_1,D_2$. Define the CW structure on $X$ by taking one 0-cell $e_0$, two 1-cells $a,b$ both attached at both endpoints to $e_0$, and two 2-cells attached along the loops $a \overline{b} $ and $b \overline{a} $. This is indeed a CW structure for $X$: the 0-cell attaches to the identified poles, the 1-cells attach to the two semicircles joining $N$ and $S$ around the chosen great circle, and the 2-cells attach along the hemispheres $D_1,D_2$.
+
+  Note that the 1-skeleton $X^1 \cong S^1 \vee  S^1$, so $\pi _1(X^1) \cong \mathbb{Z} *\mathbb{Z} $. Let $a,b$ be the generators of this free group. We then have $\pi _1(X^2) \cong \pi _1(X^1) / N$, for $N$ the normal subgroup generated by the homotopy classes of their attaching maps. Thus we have
+  \[
+    \pi_1(X) \cong \left\langle a,b\mid ab^{-1} ,ba^{-1}  \right\rangle \cong \left\langle a,b\mid a=b \right\rangle \cong \mathbb{Z} 
+  .\]
+\end{proof}
+
+\stepcounter{problem}
+\begin{problem}
+  For a covering space $p : \widetilde{X}  \to X$ with all fibers finite and nonempty, show that $\widetilde{X} $ is compact Hausdorff if and only if $X$ is compact Hausdorff.
+\end{problem}
+\begin{proof}
+\((\implies)\) Suppose \(\widetilde X\) is compact Hausdorff. Since \(p\) is a continuous surjection, \(X=p(\widetilde X)\) is compact.
+To show that \(X\) is Hausdorff, let \(x,y\in X\) be distinct. Since the fibers \(p^{-1}(x)\) and \(p^{-1}(y)\) are finite disjoint subsets of the Hausdorff space \(\widetilde X\), there exist disjoint open sets \(U,V\subseteq\widetilde X\) containing \(p^{-1}(x)\) and \(p^{-1}(y)\), respectively.
+Choose evenly covered neighborhoods \(W_x,W_y\) of \(x,y\). Write
+\[
+p^{-1}(W_x)=\coprod_{i=1}^m U_i,
+\]
+
+where each \(p|_{U_i}:U_i\to W_x\) is a homeomorphism. Since \(U\) contains every point of \(p^{-1}(x)\), the set
+\[
+W_x'= \bigcap_{i=1}^m p(U_i\cap U)
+\]
+
+is an open neighborhood of \(x\), and \(p^{-1}(W_x')\subseteq U\).
+Similarly, there exists an open neighborhood \(W_y'\) of \(y\) such that \(p^{-1}(W_y')\subseteq V\). Since \(U\cap V=\varnothing\) and \(p\) is surjective, \(W_x'\cap W_y'=\varnothing\). Thus \(X\) is Hausdorff.
+
+\((\impliedby)\) Suppose \(X\) is compact Hausdorff.
+First, \(\widetilde X\) is Hausdorff. Indeed, let \(\widetilde x\ne\widetilde y\). If \(p(\widetilde x)\ne p(\widetilde y)\), choose disjoint neighborhoods of their images in \(X\) and take preimages. Otherwise, \(\widetilde x,\widetilde y\) belong to distinct sheets over an evenly covered neighborhood of their common image, and these sheets separate them.
+To prove compactness, let \(\{O_\alpha\}_{\alpha\in J}\) be an arbitrary open cover of \(\widetilde X\). For each \(x\in X\), choose an evenly covered neighborhood \(W_x\), with
+\[
+p^{-1}(W_x)=\coprod_{i=1}^{n_x}V_i.
+\]
+
+For each \(i\), choose \(O_{\alpha_i}\) containing the unique point of \(V_i\cap p^{-1}(x)\). Then
+\[
+W_x'=\bigcap_{i=1}^{n_x}p(V_i\cap O_{\alpha_i})
+\]
+
+is an open neighborhood of \(x\), and
+\[
+p^{-1}(W_x')\subseteq\bigcup_{i=1}^{n_x}O_{\alpha_i}.
+\]
+
+Since \(X\) is compact, finitely many of the neighborhoods \(W_x'\) cover \(X\). Their preimages therefore cover \(\widetilde X\), and each preimage is covered by finitely many members of the original open cover. Hence \(\widetilde X\) is compact.
+\end{proof}
+
+\begin{problem}
+  For a covering space $p : \widetilde{X}  \to X$ with $X$ connected, locally path-connected, and semilocally simply-connected, show
+  \begin{enumerate}
+    \item The components of $\widetilde{X} $ are in one-to-one correspondence with the orbits of the action of $\pi _1(X,x_0)$ on the fiber $p ^{-1} (x_0)$.
+    \item Under the Galois correspondence between connected covering spaces of $X$ and subgroups of $\pi _1(X,x_0)$, the subgroup corresponding to the component of $\widetilde{X} $ containing a given lift $\widetilde{x} _0$ of $x_0$ is the \emph{stabilizer} of $\widetilde{x} _0$: the subgroup consisting of all elements whose action on the fiber fixes $\widetilde{x} _0$.
+  \end{enumerate}
+\end{problem}
+\begin{proof}
+  Fix \(x_0\in X\), and let \(F=p^{-1}(x_0)\). Recall that the action of \(\pi_1(X,x_0)\) on \(F\) is defined by path lifting: for \([\gamma]\in\pi_1(X,x_0)\) and \(\widetilde x\in F\), let \(\widetilde\gamma\) be the unique lift of \(\gamma\) starting at \(\widetilde x\), and define
+\[
+\widetilde x\cdot[\gamma]=\widetilde\gamma(1).
+\]
+
+This is well-defined by the homotopy lifting property.
+Since \(X\) is connected and locally path-connected, it is path-connected. Moreover, since \(p\) is a covering map, \(\widetilde X\) is locally path-connected as well. Thus its connected components are precisely its path components.
+
+(1) We first show that every component of \(\widetilde X\) intersects \(F\). Let \(C\) be a component, and choose \(\widetilde y\in C\). Since \(X\) is path-connected, there exists a path \(\gamma\) from \(p(\widetilde y)\) to \(x_0\). Lift \(\gamma\) to a path \(\widetilde\gamma\) starting at \(\widetilde y\). Then \(\widetilde\gamma(1)\in F\), and since \(\widetilde\gamma\) is a path, \(\widetilde\gamma(1)\in C\). Hence \(C\cap F\neq\varnothing\).
+We claim that two points \(\widetilde x,\widetilde y\in F\) lie in the same component of \(\widetilde X\) if and only if they belong to the same orbit under the action of \(\pi_1(X,x_0)\).
+
+\((\implies)\) Suppose \(\widetilde x,\widetilde y\) lie in the same component. Since components are path-connected, there exists a path \(\widetilde\gamma\) from \(\widetilde x\) to \(\widetilde y\). Then \(\gamma=p\circ\widetilde\gamma\) is a loop based at \(x_0\). By uniqueness of path lifting, \(\widetilde\gamma\) is the lift of \(\gamma\) starting at \(\widetilde x\), so
+\[
+\widetilde x\cdot[\gamma]=\widetilde y.
+\]
+
+Thus \(\widetilde x,\widetilde y\) belong to the same orbit.
+
+\((\impliedby)\) Conversely, suppose \(\widetilde x,\widetilde y\) belong to the same orbit. Then there exists \([\gamma]\in\pi_1(X,x_0)\) such that
+\[
+\widetilde x\cdot[\gamma]=\widetilde y.
+\]
+
+By definition, the lift of \(\gamma\) starting at \(\widetilde x\) ends at \(\widetilde y\). Hence these points are joined by a path in \(\widetilde X\), and therefore lie in the same component.
+Consequently, the assignment
+\[
+C\longmapsto C\cap F
+\]
+
+gives a bijection between the components of \(\widetilde X\) and the orbits of the action of \(\pi_1(X,x_0)\) on \(F\).
+(2) Let \(\widetilde x_0\in F\), and let \(C\) be the component containing \(\widetilde x_0\). Since \(X\) is locally path-connected, \(C\) is an open subset of \(\widetilde X\). By restricting evenly covered, path-connected neighborhoods of \(X\), we see that \(p|_C:C\to X\) is a connected covering map.
+Under the Galois correspondence, the subgroup associated to this based covering space is
+\[
+H=(p|_C)_*\pi_1(C,\widetilde x_0)
+\leq\pi_1(X,x_0).
+\]
+
+We show that \(H=\operatorname{Stab}(\widetilde x_0)\).
+Let \([\gamma]\in\pi_1(X,x_0)\). Then
+\[
+\begin{aligned}
+[\gamma]\in H
+&\iff [\gamma]=p_*[\widetilde\gamma]
+\text{ for some loop }\widetilde\gamma\text{ in }C
+\text{ based at }\widetilde x_0\\
+&\iff \text{the lift of }\gamma\text{ starting at }\widetilde x_0
+\text{ is a loop}\\
+&\iff \widetilde x_0\cdot[\gamma]=\widetilde x_0\\
+&\iff [\gamma]\in\operatorname{Stab}(\widetilde x_0).
+\end{aligned}
+\]
+
+Here the second equivalence follows from uniqueness of path lifting and homotopy lifting relative to endpoints.
+Thus
+\[
+(p|_C)_*\pi_1(C,\widetilde x_0)
+=\operatorname{Stab}(\widetilde x_0).
+\]
+\end{proof}
+
+
 \end{document}

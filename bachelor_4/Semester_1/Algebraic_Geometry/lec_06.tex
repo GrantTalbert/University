@@ -1,0 +1,54 @@
+\lecture{6}{Tue 29 Sep 2026 11:00}{Regular functions on a distinguished open}
+
+\begin{proof}
+  (Part i) Let $\varphi \in \mathcal{O}_{X} (D(f))$. We will show for all $a\in D(f)$, there is some $f_a\in A(X)$ such that $a\in D(f_a)\subseteq D(f)$, and on $D(f_a)$, $\varphi =g_a/f_a$ for some $g_a\in A(X)$.
+
+  Since the distinguished opens form a basis for the Zariski topology, we can find some $h_a\in A(X)$ such that $a\in D(h_a) \subseteq D(f)$. On the distinguished open $D(h_a)$, let $\varphi =\widehat{g} _a / \widehat{f} _a$ be a regular function. We have
+  \[
+    \varphi = \frac{\widehat{g} _a}{\widehat{f} _a} =\frac{\widehat{g} _ah_a}{\widehat{f} _ah_a} 
+  .\]
+  We claim $V(\widehat{f}_ah_a)=V(h_a)$. Define $f_a \coloneqq \widehat{f} _ah_a$ and $g_a \coloneqq \widehat{g} _ah_a$. If $h_a$ vanishes, then $f_a$ vanishes. Conversely, if $h_a$ is nonvanishing at a point, then since $\widehat{f} _a$ is the denominator of a regular function on $D(h_a)$, we see that $\widehat{f} _a$ is novanishing, hence $f_a$ is nonvanishing, proving the reverse inclusion via compliments. % NOTE: why does this show the claim?
+
+  (Part ii) For any $a,b\in X$, we have $g_bf_a - g_af_b=0$ in $A(X)$, with notation as above. First, write $X=D(f_af_b) \cup V(f_af_b)$. On $D(f_af_b) = D(f_a)\cap D(f_b) $, we have
+  \[
+    \varphi =\frac{g_a}{f_a} =\frac{g_b}{f_b} \implies g_af_b - g_bf_a=0
+  .\]
+  On $V(f_a)$, we recall that $V(f_a) = V(h_a)$. Since $g_a = \widehat{g} _ah_a$, we have $g_a=f_a=0$, hence the identity holds. The same argument works for $V(f_b)$.
+
+  (Part iii) We have that
+  \[
+    D(f) = \bigcup_{a\in D(f)} D(f_a)
+  .\]
+  This follows since $a\in D(f_a) \subseteq D(f)$. Thus,
+  \[
+    V(f) = \bigcap_{a\in D(f)} V(f_a) = V(\left\langle f_a\mid a\in D(f) \right\rangle )
+  .\]
+  We have $f\in I(V(f))$. By the relative Nullstellensatz,
+  \[
+    f\in I(V(f)) = I(V(\left\langle f_a \right\rangle ))=\sqrt{\left\langle f_a \right\rangle } 
+  .\]
+  Since $A(X)$ is Noetherian, this ideal is finitely generated, hence for any $n$, we can write a finite sum
+  \[
+    f^n = \sum_{i} k_{a_i} f_{a_i} 
+  .\]
+  Set
+  \[
+    g=\sum_{i} k_{a_i} g_{a_i} 
+  .\]
+  We claim $\varphi =g/f^n$ on all of $D(f)$. Using part (ii), we have
+  \[
+    \varphi =\frac{g_{a_i} }{f_{a_i} } \implies gf_{b} =\sum_{i} k_{a_i} g_{a_i} f_b=\sum_{i} k_{a_i} g_{b} f_{a_i} = f^ng_b
+  .\]
+  Hence
+  \[
+    \frac{g}{f^n} =\frac{g_b}{f_b} =\varphi 
+  .\]
+\end{proof}
+
+Some consequences of this. We note that on $D(1)=X$, we have $\mathcal{O}_{X} (X)$ can be written as $g/1=g$ for $g\in A(X)$. Hence, the global sections of $\mathcal{O}_{X} $ are simply elements of the coordinate ring.
+
+\begin{notation}
+  Let $R$ a ring and $p\in R$. If $S=\left\{1. p,p^2, \ldots , \right\} $, then we define the ring localization $S^{-1} R=R_f$. If $S=R\setminus \left\{ p \right\} $, then we write $S^{-1} R = R_{(p)} $.
+\end{notation}
+
+We thus have $\mathcal{O}_{X} (D(f)) \cong A(X)_f$. We can also consider how this fails. Consider an open $U = \mathbb{A} ^2\setminus \left\{ 0 \right\} $. Since vanishing loci of polynomials have codimenison 1, this is not a distinguished open. However, we can still compute $\mathcal{O}_{X} (U)$. Cover $U$ by $U_1=D(x),U_2=D(y)$. Since $\mathcal{O}_{X} $ is a sheaf, we can realize a regular function on $U$ as being glued from regular functions on $U_1,U_2$. Since the $U_i$'s are distinguished, we use our result and some algebra to find out that $\varphi =f=g$ for $f,g\in A(X)$, yielding that this is just $\mathcal{O}_{X} (\mathbb{A} ^2)$. The idea is that singularities of functions must occur in codimension 1.

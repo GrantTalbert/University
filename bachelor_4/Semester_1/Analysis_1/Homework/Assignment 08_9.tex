@@ -1,0 +1,141 @@
+\documentclass[11pt, letterpaper]{article}
+\input{/home/hyperion/.config/LatexHub/preambles/base.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/tikz.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/diagrams.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/macros-cat-theory.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/macros-algebra.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/refs-homework.tex}
+\input{/home/hyperion/.config/LatexHub/preambles/homework-formatting-global.tex}
+\usepackage{titlepageBU}
+\title{Assignment 08}
+\courseID{MA511}
+
+
+\begin{document}
+\makeproblem
+
+
+\begin{problem}
+  Show that if $a_n\geq 0$ for all $n\in\mathbb{N} $ and $\lim_{n \to \infty} na_n=L \neq 0$, then $\sum_{n=0}^{\infty} a_n$ diverges.
+\end{problem}
+\begin{proof}
+  Since $a_n\geq 0$ for all $n\in\mathbb{N}$, we have $na_n\geq 0$. Since $\lim_{n\to\infty}na_n=L\neq 0$, we have $L>0$. Let $\varepsilon=L/2>0$. By the definition of convergence, there is $N\geq 1$ such that for all $n\geq N$,
+  \[
+    |na_n-L|<\frac{L}{2}.
+  \]
+  In particular,
+  \[
+    na_n>L-\frac{L}{2}=\frac{L}{2},
+  \]
+  hence
+  \[
+    a_n>\frac{L}{2n}.
+  \]
+  Recall that the harmonic series $\sum_{n=1}^{\infty}1/n$ diverges. Since $L/2>0$, we have
+  \[
+    \sum_{n=N}^{\infty}\frac{L}{2n}
+    =\frac{L}{2}\sum_{n=N}^{\infty}\frac{1}{n},
+  \]
+  which diverges. Since $a_n\geq L/(2n)$ for all $n\geq N$, the comparison test implies that $\sum_{n=N}^{\infty}a_n$ diverges. Adding finitely many terms cannot change the convergence of a series by \cref{prob:2}, hence $\sum_{n=0}^{\infty}a_n$ diverges.
+\end{proof}
+
+\begin{problem}\label{prob:2}
+  Let $\sum_{n=m}^{\infty} a_n$ be a series of real numbers, and let $k\geq 0$ be an integer. If one of the two series $\sum_{n=m}^{\infty} a_n$ and $\sum_{n=m+k}^{\infty} a_n$ are convergent, then the other one is also, and we have the identity
+  \[
+    \sum_{n=m}^{\infty} a_n = \sum_{n=m}^{m+k-1} a_n + \sum_{n=m+k}^{\infty} a_n
+  .\]
+\end{problem}
+\begin{proof}
+    Fix $k\in\mathbb{N} $. Let
+  \[
+    S_N=\sum_{n=m}^{N}a_n,\qquad
+    T_N=\sum_{n=m+k}^{N}a_n
+  \]
+  for $N\geq m+k$. By the properties of finite sums, we have
+  \[
+    S_N=\sum_{n=m}^{m+k-1}a_n+T_N.
+  \]
+  Write
+  \[
+    C=\sum_{n=m}^{m+k-1}a_n.
+  \]
+  Then $S_N=C+T_N$, hence $T_N=S_N-C$. Note that the series' exist if and only if $S_N,T_N$ tend to some finite real as $N\to \infty $.
+
+  Suppose first that $\sum_{n=m}^{\infty}a_n$ converges. Then the sequence $\{S_N\}_{N\geq m+k}$ converges, hence by the limit laws,
+  \[
+    \lim_{N\to\infty}T_N
+    =\lim_{N\to\infty}(S_N-C)
+    =\left(\lim_{N\to\infty}S_N\right)-C.
+  \]
+  Thus $\sum_{n=m+k}^{\infty}a_n$ converges. Conversely, suppose $\sum_{n=m+k}^{\infty}a_n$ converges. Then $\{T_N\}_{N\geq m+k}$ converges, hence
+  \[
+    \lim_{N\to\infty}S_N
+    =\lim_{N\to\infty}(C+T_N)
+    =C+\lim_{N\to\infty}T_N.
+  \]
+  Thus $\sum_{n=m}^{\infty}a_n$ converges. Now assuming these series converge, the limit laws yield
+  \[
+    \lim_{N \to \infty} S_N = \lim_{N \to \infty} (T_N + C) = \left( \lim_{N \to \infty} T_N \right) +C
+  .\]
+  This is precisely the statement that
+  \[
+    \sum_{n=m}^{\infty } a_n = \sum_{n=m+k}^{\infty } a_n + \sum_{n=m}^{m+k-1} a_n
+  .\]
+\end{proof}
+
+
+\begin{problem}
+  Show that if $\sum_{n=1}^{\infty} a_n$ is absolutely convergent, then $\sum_{n=1}^{\infty} a_n^2$ converges. Can you find an example of a convergent series $\sum_{n=1}^{\infty} a_n$ where $\sum_{n=1}^{\infty} a_n^2$ diverges?
+\end{problem}
+\begin{proof}
+    Suppose $\sum_{n=1}^{\infty}a_n$ is absolutely convergent. By definition, $\sum_{n=1}^{\infty}|a_n|$ converges. Recall that if a series $\sum_{n=1}^{\infty}b_n$ converges, then $\lim_{n\to\infty}b_n=0$. Thus
+  \[
+    \lim_{n\to\infty}|a_n|=0.
+  \]
+  Taking $\varepsilon=1$, there is thus $N\geq 1$ such that for all $n\geq N$,
+  \[
+    0\leq |a_n|<1.
+  \]
+  In particular, for all $n\geq N$,
+  \[
+    0\leq a_n^2=|a_n|^2\leq |a_n|,
+  \]
+  where we have used $0\leq x < 1$ implies $x^2 \leq x$, which I proved at some point in the previous homework using the exponent laws. Hence by properties of finite series, for all $m\geq N $, 
+  \[
+    0\leq\sum_{n=N}^{m}a_n^2
+    \leq\sum_{n=N}^{m}|a_n|
+  \]
+
+  Since $\sum_{n=N}^{\infty}|a_n|$ converges, its
+  sequence of partial sums is bounded above by some
+  $M>0$. Thus for all $m\geq N$,
+  \[
+    0\leq\sum_{n=N}^{m}a_n^2
+    \leq\sum_{n=N}^{m}|a_n|\leq M.
+  \]
+  Since $a_n^2\geq 0$, the sequence of partial sums
+  $\left\{\sum_{n=N}^{m}a_n^2\right\}_{m\geq N}$
+  is monotone increasing. Since it is also bounded
+  above, it converges by Tao's Proposition 6.3.8. Hence $\sum_{n=N}^{\infty}a_n^2$ converges. By \cref{prob:2}, adding finitely many terms preserves convergence. Hence $\sum_{n=1}^{\infty}a_n^2$ converges.
+
+  For the second part, consider the sequence
+  \[
+    a_n=\frac{(-1)^{n+1}}{\sqrt{n}},
+  \]
+  where $\sqrt{n} \coloneqq n^{1/2} $. Then
+  \[
+    \sum_{n=1}^{\infty}a_n
+    =\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{\sqrt{n}}.
+  \]
+  Since $\{1/\sqrt{n}\}_{n\geq 1}$ is decreasing and converges to $0$ by Tao's Corollary 6.5.1, the alternating series test implies that this series converges. However,
+  \[
+    \sum_{n=1}^{\infty}a_n^2
+    =\sum_{n=1}^{\infty}
+      \left(\frac{(-1)^{n+1}}{\sqrt{n}}\right)^2 = \sum_{n=1}^{\infty } \frac{(-1)^{2(n+1)} }{(n^{1/2} )^2} =\sum_{n=1}^{\infty} \frac{1^{n+1} }{n} 
+    =\sum_{n=1}^{\infty}\frac{1}{n},
+  \]
+  which is the harmonic series and therefore diverges. Thus there exists a convergent series whose series of squared terms diverges.
+\end{proof}
+
+
+\end{document}
